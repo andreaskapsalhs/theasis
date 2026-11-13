@@ -4,6 +4,8 @@ module tech.andreaskapsalis.theasis {
 
     requires org.kordamp.ikonli.javafx;
 
-    opens tech.andreaskapsalis.theasis to javafx.fxml;
-    exports tech.andreaskapsalis.theasis;
+    exports tech.andreaskapsalis.theasis.app;
+    opens tech.andreaskapsalis.theasis.app to javafx.fxml;
+    exports tech.andreaskapsalis.theasis.controllers;
+    opens tech.andreaskapsalis.theasis.controllers to javafx.fxml;
 }

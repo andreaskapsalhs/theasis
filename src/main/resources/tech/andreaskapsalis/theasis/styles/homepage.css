@@ -1,0 +1,9 @@
+.root {
+    -fx-background-color: white;
+    -fx-alignment: center;
+}
+
+.helloButton {
+    -fx-background-color: #2a7ae2;
+    -fx-text-fill: white;
+}
