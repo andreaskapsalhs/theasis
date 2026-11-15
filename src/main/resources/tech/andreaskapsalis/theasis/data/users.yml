@@ -1,0 +1,11 @@
+- email: xrhstos21@gmail.com
+  password: password123
+  name: Χρήστος Παπαδόπουλος
+  persona: budget
+  favGenres: [Κωμωδία]
+
+- email: maria51@gmail.com
+  password: pass513
+  name: Μαρία Γεωργίου
+  persona: premium
+  favGenres: [Δράμα]
