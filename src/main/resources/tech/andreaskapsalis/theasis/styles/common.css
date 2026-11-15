@@ -1,0 +1,592 @@
+/*
+    Σε αυτό το CSS File βρίσκονται τα κοινά styles που ισχύουν για κάθε screen
+*/
+
+/* Μεταβλητές για χρώματα, σετάρισμα default font, font siz, και bg color */
+.root {
+    -ink: #2B2926;
+    -muted: #55524C;
+    -subtle: #8D8981;
+    -faint: #A9A59D;
+    -line: #CFCBC4;
+    -line-strong: #B9B6B0;
+    -line-soft: #E4E1DC;
+    -panel: #FAF9F7;
+    -tint: #EDEBE7;
+    -tint-2: #F3F1ED;
+    -error: #B3261E;
+    -error-bg: #FDF5F4;
+    -gold: #B8913F;
+    -warn: #8D6A1F;
+    -ring: rgba(43, 41, 38, 0.12);
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: white;
+}
+
+.label {
+    -fx-text-fill: -ink;
+}
+
+.ikonli-font-icon {
+    -fx-icon-color: -muted;
+}
+
+.h1 {
+    -fx-font-size: 30px;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.h2 {
+    -fx-font-size: 24px;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.h3 {
+    -fx-font-size: 20px;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.h4 {
+    -fx-font-size: 16px;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.title {
+    -fx-font-size: 14px;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.lead {
+    -fx-font-size: 18px;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.body {
+    -fx-text-fill: -muted;
+    -fx-line-spacing: 3px;
+}
+
+.meta {
+    -fx-font-size: 12px;
+    -fx-text-fill: -muted;
+}
+
+.caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+}
+
+.tiny {
+    -fx-font-size: 10px;
+    -fx-text-fill: -subtle;
+}
+
+.overline {
+    -fx-font-size: 11px;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -subtle;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -muted;
+}
+
+.section-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.medium {
+    -fx-font-weight: 500;
+}
+
+.semibold {
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.subtle {
+    -fx-text-fill: -subtle;
+}
+
+.muted {
+    -fx-text-fill: -muted;
+}
+
+.mono {
+    -fx-font-family: "Consolas";
+}
+
+.price {
+    -fx-font-family: "Consolas";
+    -fx-font-weight: 500;
+}
+
+.error-text {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -error;
+}
+
+.panel {
+    -fx-background-color: -panel;
+}
+
+.row-divider {
+    -fx-border-color: transparent transparent -line-soft transparent;
+}
+
+.row-divider.last {
+    -fx-border-color: transparent;
+}
+
+.toolbar {
+    -fx-padding: 12 28;
+    -fx-border-color: transparent transparent -line-soft transparent;
+}
+
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-pane:focused {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: -line;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button > .increment-arrow, .scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: null;
+}
+
+.btn {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 10 16;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+
+.btn-primary {
+    -fx-background-color: -ink;
+    -fx-border-color: -ink;
+    -fx-text-fill: white;
+}
+
+.btn-primary:hover {
+    -fx-background-color: black;
+}
+
+.btn-secondary {
+    -fx-background-color: white;
+    -fx-border-color: -ink;
+    -fx-text-fill: -ink;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -tint-2;
+}
+
+.btn:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -line-soft;
+    -fx-border-color: -line;
+    -fx-text-fill: #9C988F;
+}
+
+.btn-block {
+    -fx-max-width: infinity;
+}
+
+.btn-xs {
+    -fx-background-color: transparent;
+    -fx-border-color: -ink;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 4 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -ink;
+    -fx-cursor: hand;
+}
+
+.btn-xs:hover {
+    -fx-background-color: -tint;
+}
+
+.link {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-font-size: 12px;
+    -fx-text-fill: -muted;
+    -fx-graphic-text-gap: 6;
+    -fx-cursor: hand;
+}
+
+.link:hover {
+    -fx-text-fill: black;
+}
+
+.link:hover .ikonli-font-icon {
+    -fx-icon-color: black;
+}
+
+.link-lg {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-padding: 10 0;
+}
+
+.link-lg:hover {
+    -fx-underline: true;
+}
+
+.text-field, .password-field {
+    -fx-background-color: -line-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-padding: 10 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: -ink;
+    -fx-prompt-text-fill: -faint;
+    -fx-highlight-fill: -line;
+    -fx-highlight-text-fill: -ink;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-background-color: -ring, -ink, white;
+    -fx-background-insets: -2, 0, 1;
+    -fx-background-radius: 8, 6, 5;
+    -fx-prompt-text-fill: -faint;
+}
+
+.field-error, .field-error:focused {
+    -fx-background-color: -error, -error-bg;
+    -fx-background-insets: 0, 1;
+}
+
+.icon-field > .text-field, .icon-field > .password-field {
+    -fx-padding: 10 12 10 36;
+}
+
+.icon-field > .ikonli-font-icon {
+    -fx-icon-color: -subtle;
+    -fx-translate-x: 12;
+}
+
+.combo-box {
+    -fx-background-color: -line-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-padding: 2 0;
+    -fx-font-size: 14px;
+}
+
+.combo-box:focused {
+    -fx-background-color: -ink, white;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -muted;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: -line-strong;
+}
+
+.combo-box-popup .list-cell:filled:hover, .combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -tint;
+    -fx-text-fill: -ink;
+}
+
+.slider .track {
+    -fx-background-color: -line;
+    -fx-background-radius: 4;
+    -fx-padding: 3;
+}
+
+.slider .thumb {
+    -fx-background-color: -ink;
+    -fx-background-radius: 10;
+    -fx-padding: 7;
+}
+
+.radio-button .radio, .check-box .box {
+    -fx-background-color: -muted, white;
+    -fx-background-insets: 0, 1;
+}
+
+.radio-button:selected .radio, .check-box:selected .box {
+    -fx-background-color: -ink;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: white;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.radio-button, .check-box {
+    -fx-cursor: hand;
+}
+
+.chip {
+    -fx-background-color: white;
+    -fx-border-color: -line-strong;
+    -fx-background-radius: 99;
+    -fx-border-radius: 99;
+    -fx-padding: 2 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -muted;
+    -fx-graphic-text-gap: 4;
+}
+
+.chip-dark {
+    -fx-background-color: -ink;
+    -fx-border-color: -ink;
+    -fx-text-fill: white;
+}
+
+.chip-dark .ikonli-font-icon {
+    -fx-icon-color: white;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-border-color: -line-strong;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.card:hover {
+    -fx-border-color: -ink;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 6, 0, 0, 1);
+}
+
+.box {
+    -fx-background-color: white;
+    -fx-border-color: -line-strong;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.alert-error {
+    -fx-background-color: -error-bg;
+    -fx-border-color: -error;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 12;
+    -fx-spacing: 8;
+}
+
+.alert-error .label {
+    -fx-text-fill: -error;
+}
+
+.alert-error .ikonli-font-icon {
+    -fx-icon-color: -error;
+}
+
+.img-ph {
+    -fx-background-color: -tint;
+    -fx-border-color: -line-strong;
+}
+
+.img-ph-cross {
+    -fx-shape: "M0 0 L2 0 L1000 998 L1000 1000 L998 1000 L0 2 Z M1000 0 L1000 2 L2 1000 L0 1000 L0 998 L998 0 Z";
+    -fx-background-color: -line;
+}
+
+.img-ph > .label {
+    -fx-background-color: -tint;
+    -fx-padding: 0 6;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 10px;
+    -fx-text-fill: -subtle;
+}
+
+.rounded {
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.rounded-lg {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.dots {
+    -fx-spacing: 2;
+    -fx-alignment: center-left;
+}
+
+.rating-dot {
+    -fx-min-width: 8;
+    -fx-min-height: 8;
+    -fx-max-width: 8;
+    -fx-max-height: 8;
+    -fx-background-color: -ink, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4;
+}
+
+.rating-dot.on {
+    -fx-background-color: -ink;
+}
+
+.app-header {
+    -fx-min-height: 56;
+    -fx-pref-height: 56;
+    -fx-max-height: 56;
+    -fx-padding: 0 24;
+    -fx-spacing: 24;
+    -fx-alignment: center-left;
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent -line transparent;
+}
+
+.brand {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-font-size: 15px;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -ink;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.brand .ikonli-font-icon {
+    -fx-icon-color: -ink;
+}
+
+.header-search {
+    visibility: hidden;
+}
+
+.with-search .header-search {
+    visibility: visible;
+}
+
+.header-search > .text-field {
+    -fx-background-color: -line-strong, #F7F6F3;
+    -fx-background-radius: 99, 99;
+    -fx-padding: 8 12 8 36;
+}
+
+.header-search > .text-field:focused {
+    -fx-background-color: -ink, #F7F6F3;
+    -fx-background-insets: 0, 1;
+}
+
+.avatar {
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+    -fx-alignment: center;
+    -fx-border-color: -ink;
+    -fx-border-radius: 16;
+    -fx-font-size: 12px;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.stepper {
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.step {
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.step-dot {
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-max-width: 24;
+    -fx-max-height: 24;
+    -fx-background-color: -line-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12;
+}
+
+.step-dot > .label {
+    -fx-font-size: 11px;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -faint;
+}
+
+.step-dot > .ikonli-font-icon {
+    -fx-icon-color: white;
+    visibility: hidden;
+}
+
+.step > .label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -faint;
+}
+
+.step-line {
+    -fx-min-width: 40;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+    -fx-background-color: -line;
+}
+
+.at-s1 .s1 .step-dot, .at-s2 .s2 .step-dot, .at-s3 .s3 .step-dot {
+    -fx-background-color: -ring, -ink, white;
+    -fx-background-insets: -4, 0, 1;
+    -fx-background-radius: 16, 12, 11;
+}
+
+.at-s2 .s1 .step-dot, .at-s3 .s1 .step-dot, .at-s3 .s2 .step-dot {
+    -fx-background-color: -ink;
+}
+
+.at-s1 .s1 .step-dot > .label, .at-s2 .s2 .step-dot > .label, .at-s3 .s3 .step-dot > .label {
+    -fx-text-fill: -ink;
+}
+
+.at-s2 .s1 .step-dot > .label, .at-s3 .s1 .step-dot > .label, .at-s3 .s2 .step-dot > .label {
+    visibility: hidden;
+}
+
+.at-s2 .s1 .step-dot > .ikonli-font-icon, .at-s3 .s1 .step-dot > .ikonli-font-icon,
+.at-s3 .s2 .step-dot > .ikonli-font-icon {
+    visibility: visible;
+}
+
+.at-s1 .s1 > .label, .at-s2 .s1 > .label, .at-s2 .s2 > .label,
+.at-s3 .s1 > .label, .at-s3 .s2 > .label, .at-s3 .s3 > .label {
+    -fx-text-fill: -ink;
+    -fx-font-weight: 500;
+}
