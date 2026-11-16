@@ -1,9 +1,45 @@
-.root {
-    -fx-background-color: white;
+/* (!) Τα styles αυτού του αρχείου έγιναν με τη βοήθεια του Claude Opus 5.5 (Anthropic) */
+
+.filters {
+    -fx-padding: 20;
+    -fx-border-color: transparent -line transparent transparent;
+}
+.price-value { -fx-text-fill: -ink; }
+.ink { -fx-text-fill: -ink; }
+
+.discovery { -fx-padding: 28; -fx-spacing: 20; }
+
+.empty-state {
+    -fx-min-height: 256;
     -fx-alignment: center;
+    -fx-spacing: 4;
+    -fx-border-color: -line-strong;
+    -fx-border-style: dashed;
+    -fx-border-radius: 8;
 }
 
-.helloButton {
-    -fx-background-color: #2a7ae2;
+.featured-card { -fx-border-color: -ink; }
+.featured-poster {
+    -fx-min-height: 190;
+    -fx-pref-height: 190;
+    -fx-border-width: 0 1 0 0;
+    -fx-background-radius: 8 0 0 8;
+}
+.featured-body { -fx-padding: 20; }
+.pill-dark {
+    -fx-background-color: -ink;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12;
+    -fx-font-size: 12px;
     -fx-text-fill: white;
 }
+
+#showGrid { -fx-padding: 4 0 0 0; }
+.show-poster {
+    -fx-min-height: 112;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 8 8 0 0;
+}
+.show-body { -fx-padding: 12; -fx-spacing: 6; }
+.show-stats { -fx-padding: 4 0 0 0; -fx-alignment: center-left; }
+.show-body .title { -fx-min-height: 38; -fx-alignment: top-left; }
