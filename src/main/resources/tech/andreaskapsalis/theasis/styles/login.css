@@ -1,0 +1,33 @@
+.tagline {
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+    -fx-background-radius: 6;
+    -fx-padding: 16;
+    -fx-spacing: 4;
+}
+
+.tagline-emph {
+    -fx-font-family: "Segoe UI";
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-font-size: 42px;
+}
+
+.brand-lg { -fx-graphic-text-gap: 8; }
+.brand-lg .ikonli-font-icon { -fx-icon-color: -ink; }
+
+.demo-box {
+    -fx-border-color: -line-strong;
+    -fx-border-style: dashed;
+    -fx-border-radius: 6;
+    -fx-padding: 12;
+}
+.demo-row {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0;
+    -fx-max-width: infinity;
+    -fx-content-display: graphic-only;
+    -fx-cursor: hand;
+}
+.demo-row > HBox { -fx-pref-width: 334; }
+.demo-row .label { -fx-font-size: 12px; }
+.demo-row:hover .label { -fx-underline: true; }
