@@ -1,0 +1,129 @@
+.seat-map { -fx-padding: 24 32; -fx-alignment: top-center; }
+
+.stage-shape {
+    -fx-min-width: 440; -fx-max-width: 440;
+    -fx-min-height: 40; -fx-max-height: 40;
+    -fx-background-color: -ink, -tint;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 0 0 50% 50%;
+}
+.stage-label { -fx-font-size: 11px; -fx-font-family: "Segoe UI Semibold"; }
+
+
+.seat-row { -fx-spacing: 12; -fx-padding: 4 0; -fx-alignment: center-left; }
+.seat-row.zone-break {
+    -fx-padding: 28 0 4 0;
+    -fx-border-color: -line transparent transparent transparent;
+    -fx-border-style: dashed;
+    -fx-border-insets: 12 0 0 0;
+}
+.zone-cell { -fx-min-width: 96; -fx-pref-width: 96; -fx-alignment: center-right; }
+.zone-name { -fx-font-size: 11px; -fx-font-family: "Segoe UI Semibold"; }
+.row-letter {
+    -fx-min-width: 16;
+    -fx-alignment: center;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+    -fx-text-fill: -subtle;
+}
+.seats { -fx-spacing: 8; -fx-alignment: center-left; }
+.aisle { -fx-min-width: 16; }
+.exit-note { -fx-padding: 12 0 0 136; -fx-text-fill: -faint; }
+
+.seat {
+    -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40;
+    -fx-padding: 0;
+    -fx-background-color: -ink, white;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6, 4;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -ink;
+    -fx-cursor: hand;
+}
+.seat:hover { -fx-background-color: -ink, -tint; }
+.seat .ikonli-font-icon { -fx-icon-size: 14; }
+
+.seat:selected { -fx-background-color: -ink; -fx-text-fill: white; -fx-content-display: graphic-only; }
+.seat:selected .ikonli-font-icon { -fx-icon-color: white; -fx-icon-size: 15; }
+
+.seat.reserved {
+    -fx-content-display: graphic-only;
+    -fx-background-color: -faint,
+        linear-gradient(from 0px 0px to 5.66px 5.66px, repeat, -line-soft 0%, -line-soft 50%, -tint-2 50%, -tint-2 100%);
+    -fx-background-insets: 0, 1;
+}
+.seat.reserved .ikonli-font-icon { -fx-icon-color: -subtle; }
+
+.seat.blocked {
+    -fx-content-display: graphic-only;
+    -fx-background-color: transparent;
+    -fx-border-color: -faint;
+    -fx-border-style: dashed;
+    -fx-border-radius: 6;
+}
+.seat.blocked .ikonli-font-icon { -fx-icon-color: -faint; -fx-icon-size: 12; }
+
+.seat.recommended:hover, .seat.recommended {
+    -fx-border-color: -gold;
+    -fx-border-style: dashed;
+    -fx-border-width: 2;
+    -fx-border-insets: -4;
+    -fx-border-radius: 9;
+}
+.seat.recommended:selected { -fx-border-color: transparent; }
+.rec-badge {
+    -fx-icon-color: -gold;
+    -fx-icon-size: 10;
+    -fx-translate-x: 6;
+    -fx-translate-y: -6;
+}
+.seat.small { -fx-min-width: 24; -fx-min-height: 24; -fx-max-width: 24; -fx-max-height: 24; }
+.seat.small .ikonli-font-icon { -fx-icon-size: 12; }
+
+.legend {
+    -fx-spacing: 20;
+    -fx-alignment: center;
+    -fx-padding: 12 20;
+    -fx-background-color: -panel;
+    -fx-border-color: -line-soft;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.legend > .label { -fx-font-size: 12px; -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
+
+.status {
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+    -fx-padding: 8 12;
+    -fx-background-color: white;
+    -fx-border-color: -ink;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.status .label { -fx-font-size: 12px; }
+.status.error { -fx-background-color: -error-bg; -fx-border-color: -error; }
+.status.error .label { -fx-text-fill: -error; }
+.status.error .ikonli-font-icon { -fx-icon-color: -error; }
+
+.sidebar { -fx-border-color: transparent transparent transparent -line; }
+.sidebar-body { -fx-padding: 20; -fx-spacing: 20; }
+.counter-btn { -fx-background-color: transparent; -fx-padding: 9; -fx-cursor: hand; }
+.counter-btn:hover { -fx-background-color: -tint; }
+.counter-btn .ikonli-font-icon { -fx-icon-color: -ink; }
+.counter-value { -fx-min-width: 28; -fx-alignment: center; -fx-font-family: "Consolas"; }
+
+.suggestion { -fx-padding: 12; }
+.suggestion-scores { -fx-spacing: 16; -fx-padding: 8 0 0 0; }
+.score { -fx-spacing: 4; -fx-alignment: center-left; }
+.ink { -fx-text-fill: -ink; }
+.warn { -fx-text-fill: -warn; }
+.seat-info-box { -fx-padding: 12; }
+.info-row { -fx-alignment: center-left; }
+
+.summary {
+    -fx-spacing: 12;
+    -fx-padding: 20;
+    -fx-background-color: white;
+    -fx-border-color: -line transparent transparent transparent;
+}

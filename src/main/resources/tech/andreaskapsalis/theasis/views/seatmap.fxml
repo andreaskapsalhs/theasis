@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- Seat selection: 6x6 map, legend, persona suggestions and summary.
+     Seat states are style classes on .seat: reserved, blocked, recommended (+ :selected). -->
+<BorderPane xmlns:fx="http://javafx.com/fxml" prefWidth="1920" prefHeight="1080" stylesheets="@../styles/common.css, @../styles/seatmap.css" styleClass="at-s1"
+            fx:controller="tech.andreaskapsalis.theasis.controllers.SeatMapController">
+    <top>
+        <VBox>
+            <fx:include source="header.fxml"/>
+            <HBox styleClass="toolbar" alignment="CENTER_LEFT">
+                <VBox>
+                    <Label fx:id="titleLabel" text="Ο Κατά Φαντασίαν Ασθενής" styleClass="title"/>
+                    <Label fx:id="metaLabel" text="Πεμ 14 Νοε · 20:00 · Κεντρική Σκηνή" styleClass="meta"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <fx:include source="stepper.fxml"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Seat map -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <VBox styleClass="seat-map">
+                <StackPane styleClass="stage-shape">
+                    <Label text="Σ Κ Η Ν Η" styleClass="stage-label"/>
+                </StackPane>
+
+                <VBox fx:id="seatRows" styleClass="seat-rows" maxWidth="-Infinity">
+                    <HBox styleClass="seat-row">
+                        <VBox styleClass="zone-cell"><Label text="Ζώνη Α" styleClass="zone-name"/><Label text="€22 / θέση" styleClass="caption"/></VBox>
+                        <Label text="A" styleClass="row-letter"/>
+                        <HBox styleClass="seats">
+                            <ToggleButton text="1" userData="A1" styleClass="seat, blocked" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-lock"/></graphic></ToggleButton>
+                            <ToggleButton text="2" userData="A2" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="3" userData="A3" styleClass="seat" onAction="#onSeatClick"/>
+                            <Region styleClass="aisle"/>
+                            <ToggleButton text="4" userData="A4" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="5" userData="A5" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="6" userData="A6" styleClass="seat" onAction="#onSeatClick"/>
+                        </HBox>
+                        <Label text="A" styleClass="row-letter"/>
+                    </HBox>
+                    <HBox styleClass="seat-row">
+                        <Region styleClass="zone-cell"/>
+                        <Label text="B" styleClass="row-letter"/>
+                        <HBox styleClass="seats">
+                            <ToggleButton text="1" userData="B1" styleClass="seat" onAction="#onSeatClick"/>
+                            <ToggleButton text="2" userData="B2" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="3" userData="B3" styleClass="seat" onAction="#onSeatClick"/>
+                            <Region styleClass="aisle"/>
+                            <ToggleButton text="4" userData="B4" styleClass="seat" onAction="#onSeatClick"/>
+                            <ToggleButton text="5" userData="B5" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="6" userData="B6" styleClass="seat" onAction="#onSeatClick"/>
+                        </HBox>
+                        <Label text="B" styleClass="row-letter"/>
+                    </HBox>
+                    <HBox styleClass="seat-row, zone-break">
+                        <VBox styleClass="zone-cell"><Label text="Ζώνη Β" styleClass="zone-name"/><Label text="€15 / θέση" styleClass="caption"/></VBox>
+                        <Label text="C" styleClass="row-letter"/>
+                        <HBox styleClass="seats">
+                            <StackPane><ToggleButton text="1" userData="C1" styleClass="seat, recommended" onAction="#onSeatClick"/><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT"/></StackPane>
+                            <StackPane><ToggleButton text="2" userData="C2" styleClass="seat, recommended" onAction="#onSeatClick"/><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT"/></StackPane>
+                            <ToggleButton text="3" userData="C3" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <Region styleClass="aisle"/>
+                            <StackPane><ToggleButton text="4" userData="C4" styleClass="seat, recommended" onAction="#onSeatClick"/><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT"/></StackPane>
+                            <StackPane><ToggleButton text="5" userData="C5" styleClass="seat, recommended" onAction="#onSeatClick"/><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT"/></StackPane>
+                            <ToggleButton text="6" userData="C6" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                        </HBox>
+                        <Label text="C" styleClass="row-letter"/>
+                    </HBox>
+                    <HBox styleClass="seat-row">
+                        <Region styleClass="zone-cell"/>
+                        <Label text="D" styleClass="row-letter"/>
+                        <HBox styleClass="seats">
+                            <ToggleButton text="1" userData="D1" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="2" userData="D2" styleClass="seat" onAction="#onSeatClick"/>
+                            <ToggleButton text="3" userData="D3" styleClass="seat" onAction="#onSeatClick"/>
+                            <Region styleClass="aisle"/>
+                            <ToggleButton text="4" userData="D4" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="5" userData="D5" styleClass="seat" onAction="#onSeatClick"/>
+                            <ToggleButton text="6" userData="D6" styleClass="seat" onAction="#onSeatClick"/>
+                        </HBox>
+                        <Label text="D" styleClass="row-letter"/>
+                    </HBox>
+                    <HBox styleClass="seat-row, zone-break">
+                        <VBox styleClass="zone-cell"><Label text="Ζώνη Γ" styleClass="zone-name"/><Label text="€9 / θέση" styleClass="caption"/></VBox>
+                        <Label text="E" styleClass="row-letter"/>
+                        <HBox styleClass="seats">
+                            <ToggleButton text="1" userData="E1" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <StackPane><ToggleButton text="2" userData="E2" styleClass="seat, recommended" onAction="#onSeatClick"/><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT"/></StackPane>
+                            <StackPane><ToggleButton text="3" userData="E3" styleClass="seat, recommended" onAction="#onSeatClick"/><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT"/></StackPane>
+                            <Region styleClass="aisle"/>
+                            <ToggleButton text="4" userData="E4" styleClass="seat" onAction="#onSeatClick"/>
+                            <ToggleButton text="5" userData="E5" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="6" userData="E6" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                        </HBox>
+                        <Label text="E" styleClass="row-letter"/>
+                    </HBox>
+                    <HBox styleClass="seat-row">
+                        <Region styleClass="zone-cell"/>
+                        <Label text="F" styleClass="row-letter"/>
+                        <HBox styleClass="seats">
+                            <ToggleButton text="1" userData="F1" styleClass="seat" onAction="#onSeatClick"/>
+                            <ToggleButton text="2" userData="F2" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="3" userData="F3" styleClass="seat" onAction="#onSeatClick"/>
+                            <Region styleClass="aisle"/>
+                            <ToggleButton text="4" userData="F4" styleClass="seat, reserved" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton>
+                            <ToggleButton text="5" userData="F5" styleClass="seat" onAction="#onSeatClick"/>
+                            <ToggleButton text="6" userData="F6" styleClass="seat, blocked" onAction="#onSeatClick"><graphic><FontIcon iconLiteral="fas-lock"/></graphic></ToggleButton>
+                        </HBox>
+                        <Label text="F" styleClass="row-letter"/>
+                    </HBox>
+                    <Label text="ΕΞΟΔΟΣ / ΕΥΚΟΛΗ ΠΡΟΣΒΑΣΗ ↓ ΣΕΙΡΕΣ E–F, ΘΕΣΕΙΣ ΔΙΑΔΡΟΜΟΥ" styleClass="tiny, exit-note"/>
+                </VBox>
+
+                <HBox styleClass="legend" maxWidth="-Infinity">
+                    <VBox.margin><Insets top="24"/></VBox.margin>
+                    <Label text="Διαθέσιμη"><graphic><ToggleButton styleClass="seat, small" mouseTransparent="true" focusTraversable="false"/></graphic></Label>
+                    <Label text="Επιλεγμένη"><graphic><ToggleButton styleClass="seat, small" selected="true" mouseTransparent="true" focusTraversable="false"><graphic><FontIcon iconLiteral="fas-check"/></graphic></ToggleButton></graphic></Label>
+                    <Label text="Κρατημένη"><graphic><ToggleButton styleClass="seat, small, reserved" mouseTransparent="true" focusTraversable="false"><graphic><FontIcon iconLiteral="fas-times"/></graphic></ToggleButton></graphic></Label>
+                    <Label text="Μη διαθέσιμη"><graphic><ToggleButton styleClass="seat, small, blocked" mouseTransparent="true" focusTraversable="false"><graphic><FontIcon iconLiteral="fas-lock"/></graphic></ToggleButton></graphic></Label>
+                    <Label text="Προτεινόμενη"><graphic><StackPane><ToggleButton styleClass="seat, small, recommended" mouseTransparent="true" focusTraversable="false"/><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT"/></StackPane></graphic></Label>
+                </HBox>
+
+                <HBox fx:id="statusBox" styleClass="status" maxWidth="-Infinity" visible="false" managed="false">
+                    <VBox.margin><Insets top="16"/></VBox.margin>
+                    <FontIcon iconLiteral="fas-info-circle" iconSize="12"/>
+                    <Label fx:id="statusLabel" text="Η θέση E2 προστέθηκε · €9"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Sidebar -->
+    <right>
+        <VBox styleClass="sidebar, panel" prefWidth="330">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                <VBox styleClass="sidebar-body">
+                    <!-- Ticket count -->
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Αριθμός εισιτηρίων" styleClass="section-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox styleClass="box, counter" alignment="CENTER">
+                            <Button styleClass="counter-btn" onAction="#onDecrease"><graphic><FontIcon iconLiteral="fas-minus" iconSize="11"/></graphic></Button>
+                            <Label fx:id="countLabel" text="2" styleClass="counter-value"/>
+                            <Button styleClass="counter-btn" onAction="#onIncrease"><graphic><FontIcon iconLiteral="fas-plus" iconSize="11"/></graphic></Button>
+                        </HBox>
+                    </HBox>
+
+                    <!-- Suggestions -->
+                    <VBox>
+                        <Label text="Προτάσεις για σένα" styleClass="title">
+                            <graphic><FontIcon iconLiteral="fas-magic" iconSize="13"/></graphic>
+                        </Label>
+                        <Label fx:id="criteriaLabel" text="χαμηλή τιμή › ορατότητα › άνεση › πρόσβαση" styleClass="caption, subtle">
+                            <VBox.margin><Insets top="2" bottom="10"/></VBox.margin>
+                        </Label>
+                        <VBox fx:id="suggestionList" spacing="8">
+                            <VBox styleClass="box, suggestion">
+                                <HBox alignment="TOP_LEFT">
+                                    <VBox>
+                                        <Label text="#1 Σειρά E · 2, 3" styleClass="section-label"/>
+                                        <HBox><Label text="Ζώνη Γ · σύνολο " styleClass="caption"/><Label text="€18" styleClass="caption, semibold, ink"/></HBox>
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="Επιλογή" styleClass="btn-xs" userData="E2,E3" onAction="#onChooseSuggestion"/>
+                                </HBox>
+                                <HBox styleClass="suggestion-scores">
+                                    <HBox styleClass="score"><Label text="Ορατότητα" styleClass="tiny"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot"/><Region styleClass="rating-dot"/></HBox></HBox>
+                                    <HBox styleClass="score"><Label text="Άνεση" styleClass="tiny"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot"/><Region styleClass="rating-dot"/></HBox></HBox>
+                                </HBox>
+                            </VBox>
+                            <VBox styleClass="box, suggestion">
+                                <HBox alignment="TOP_LEFT">
+                                    <VBox>
+                                        <Label text="#2 Σειρά C · 4, 5" styleClass="section-label"/>
+                                        <HBox><Label text="Ζώνη Β · σύνολο " styleClass="caption"/><Label text="€30" styleClass="caption, semibold, ink"/></HBox>
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="Επιλογή" styleClass="btn-xs" userData="C4,C5" onAction="#onChooseSuggestion"/>
+                                </HBox>
+                                <HBox styleClass="suggestion-scores">
+                                    <HBox styleClass="score"><Label text="Ορατότητα" styleClass="tiny"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/></HBox></HBox>
+                                    <HBox styleClass="score"><Label text="Άνεση" styleClass="tiny"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot"/></HBox></HBox>
+                                </HBox>
+                            </VBox>
+                            <VBox styleClass="box, suggestion">
+                                <HBox alignment="TOP_LEFT">
+                                    <VBox>
+                                        <Label text="#3 Σειρά C · 1, 2" styleClass="section-label"/>
+                                        <HBox><Label text="Ζώνη Β · σύνολο " styleClass="caption"/><Label text="€30" styleClass="caption, semibold, ink"/></HBox>
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="Επιλογή" styleClass="btn-xs" userData="C1,C2" onAction="#onChooseSuggestion"/>
+                                </HBox>
+                                <HBox styleClass="suggestion-scores">
+                                    <HBox styleClass="score"><Label text="Ορατότητα" styleClass="tiny"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/></HBox></HBox>
+                                    <HBox styleClass="score"><Label text="Άνεση" styleClass="tiny"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot"/></HBox></HBox>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Seat details (updated on hover) -->
+                    <VBox styleClass="box, seat-info-box">
+                        <Label text="ΛΕΠΤΟΜΕΡΕΙΕΣ ΘΕΣΗΣ" styleClass="overline">
+                            <VBox.margin><Insets bottom="8"/></VBox.margin>
+                        </Label>
+                        <Label fx:id="seatInfoHint" text="Πέρασε τον δείκτη πάνω από μια θέση για λεπτομέρειες." styleClass="meta, subtle" wrapText="true"/>
+                        <VBox fx:id="seatInfo" spacing="6" visible="false" managed="false">
+                            <Label text="Θέση E2 · Ζώνη Γ · €9" styleClass="section-label"/>
+                            <HBox styleClass="info-row"><Label text="Ορατότητα" styleClass="meta"/><Region HBox.hgrow="ALWAYS"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot"/><Region styleClass="rating-dot"/></HBox></HBox>
+                            <HBox styleClass="info-row"><Label text="Άνεση" styleClass="meta"/><Region HBox.hgrow="ALWAYS"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot"/><Region styleClass="rating-dot"/></HBox></HBox>
+                            <HBox styleClass="info-row"><Label text="Εύκολη πρόσβαση" styleClass="meta"/><Region HBox.hgrow="ALWAYS"/><HBox styleClass="dots"><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot, on"/><Region styleClass="rating-dot"/><Region styleClass="rating-dot"/></HBox></HBox>
+                            <HBox styleClass="info-row"><Label text="Απόσταση από σκηνή" styleClass="meta"/><Region HBox.hgrow="ALWAYS"/><Label text="≈ 8.1 m" styleClass="meta, mono"/></HBox>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Summary -->
+            <VBox styleClass="summary">
+                <FlowPane fx:id="chipPane" hgap="6" vgap="6">
+                    <Label text="Δεν έχεις επιλέξει θέσεις ακόμα." styleClass="meta, subtle"/>
+                </FlowPane>
+                <Label fx:id="countWarning" text="Έχεις επιλέξει 1 από 2 εισιτήρια." styleClass="caption, warn" visible="false" managed="false"/>
+                <HBox alignment="BASELINE_LEFT">
+                    <Label text="Σύνολο" styleClass="muted"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="totalLabel" text="€0" styleClass="h3"/>
+                </HBox>
+                <Button fx:id="continueBtn" text="Συνέχεια στο checkout" styleClass="btn, btn-primary, btn-block" disable="true" onAction="#onContinue"/>
+            </VBox>
+        </VBox>
+    </right>
+</BorderPane>
