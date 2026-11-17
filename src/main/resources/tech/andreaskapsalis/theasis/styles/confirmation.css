@@ -1,0 +1,44 @@
+.confirmation { -fx-padding: 32 40; -fx-alignment: top-center; }
+.success { -fx-alignment: top-center; }
+.success-icon { -fx-icon-color: -ink; }
+.booking-code {
+    -fx-padding: 2 6;
+    -fx-border-color: -ink;
+    -fx-border-radius: 4;
+    -fx-font-family: "Consolas";
+    -fx-font-weight: bold;
+}
+
+.ticket {
+    -fx-background-color: white;
+    -fx-border-color: -ink;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.ticket-body { -fx-padding: 16; -fx-spacing: 4; }
+.ticket-overline { -fx-font-size: 10px; }
+.ticket-facts { -fx-spacing: 16; -fx-padding: 4 0 0 0; }
+.fact { -fx-font-size: 12px; -fx-font-weight: bold; }
+.ticket-stub {
+    -fx-min-width: 96;
+    -fx-spacing: 4;
+    -fx-alignment: center;
+    -fx-background-color: -panel;
+    -fx-background-radius: 0 7 7 0;
+    -fx-border-color: transparent transparent transparent -ink;
+    -fx-border-style: dashed;
+}
+.qr {
+    -fx-min-width: 56; -fx-min-height: 56; -fx-max-width: 56; -fx-max-height: 56;
+    -fx-border-color: -ink;
+}
+.qr-code { -fx-fill: -ink; }
+
+.booking-summary {
+    -fx-alignment: center-left;
+    -fx-padding: 12 16;
+    -fx-background-color: -panel;
+    -fx-border-color: -line-soft;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}

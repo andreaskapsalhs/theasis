@@ -1,0 +1,37 @@
+.checkout { -fx-padding: 24 40; }
+.checkout-form { -fx-spacing: 28; }
+.field { -fx-spacing: 6; }
+
+.pay-option {
+    -fx-max-width: infinity;
+    -fx-padding: 10 12;
+    -fx-background-color: -line-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-graphic-text-gap: 8;
+}
+.pay-option:selected {
+    -fx-background-color: -ring, -ink, white;
+    -fx-background-insets: -2, 0, 1;
+    -fx-background-radius: 8, 6, 5;
+}
+
+.terms-text > .text { -fx-fill: -ink; }
+.terms-text > .hyperlink {
+    -fx-padding: 0;
+    -fx-text-fill: -ink;
+    -fx-underline: true;
+    -fx-border-width: 0;
+}
+.terms-text > .hyperlink:visited { -fx-text-fill: -ink; }
+
+/* Summary sidebar */
+.summary-panel {
+    -fx-padding: 20;
+    -fx-border-color: transparent transparent transparent -line;
+}
+.thumb { -fx-min-width: 64; -fx-max-width: 64; -fx-min-height: 80; -fx-max-height: 80; }
+.summary-seats {
+    -fx-border-color: -line-soft transparent -line-soft transparent;
+}
+.summary-line { -fx-padding: 8 0; -fx-alignment: center-left; }
