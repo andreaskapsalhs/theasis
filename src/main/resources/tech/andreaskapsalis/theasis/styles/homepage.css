@@ -20,12 +20,15 @@
 
 .featured-card { -fx-border-color: -ink; }
 .featured-poster {
-    -fx-min-height: 190;
-    -fx-pref-height: 190;
+    -fx-min-height: 320;
+    -fx-pref-height: 320;
     -fx-border-width: 0 1 0 0;
     -fx-background-radius: 8 0 0 8;
 }
-.featured-body { -fx-padding: 20; }
+.featured-body { -fx-padding: 28; }
+.featured-title { -fx-font-size: 32px; }
+.featured-meta { -fx-font-size: 14px; }
+.featured-description { -fx-font-size: 15px; }
 .pill-dark {
     -fx-background-color: -ink;
     -fx-background-radius: 6;

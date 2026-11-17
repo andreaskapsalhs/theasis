@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.collections.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-<?import org.kordamp.ikonli.javafx.*?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 
-<BorderPane prefHeight="1080" prefWidth="1920" styleClass="with-search" stylesheets="@../styles/common.css, @../styles/homepage.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="tech.andreaskapsalis.theasis.controllers.HomepageController">
+<BorderPane prefHeight="1080" prefWidth="1920" styleClass="with-search" stylesheets="@../styles/common.css, @../styles/homepage.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.HomepageController">
     <top>
         <fx:include source="header.fxml" />
     </top>
@@ -77,13 +88,13 @@
                         <Label styleClass="chip, chip-dark" text="Κορυφαία πρόταση">
                             <graphic><FontIcon iconLiteral="fas-magic" iconSize="10" /></graphic>
                         </Label>
-                        <Label fx:id="featuredTitle" styleClass="h3" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true">
+                        <Label fx:id="featuredTitle" styleClass="h3, featured-title" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true">
                             <VBox.margin><Insets top="12" /></VBox.margin>
                         </Label>
-                        <Label fx:id="featuredMeta" styleClass="meta" text="Κωμωδία · Θέατρο Αθηνά · 1 ώρα 50′">
+                        <Label fx:id="featuredMeta" styleClass="meta, featured-meta" text="Κωμωδία · Θέατρο Αθηνά · 1 ώρα 50′">
                             <VBox.margin><Insets top="4" /></VBox.margin>
                         </Label>
-                        <Label fx:id="featuredDescription" maxHeight="44" styleClass="body" text="Ο Μολιέρος σε μια ξέφρενη παράσταση για έναν υποχόνδριο που φοβάται τα πάντα εκτός από τους γιατρούς του." wrapText="true">
+                        <Label fx:id="featuredDescription" maxHeight="96" styleClass="body, featured-description" text="Ο Μολιέρος σε μια ξέφρενη παράσταση για έναν υποχόνδριο που φοβάται τα πάντα εκτός από τους γιατρούς του." wrapText="true">
                             <VBox.margin><Insets top="12" /></VBox.margin>
                         </Label>
                         <Region VBox.vgrow="ALWAYS" />
@@ -91,7 +102,7 @@
                             <Label styleClass="subtle" text="από " />
                             <Label fx:id="featuredPrice" styleClass="semibold" text="€9">
                         <font>
-                           <Font size="24.0" />
+                           <Font size="34.0" />
                         </font></Label>
                             <Region HBox.hgrow="ALWAYS" />
                             <Label styleClass="pill-dark" text="Δες λεπτομέρειες" />
@@ -103,7 +114,7 @@
                 </GridPane>
 
                 <!-- Other recommendations (5 columns, 2 rows) -->
-                <GridPane fx:id="showGrid" hgap="20" vgap="20" VBox.vgrow="ALWAYS">
+                <GridPane fx:id="showGrid" hgap="20" prefWidth="1669.0" vgap="20" VBox.vgrow="ALWAYS">
                     <columnConstraints>
                         <ColumnConstraints percentWidth="20" />
                         <ColumnConstraints percentWidth="20" />
@@ -121,9 +132,7 @@
                                 <Label styleClass="meta, ink" text="€10-24" />
                                 <Region HBox.hgrow="ALWAYS" />
                                 <Label styleClass="caption" text="88%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Αγαπημένο είδος" />
-                        </VBox>
+                            </HBox>                        </VBox>
                     </VBox>
 
                     <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="teleftaio" GridPane.columnIndex="1" GridPane.rowIndex="0">
@@ -135,121 +144,7 @@
                                 <Label styleClass="meta, ink" text="€8-20" />
                                 <Region HBox.hgrow="ALWAYS" />
                                 <Label styleClass="caption" text="68%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Χαμηλή τιμή" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="electra" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Ηλέκτρα" wrapText="true" />
-                            <Label styleClass="caption" text="Τραγωδία" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€12–28" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="81%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Χαμηλή τιμή" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="vyssinokipos" GridPane.columnIndex="3" GridPane.rowIndex="0">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Ο Βυσσινόκηπος" wrapText="true" />
-                            <Label styleClass="caption" text="Δράμα" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€14–32" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="94%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Χαμηλή τιμή" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="boulevard" GridPane.columnIndex="4" GridPane.rowIndex="0">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Νύχτες στο Μπουλβάρ" wrapText="true" />
-                            <Label styleClass="caption" text="Μιούζικαλ" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€16–38" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="90%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Χαμηλή τιμή" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="glaros" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Ο Γλάρος" wrapText="true" />
-                            <Label styleClass="caption" text="Δράμα" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€12–26" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="85%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Δημοφιλές" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="medeia" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Μήδεια" wrapText="true" />
-                            <Label styleClass="caption" text="Τραγωδία" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€13–30" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="79%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Νέα παράσταση" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="archontochoriatis" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Ο Αρχοντοχωριάτης" wrapText="true" />
-                            <Label styleClass="caption" text="Κωμωδία" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€9–20" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="72%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Χαμηλή τιμή" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="rebetiko" GridPane.columnIndex="3" GridPane.rowIndex="1">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Ρεμπέτικο Όνειρο" wrapText="true" />
-                            <Label styleClass="caption" text="Μιούζικαλ" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€15–34" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="83%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Νέα παράσταση" />
-                        </VBox>
-                    </VBox>
-
-                    <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="ploutos" GridPane.columnIndex="4" GridPane.rowIndex="1">
-                        <StackPane styleClass="img-ph, show-poster" VBox.vgrow="ALWAYS"><Region styleClass="img-ph-cross" /><Label text="ΑΦΙΣΑ" /></StackPane>
-                        <VBox styleClass="show-body">
-                            <Label styleClass="title" text="Ο Πλούτος" wrapText="true" />
-                            <Label styleClass="caption" text="Κωμωδία" />
-                            <HBox styleClass="show-stats">
-                                <Label styleClass="meta, ink" text="€11–23" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="74%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
-                            </HBox>
-                            <Label styleClass="chip" text="Χαμηλή τιμή" />
-                        </VBox>
+                            </HBox>                        </VBox>
                     </VBox>
                <rowConstraints>
                   <RowConstraints percentHeight="50" vgrow="ALWAYS" />
