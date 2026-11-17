@@ -8,7 +8,6 @@
 .tagline-emph {
     -fx-font-family: "Segoe UI";
     -fx-font-weight: bold;
-    -fx-font-style: italic;
     -fx-font-size: 42px;
 }
 
@@ -17,7 +16,6 @@
 
 .demo-box {
     -fx-border-color: -line-strong;
-    -fx-border-style: dashed;
     -fx-border-radius: 6;
     -fx-padding: 12;
 }

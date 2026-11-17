@@ -53,9 +53,6 @@
                 <Label styleClass="h2" text="Σύνδεση">
                     <VBox.margin><Insets top="24" /></VBox.margin>
                 </Label>
-                <Label styleClass="body" text="Συνδέσου για προτάσεις στα μέτρα σου.">
-                    <VBox.margin><Insets top="4" /></VBox.margin>
-                </Label>
             </VBox>
 
             <HBox fx:id="formError" managed="false" styleClass="alert-error" visible="false">
@@ -88,7 +85,7 @@
                 <Label styleClass="overline" text="ΛΟΓΑΡΙΑΣΜΟΙ DEMO">
                     <VBox.margin><Insets bottom="8" /></VBox.margin>
                 </Label>
-                <Button onAction="#onDemoAccount" styleClass="demo-row" userData="xrhstos21@gmail.com">
+                <Button onAction="#onDemoAccountClick" styleClass="demo-row" userData="xrhstos21@gmail.com">
                     <graphic>
                         <HBox>
                             <Label text="xrhstos21@gmail.com" />
@@ -97,7 +94,7 @@
                         </HBox>
                     </graphic>
                 </Button>
-                <Button onAction="#onDemoAccount" styleClass="demo-row" userData="maria51@gmail.com">
+                <Button onAction="#onDemoAccountClick" styleClass="demo-row" userData="maria51@gmail.com">
                     <graphic>
                         <HBox>
                             <Label text="maria51@gmail.com" />
