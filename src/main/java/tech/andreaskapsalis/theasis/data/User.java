@@ -11,6 +11,7 @@ public class User {
     private String email;
     private String password;
     private String name;
+    private String logoFileName;
     private String persona; // budget | premium
     private List<String> favGenres;
 }

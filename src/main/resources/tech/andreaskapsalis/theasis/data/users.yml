@@ -1,7 +1,8 @@
 - email: xrhstos21@gmail.com
   # ΠΡΟΦΑΝΩΣ ΕΙΝΑΙ ΓΙΑ ΤΟ DEMO (!)
   password: passworD123
-  name: Χρήστος Παπαδόπουλος
+  name: Χρήστος Παππαδόπουλος
+  logoFileName: xrhstos_logo.png
   persona: budget
   favGenres: [Κωμωδία]
 
@@ -9,5 +10,6 @@
   # ΠΡΟΦΑΝΩΣ ΕΙΝΑΙ ΓΙΑ ΤΟ DEMO (!)
   password: Pass5123
   name: Μαρία Γεωργίου
+  logoFileName: maria_logo.png
   persona: premium
   favGenres: [Δράμα]
