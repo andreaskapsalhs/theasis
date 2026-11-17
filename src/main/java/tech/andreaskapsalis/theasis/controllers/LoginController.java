@@ -13,6 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 import tech.andreaskapsalis.theasis.app.SceneManager;
+import tech.andreaskapsalis.theasis.app.Session;
 import tech.andreaskapsalis.theasis.app.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.User;
@@ -99,7 +100,10 @@ public class LoginController {
         } else if (!user.getPassword().equals(inputPassword)) {
             formErrorLabel.setText("Λάθος κωδικός.");
             Utils.showNode(formError);
-        } else SceneManager.showScene("homepage");
+        } else {
+            Session.login(user);
+            SceneManager.showScene("homepage");
+        }
     }
 
     @FXML

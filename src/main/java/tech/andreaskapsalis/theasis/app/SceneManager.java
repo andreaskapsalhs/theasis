@@ -39,6 +39,9 @@ public final class SceneManager {
     }
 
     public static void showScene(String view) {
+        // Τσέκαρεις εάν είναι authenticated πάντα
+        if (!view.equals("login") && !Session.isLoggedIn()) view = "login";
+
         Parent root = loadScene(view);
         if (stage.getScene() == null) stage.setScene(new Scene(root));
         else stage.getScene().setRoot(root);
