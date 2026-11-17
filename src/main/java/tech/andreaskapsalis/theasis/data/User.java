@@ -1,11 +1,16 @@
 package tech.andreaskapsalis.theasis.data;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.List;
 
+@Getter
+@Setter
 public class User {
-    public String email;
-    public String password;
-    public String name;
-    public String persona; // budget | premium
-    public List<String> favGenres;
+    private String email;
+    private String password;
+    private String name;
+    private String persona; // budget | premium
+    private List<String> favGenres;
 }

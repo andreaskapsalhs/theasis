@@ -5,6 +5,7 @@ module tech.andreaskapsalis.theasis {
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.ikonli.fontawesome5;
     requires org.yaml.snakeyaml;
+    requires static lombok;
 
     exports tech.andreaskapsalis.theasis.app;
     opens tech.andreaskapsalis.theasis.app to javafx.fxml;

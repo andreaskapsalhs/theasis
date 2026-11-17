@@ -1,17 +1,22 @@
 package tech.andreaskapsalis.theasis.data;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.List;
 import java.util.Map;
 
+@Getter
+@Setter
 public class Performance {
-    public String id;
-    public String title;
-    public String genre;
-    public String venue;
-    public String hall;
-    public String duration;
-    public String description;
-    public int popularity;
-    public Map<String, Integer> prices; // zone id -> price
-    public List<Showing> showings;
+    private String id;
+    private String title;
+    private String genre;
+    private String venue;
+    private String hall;
+    private String duration;
+    private String description;
+    private int popularity;
+    private Map<String, Integer> prices; // zone id -> price
+    private List<Showing> showings;
 }

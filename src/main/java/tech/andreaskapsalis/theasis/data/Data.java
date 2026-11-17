@@ -1,5 +1,6 @@
 package tech.andreaskapsalis.theasis.data;
 
+import lombok.Getter;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
@@ -14,19 +15,11 @@ import java.util.List;
  */
 public final class Data {
     private static final String BASE_DIR = "/tech/andreaskapsalis/theasis/data/";
-    private static final Data INSTANCE = new Data();
 
-    public final List<User> users = loadYMLFile("users.yml", User[].class);
-    public final List<Performance> performances = loadYMLFile("performances.yml", Performance[].class);
-    public final List<Zone> zones = loadYMLFile("zones.yml", Zone[].class);
-    public final List<Seat> seats = loadYMLFile("seats.yml", Seat[].class);
-
-    private Data() {
-    }
-
-    public static Data get() {
-        return INSTANCE;
-    }
+    @Getter private static final List<User> users = loadYMLFile("users.yml", User[].class);
+    @Getter private static final List<Performance> performances = loadYMLFile("performances.yml", Performance[].class);
+    @Getter private static final List<Zone> zones = loadYMLFile("zones.yml", Zone[].class);
+    @Getter private static final List<Seat> seats = loadYMLFile("seats.yml", Seat[].class);
 
     // Μέθοδος για την μετατροπή των YML data σε List με τις αντίστοιχες κλάσεις που έχουν το ίδιο schema
     // TODO: Μήπως αλλαχτούν σε Records αντί για classes (!)
