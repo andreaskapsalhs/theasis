@@ -1,17 +1,36 @@
 package tech.andreaskapsalis.theasis.app;
 
 import javafx.stage.Stage;
+import tech.andreaskapsalis.theasis.data.Data;
+import tech.andreaskapsalis.theasis.data.User;
 
 public class Homepage extends javafx.application.Application {
     @Override
     public void start(Stage stage) {
         SceneManager.initialize(stage);
-        SceneManager.showScene("login");
 
         stage.setTitle("Theasis");
         stage.setMinWidth(1200);
         stage.setMinHeight(760);
         stage.setMaximized(true);
+
+        String lastUserEmail = Config.getLastUserEmail();
+        User user = null;
+
+        if (lastUserEmail != null) {
+            user = Data.getUsers().stream()
+                    .filter(u -> u.getEmail().equalsIgnoreCase(lastUserEmail))
+                    .findFirst()
+                    .orElse(null);
+        }
+
+        if (user != null) {
+            Session.login(user);
+            SceneManager.showScene("homepage");
+        } else {
+            SceneManager.showScene("login");
+        }
+
         stage.show();
     }
 }

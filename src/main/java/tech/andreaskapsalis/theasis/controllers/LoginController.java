@@ -14,6 +14,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.Session;
+import tech.andreaskapsalis.theasis.app.Config;
 import tech.andreaskapsalis.theasis.app.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.User;
@@ -101,6 +102,7 @@ public class LoginController {
             formErrorLabel.setText("Λάθος κωδικός.");
             Utils.showNode(formError);
         } else {
+            Config.setLastUserEmail(inputMail);
             Session.login(user);
             SceneManager.showScene("homepage");
         }

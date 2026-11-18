@@ -37,3 +37,5 @@ $RECYCLE.BIN/
 # Editor temp files
 *.swp
 *~
+# Local demo config
+config.properties

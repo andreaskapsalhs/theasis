@@ -6,6 +6,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import tech.andreaskapsalis.theasis.app.Config;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.Session;
 import tech.andreaskapsalis.theasis.data.User;
@@ -57,7 +58,7 @@ public class HeaderController {
 
     @FXML
     private void onLogout() {
+        Config.setLastUserEmail(null);
         Session.logout();
-        SceneManager.showScene("login");
     }
 }

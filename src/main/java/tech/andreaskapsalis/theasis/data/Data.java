@@ -12,7 +12,7 @@ import java.io.UncheckedIOException;
 import java.util.List;
 
 /**
- * Singleton κλάση για να φορτώνει τα dummy data από τα YML files
+ * Κλάση με static πεδία για να φορτώνει τα dummy data από τα YML files
  */
 @NoArgsConstructor
 public final class Data {
