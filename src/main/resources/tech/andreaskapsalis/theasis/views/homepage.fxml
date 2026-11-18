@@ -49,7 +49,7 @@
                     <Region HBox.hgrow="ALWAYS" />
                     <Label fx:id="priceLabel" styleClass="field-label, mono, price-value" text="€40" />
                 </HBox>
-                <Slider fx:id="priceSlider" max="40" min="8" value="40" />
+                <Slider fx:id="priceSlider" max="40" min="8" value="40" snapToTicks="true" majorTickUnit="1" />
                 <HBox>
                     <Label styleClass="tiny, mono" text="€8" />
                     <Region HBox.hgrow="ALWAYS" />
@@ -80,7 +80,7 @@
                         <ColumnConstraints percentWidth="56.5" />
                         <ColumnConstraints percentWidth="43.5" />
                     </columnConstraints>
-                    <StackPane styleClass="img-ph, featured-poster" GridPane.columnIndex="0">
+                    <StackPane fx:id="featuredPoster" styleClass="img-ph, featured-poster" GridPane.columnIndex="0">
                         <Region styleClass="img-ph-cross" />
                         <Label text="IMAGEVIEW - ΑΦΙΣΑ" />
                     </StackPane>
