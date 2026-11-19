@@ -22,7 +22,7 @@
 
 <BorderPane prefHeight="1080" prefWidth="1920" styleClass="with-search" stylesheets="@../styles/common.css, @../styles/homepage.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.HomepageController">
     <top>
-        <fx:include source="header.fxml" />
+        <fx:include fx:id="header" source="header.fxml" />
     </top>
 
     <!-- Filters -->

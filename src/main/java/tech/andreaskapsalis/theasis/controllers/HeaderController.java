@@ -1,5 +1,7 @@
 package tech.andreaskapsalis.theasis.controllers;
 
+import javafx.beans.property.StringProperty;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -21,6 +23,9 @@ public class HeaderController {
     @FXML private ImageView avatarImage;
     @FXML private Label userNameLabel;
 
+    // Callback για να γινει fire στο HomepageController
+    private Runnable onSearchCallback;
+
     @FXML
     private void initialize() {
         User user = Session.getCurrentUser();
@@ -37,6 +42,24 @@ public class HeaderController {
         avatarImage.setManaged(hasLogo);
         avatarLabel.setVisible(!hasLogo);
         avatarLabel.setManaged(!hasLogo);
+    }
+
+    public void setOnSearch(Runnable callback) {
+        this.onSearchCallback = callback;
+    }
+
+    @FXML
+    private void onSearch() {
+        if (onSearchCallback != null) onSearchCallback.run();
+    }
+
+    public String getSearchText() {
+        return searchField.getText();
+    }
+
+    // Μας δίνει το textProperty (δες docs: https://docs.oracle.com/javafx/2/api/javafx/scene/control/TextInputControl.TextProperty.html)
+    public StringProperty searchTextProperty() {
+        return searchField.textProperty();
     }
 
     private static Image loadLogo(String fileName) {
@@ -61,4 +84,5 @@ public class HeaderController {
         Config.setLastUserEmail(null);
         Session.logout();
     }
+
 }

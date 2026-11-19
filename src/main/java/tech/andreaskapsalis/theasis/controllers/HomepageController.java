@@ -1,5 +1,6 @@
 package tech.andreaskapsalis.theasis.controllers;
 
+import javafx.beans.property.StringProperty;
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
@@ -7,6 +8,8 @@ import javafx.scene.effect.BlurType;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
@@ -24,6 +27,8 @@ import java.io.InputStream;
 import java.util.Comparator;
 import java.util.IntSummaryStatistics;
 import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 
 public class HomepageController {
@@ -37,8 +42,6 @@ public class HomepageController {
     private Label priceLabel;
     @FXML
     private Label greetingLabel;
-    @FXML
-    private Label criteriaLabel;
     @FXML
     private VBox emptyState;
     @FXML
@@ -55,6 +58,8 @@ public class HomepageController {
     private Label featuredPrice;
     @FXML
     private GridPane showGrid;
+
+    @FXML HeaderController headerController;
 
     // Είναι sorted κατά δημοφιλία by default
     private List<Performance> performanceList = Data.getPerformances().stream()
@@ -83,11 +88,18 @@ public class HomepageController {
         genreBox.valueProperty().addListener((obsV, oldV, newV) -> {
             refresh();
         });
+
+        // Δίνουμε ως callback την refresh
+        headerController.setOnSearch(this::refresh);
     }
 
     private void refresh() {
         showFeatured(genreBox.getValue().equals("Όλα") ? null : genreBox.getValue());
-        List<Performance> filteredList = applyFilters();
+        List<Performance> filteredList = performanceList.stream()
+                .filter(genreFilter())
+                .filter(priceFilter())
+                .filter(nameFilter())
+                .toList();
         renderPerformanceList(filteredList, featuredTitle.getText());
     }
 
@@ -129,16 +141,20 @@ public class HomepageController {
         if (featuredImage != null) setPosterImage(featuredPoster, featuredImage, true, false, false, true);   // radius 8 0 0 8
     }
 
-    private List<Performance> applyFilters() {
+    private Predicate<Performance> genreFilter() {
         String genre = genreBox.getValue();
+        return p -> "Όλα".equals(genre) || p.getGenre().equalsIgnoreCase(genre);
+    }
+
+    private Predicate<Performance> priceFilter() {
         int maxPrice = (int) priceSlider.getValue();
+        return p -> p.getPrices().values().stream()
+                .mapToInt(Integer::intValue).min().orElse(Integer.MAX_VALUE) <= maxPrice;
+    }
 
-        List<Performance> filtered = performanceList.stream()
-                .filter(p -> "Όλα".equals(genre) || p.getGenre().equalsIgnoreCase(genre))
-                .filter(p -> p.getPrices().values().stream().mapToInt(Integer::intValue).min().orElse(Integer.MAX_VALUE) <= maxPrice)
-                .toList();
-
-        return filtered;
+    private Predicate<Performance> nameFilter() {
+        String query = headerController.getSearchText().trim().toLowerCase();
+        return p -> p.getTitle().toLowerCase().contains(query);
     }
 
     private void renderPerformanceList(List<Performance> performanceList, String featuredPerformanceTitle) {
