@@ -25,7 +25,7 @@ public class Homepage extends javafx.application.Application {
         }
 
         if (user != null) {
-            Session.login(user);
+            SessionState.login(user);
             SceneManager.showScene("homepage");
         } else {
             SceneManager.showScene("login");

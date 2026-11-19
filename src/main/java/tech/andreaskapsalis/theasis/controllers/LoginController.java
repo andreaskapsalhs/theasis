@@ -13,7 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 import tech.andreaskapsalis.theasis.app.SceneManager;
-import tech.andreaskapsalis.theasis.app.Session;
+import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.Config;
 import tech.andreaskapsalis.theasis.app.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
@@ -103,7 +103,7 @@ public class LoginController {
             Utils.showNode(formError);
         } else {
             Config.setLastUserEmail(inputMail);
-            Session.login(user);
+            SessionState.login(user);
             SceneManager.showScene("homepage");
         }
     }

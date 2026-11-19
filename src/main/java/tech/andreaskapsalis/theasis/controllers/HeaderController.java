@@ -1,7 +1,6 @@
 package tech.andreaskapsalis.theasis.controllers;
 
 import javafx.beans.property.StringProperty;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -9,8 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import tech.andreaskapsalis.theasis.app.Config;
-import tech.andreaskapsalis.theasis.app.SceneManager;
-import tech.andreaskapsalis.theasis.app.Session;
+import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.data.User;
 
 import java.io.InputStream;
@@ -28,7 +26,7 @@ public class HeaderController {
 
     @FXML
     private void initialize() {
-        User user = Session.getCurrentUser();
+        User user = SessionState.getCurrentUser();
         userNameLabel.setText(user.getName());
 
         // Κυκλικό clip στο εικονίδιο (ίδιο μέγεθος με το fit του ImageView)
@@ -82,7 +80,7 @@ public class HeaderController {
     @FXML
     private void onLogout() {
         Config.setLastUserEmail(null);
-        Session.logout();
+        SessionState.logout();
     }
 
 }

@@ -19,7 +19,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import org.kordamp.ikonli.javafx.FontIcon;
-import tech.andreaskapsalis.theasis.app.Session;
+import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 
@@ -71,7 +71,7 @@ public class HomepageController {
         // Διώχνουμε τα default placeholders απ'το FXML
         showGrid.getChildren().clear();
 
-        String greetingName = Session.getCurrentUser().getName().split(" ")[0].replace("ς", "");
+        String greetingName = SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
         greetingLabel.setText("Γειά σου, " + greetingName);
 
         // Κάνουμε render τo default featured perf
@@ -115,7 +115,7 @@ public class HomepageController {
 
     private void showFeatured(String genre) {
         if (genre == null)
-            genre = Session.getCurrentUser().getFavGenres().get(0);
+            genre = SessionState.getCurrentUser().getFavGenres().get(0);
 
         String finalGenre = genre;
         // Η προτεινόμενη παράσταση για το demo είναι το πιο δημοφιλές performance του αγαπημένου genre του user Ή του δοσμένου genre.
@@ -176,7 +176,7 @@ public class HomepageController {
         Image thumbnail = loadThumbnail(p.getId());
         if (thumbnail != null) setPosterImage(poster, thumbnail, true, true, false, false);   // radius 8 8 0 0
 
-        // Τίτλος και είδος
+        // Τίτλος + είδος
         Label title = new Label(p.getTitle());
         title.getStyleClass().add("title");
         title.setWrapText(true);
@@ -227,6 +227,7 @@ public class HomepageController {
         }
     }
 
+    // Στρογγυλεύει μόνο τις γωνίες που στρογγυλεύει και το CSS της κάρτας (tl, tr, br, bl)
     private static Shape roundedClip(double w, double h, double r, boolean tl, boolean tr, boolean br, boolean bl) {
         Shape shape = new Rectangle(0, 0, w, h);
         ((Rectangle) shape).setArcWidth(2 * r);
@@ -238,6 +239,7 @@ public class HomepageController {
         return shape;
     }
 
+    // Γεμίζει το poster με την εικόνα: κρατά την αναλογία και κάνει center-crop ώστε να καλύπτει όλο το χώρο
     private static void setPosterImage(StackPane box, Image image, boolean tl, boolean tr, boolean br, boolean bl) {
         ImageView view = new ImageView(image);
         view.setPreserveRatio(true);
