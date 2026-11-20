@@ -8,133 +8,140 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <!-- Performance details: description, venue, showings, price zones. -->
-<BorderPane xmlns:fx="http://javafx.com/fxml" prefWidth="1920" prefHeight="1080" stylesheets="@../styles/common.css, @../styles/details.css"
-            fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
+
+<BorderPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/details.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
     <fx:define>
-        <ToggleGroup fx:id="showingGroup"/>
+        <javafx.scene.control.ToggleGroup fx:id="showingGroup" />
     </fx:define>
 
     <top>
-        <fx:include source="header.fxml"/>
+        <fx:include source="header.fxml" />
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
-            <VBox styleClass="details">
-                <Button text="Πίσω στις παραστάσεις" styleClass="link" onAction="#onBack">
-                    <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="13"/></graphic>
-                    <VBox.margin><Insets bottom="20"/></VBox.margin>
-                </Button>
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
+            <VBox alignment="TOP_CENTER" styleClass="details">
+                <VBox maxWidth="1200" VBox.vgrow="ALWAYS">
+                    <Button onAction="#onBack" styleClass="link" text="Πίσω στις παραστάσεις">
+                        <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="13" /></graphic>
+                        <VBox.margin><Insets bottom="20" /></VBox.margin>
+                    </Button>
 
-                <GridPane hgap="40">
-                    <columnConstraints>
-                        <ColumnConstraints percentWidth="46.5"/>
-                        <ColumnConstraints percentWidth="53.5"/>
-                    </columnConstraints>
+                    <Region VBox.vgrow="ALWAYS" />
 
                     <!-- Poster -->
-                    <StackPane styleClass="img-ph, rounded-lg, poster" GridPane.columnIndex="0" GridPane.valignment="TOP">
-                        <Region styleClass="img-ph-cross"/>
-                        <Label text="IMAGEVIEW · ΑΦΙΣΑ ΠΑΡΑΣΤΑΣΗΣ"/>
+                    <StackPane fx:id="posterBox" styleClass="img-ph, rounded-lg, poster">
+                        <Region styleClass="img-ph-cross" />
+                        <Label text="IMAGEVIEW - ΑΦΙΣΑ ΠΑΡΑΣΤΑΣΗΣ" />
+                        <ImageView fx:id="posterImage" managed="false" preserveRatio="true" />
                     </StackPane>
 
-                    <VBox spacing="24" GridPane.columnIndex="1">
+                    <VBox spacing="24">
+                        <VBox.margin><Insets top="24" /></VBox.margin>
                         <!-- Info -->
                         <VBox>
-                            <Label fx:id="genreChip" text="Κωμωδία" styleClass="chip"/>
-                            <Label fx:id="titleLabel" text="Ο Κατά Φαντασίαν Ασθενής" styleClass="h1" wrapText="true">
-                                <VBox.margin><Insets top="12"/></VBox.margin>
-                            </Label>
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <Label fx:id="titleLabel" styleClass="h1" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true" />
+                                <Label fx:id="genreChip" styleClass="chip" text="Κωμωδία" />
+                            </HBox>
                             <HBox spacing="16">
-                                <VBox.margin><Insets top="8"/></VBox.margin>
-                                <Label fx:id="venueLabel" text="Θέατρο Αθηνά · Κεντρική Σκηνή" styleClass="meta">
-                                    <graphic><FontIcon iconLiteral="fas-map-marker-alt" iconSize="12"/></graphic>
+                                <VBox.margin><Insets top="8" /></VBox.margin>
+                                <Label fx:id="venueLabel" styleClass="meta" text="Θέατρο Αθηνά · Κεντρική Σκηνή">
+                                    <graphic><FontIcon iconLiteral="fas-map-marker-alt" iconSize="12" /></graphic>
                                 </Label>
-                                <Label fx:id="durationLabel" text="1 ώρα 50′" styleClass="meta">
-                                    <graphic><FontIcon iconLiteral="far-clock" iconSize="12"/></graphic>
+                                <Label fx:id="durationLabel" styleClass="meta" text="1 ώρα 50′">
+                                    <graphic><FontIcon iconLiteral="far-clock" iconSize="12" /></graphic>
                                 </Label>
                             </HBox>
-                            <Label fx:id="descriptionLabel" styleClass="body" wrapText="true"
-                                   text="Ο Μολιέρος σε μια ξέφρενη παράσταση για έναν υποχόνδριο που φοβάται τα πάντα εκτός από τους γιατρούς του.">
-                                <VBox.margin><Insets top="16"/></VBox.margin>
+                            <Label fx:id="descriptionLabel" styleClass="body" text="Ο Μολιέρος σε μια ξέφρενη παράσταση για έναν υποχόνδριο που φοβάται τα πάντα εκτός από τους γιατρούς του." wrapText="true">
+                                <VBox.margin><Insets top="16" /></VBox.margin>
                             </Label>
                         </VBox>
 
                         <!-- Showings -->
                         <VBox spacing="8">
-                            <Label text="Επίλεξε ημερομηνία &amp; ώρα" styleClass="section-label"/>
+                            <Label styleClass="section-label" text="Επίλεξε ημερομηνία &amp; ώρα" />
                             <GridPane fx:id="showingGrid" hgap="8" vgap="8">
                                 <columnConstraints>
-                                    <ColumnConstraints percentWidth="50"/>
-                                    <ColumnConstraints percentWidth="50"/>
+                                    <ColumnConstraints percentWidth="50" />
+                                    <ColumnConstraints percentWidth="50" />
                                 </columnConstraints>
-                                <ToggleButton fx:id="showing0" styleClass="showing" toggleGroup="$showingGroup" userData="fantasias-0" GridPane.columnIndex="0">
+                                <ToggleButton fx:id="showing0" styleClass="showing" userData="fantasias-0" GridPane.columnIndex="0">
                                     <graphic>
-                                        <HBox styleClass="showing-content" prefWidth="${showing0.width - 26}">
+                                        <HBox prefWidth="${showing0.width - 26}" styleClass="showing-content">
                                             <VBox>
-                                                <Label text="Πεμ 14 Νοε" styleClass="showing-date"/>
-                                                <Label text="20:00" styleClass="showing-time"/>
+                                                <Label styleClass="showing-date" text="Πεμ 14 Νοε" />
+                                                <Label styleClass="showing-time" text="20:00" />
                                             </VBox>
-                                            <Region HBox.hgrow="ALWAYS"/>
-                                            <Label text="20/36 ελεύθερες" styleClass="showing-free"/>
+                                            <Region HBox.hgrow="ALWAYS" />
+                                            <Label styleClass="showing-free" text="20/36 ελεύθερες" />
                                         </HBox>
                                     </graphic>
+                           <toggleGroup>
+                              <ToggleGroup fx:id="showingGroup" />
+                           </toggleGroup>
                                 </ToggleButton>
                                 <ToggleButton fx:id="showing1" styleClass="showing" toggleGroup="$showingGroup" userData="fantasias-1" GridPane.columnIndex="1">
                                     <graphic>
-                                        <HBox styleClass="showing-content" prefWidth="${showing1.width - 26}">
+                                        <HBox prefWidth="${showing1.width - 26}" styleClass="showing-content">
                                             <VBox>
-                                                <Label text="Σαβ 16 Νοε" styleClass="showing-date"/>
-                                                <Label text="20:00" styleClass="showing-time"/>
+                                                <Label styleClass="showing-date" text="Σαβ 16 Νοε" />
+                                                <Label styleClass="showing-time" text="20:00" />
                                             </VBox>
-                                            <Region HBox.hgrow="ALWAYS"/>
-                                            <Label text="21/36 ελεύθερες" styleClass="showing-free"/>
+                                            <Region HBox.hgrow="ALWAYS" />
+                                            <Label styleClass="showing-free" text="21/36 ελεύθερες" />
                                         </HBox>
                                     </graphic>
                                 </ToggleButton>
+                        <rowConstraints>
+                           <RowConstraints />
+                        </rowConstraints>
                             </GridPane>
-                            <Label fx:id="showingError" text="Επίλεξε μια ημερομηνία για να συνεχίσεις." styleClass="error-text"
-                                   visible="false" managed="false"/>
+                            <Label fx:id="showingError" managed="false" styleClass="error-text" text="Επίλεξε μια ημερομηνία για να συνεχίσεις." visible="false" />
                         </VBox>
 
                         <!-- Zones & prices -->
                         <VBox spacing="8">
-                            <Label text="Ζώνες &amp; τιμές" styleClass="section-label"/>
+                            <Label styleClass="section-label" text="Ζώνες &amp; τιμές" />
                             <VBox fx:id="zoneTable" styleClass="box, zone-table">
                                 <HBox styleClass="zone-row, row-divider">
-                                    <Label text="Ζώνη Α"/>
-                                    <Label text=" · σειρές A–B" styleClass="meta, subtle"/>
-                                    <Region HBox.hgrow="ALWAYS"/>
-                                    <Label text="€22" styleClass="price"/>
+                                    <Label text="Ζώνη Α" />
+                                    <Label styleClass="meta, subtle" text=" · σειρές A–B" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label styleClass="price" text="€22" />
                                 </HBox>
                                 <HBox styleClass="zone-row, row-divider">
-                                    <Label text="Ζώνη Β"/>
-                                    <Label text=" · σειρές C–D" styleClass="meta, subtle"/>
-                                    <Region HBox.hgrow="ALWAYS"/>
-                                    <Label text="€15" styleClass="price"/>
+                                    <Label text="Ζώνη Β" />
+                                    <Label styleClass="meta, subtle" text=" · σειρές C–D" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label styleClass="price" text="€15" />
                                 </HBox>
                                 <HBox styleClass="zone-row, row-divider, last">
-                                    <Label text="Ζώνη Γ"/>
-                                    <Label text=" · σειρές E–F" styleClass="meta, subtle"/>
-                                    <Region HBox.hgrow="ALWAYS"/>
-                                    <Label text="€9" styleClass="price"/>
+                                    <Label text="Ζώνη Γ" />
+                                    <Label styleClass="meta, subtle" text=" · σειρές E–F" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label styleClass="price" text="€9" />
                                 </HBox>
                             </VBox>
                         </VBox>
 
-                        <Button text="Επιλογή θέσεων" styleClass="btn, btn-primary, btn-block" onAction="#onSelectSeats"/>
+                        <Button onAction="#onContinue" styleClass="btn, btn-primary, btn-block" text="Επιλογή θέσεων" />
                     </VBox>
-                </GridPane>
+
+                    <Region VBox.vgrow="ALWAYS" />
+                </VBox>
             </VBox>
         </ScrollPane>
     </center>

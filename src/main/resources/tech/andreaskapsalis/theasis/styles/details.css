@@ -1,6 +1,6 @@
 .details { -fx-padding: 24 40; }
 
-.poster { -fx-min-height: 628; -fx-pref-height: 628; }
+.poster { -fx-min-height: 420; -fx-pref-height: 420; }
 
 .showing {
     -fx-max-width: infinity;

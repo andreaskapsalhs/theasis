@@ -1,6 +1,5 @@
 package tech.andreaskapsalis.theasis.controllers;
 
-import javafx.beans.property.StringProperty;
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
@@ -8,8 +7,6 @@ import javafx.scene.effect.BlurType;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
@@ -19,7 +16,9 @@ import javafx.scene.control.Slider;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import org.kordamp.ikonli.javafx.FontIcon;
+import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SessionState;
+import tech.andreaskapsalis.theasis.app.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 
@@ -28,12 +27,9 @@ import java.util.Comparator;
 import java.util.IntSummaryStatistics;
 import java.util.List;
 import java.util.function.Predicate;
-import java.util.stream.Stream;
 
 
 public class HomepageController {
-    private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
-
     @FXML
     private ComboBox<String> genreBox;
     @FXML
@@ -58,8 +54,10 @@ public class HomepageController {
     private Label featuredPrice;
     @FXML
     private GridPane showGrid;
+    @FXML
+    private HeaderController headerController;
 
-    @FXML HeaderController headerController;
+    private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
 
     // Είναι sorted κατά δημοφιλία by default
     private List<Performance> performanceList = Data.getPerformances().stream()
@@ -72,13 +70,10 @@ public class HomepageController {
         showGrid.getChildren().clear();
 
         String greetingName = SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
-        greetingLabel.setText("Γειά σου, " + greetingName);
+        greetingLabel.setText("Γειά σου, " + greetingName + "!");
 
-        // Κάνουμε render τo default featured perf
-        showFeatured(null);
-
-        // Φτιάχνουμε το αρχικό grid
-        renderPerformanceList(performanceList, featuredTitle.getText());
+        // Φτιάχνουμε την default featured παράσταση και το default grid
+        refresh();
 
         priceSlider.valueProperty().addListener((obs, o, n) -> {
             priceLabel.setText("€" + n.intValue());
@@ -94,50 +89,66 @@ public class HomepageController {
     }
 
     private void refresh() {
-        showFeatured(genreBox.getValue().equals("Όλα") ? null : genreBox.getValue());
         List<Performance> filteredList = performanceList.stream()
                 .filter(genreFilter())
                 .filter(priceFilter())
                 .filter(nameFilter())
                 .toList();
-        renderPerformanceList(filteredList, featuredTitle.getText());
+
+        if (filteredList.isEmpty()) {
+            Utils.showNode(emptyState);
+            Utils.hideNode(featuredCard);
+            Utils.hideNode(showGrid);
+        } else {
+            Performance featured = pickFeatured(filteredList);
+            showFeatured(featured);
+
+            Utils.hideNode(emptyState);
+            Utils.showNode(featuredCard);
+            Utils.showNode(showGrid);
+            renderPerformanceList(filteredList, featured.getTitle());
+        }
     }
 
     @FXML
     private void onClearFilters() {
         genreBox.setValue("Όλα");
         priceSlider.setValue(40);
+        headerController.searchTextProperty().setValue("");
+        refresh();
     }
 
     @FXML
     private void onOpenPerformance(MouseEvent event) {
+        String clickedPerformanceId = (String) ((Node) event.getSource()).getUserData();
+        // Είναι στημένο δεν θα βγάλει null ποτέ (για το demo)
+        SessionState.setSelectedPerformance(Data.getPerformances().stream().filter(p -> p.getId().equalsIgnoreCase(clickedPerformanceId)).findFirst().orElse(null));
+        SceneManager.showScene("details");
     }
 
-    private void showFeatured(String genre) {
-        if (genre == null)
-            genre = SessionState.getCurrentUser().getFavGenres().get(0);
+    // Η λίστα είναι ήδη sorted κατά δημοφιλία, με το "Όλα" προτείνουμε το αγαπημένο genre του χρήστη, αλλιώς το πρώτο αποτέλεσμα
+    private Performance pickFeatured(List<Performance> filtered) {
+        if ("Όλα".equals(genreBox.getValue())) {
+            String fav = SessionState.getCurrentUser().getFavGenres().get(0);
+            return filtered.stream()
+                    .filter(p -> p.getGenre().equalsIgnoreCase(fav))
+                    .findFirst()
+                    .orElse(filtered.get(0));
+        }
+        return filtered.get(0);
+    }
 
-        String finalGenre = genre;
-        // Η προτεινόμενη παράσταση για το demo είναι το πιο δημοφιλές performance του αγαπημένου genre του user Ή του δοσμένου genre.
-        Performance featuredPerformance = performanceList.stream()
-                .filter(
-                        p -> p.getGenre().equalsIgnoreCase(finalGenre)
-                )
-                .findFirst()
-                .orElse(null);
-
-        // Είναι στημένο να μην είναι null οπότε δεν χρειαζόμαστε null safety για το demo
-        assert featuredPerformance != null;
-        IntSummaryStatistics topPrices = featuredPerformance.getPrices().values().stream()
+    private void showFeatured(Performance performance) {
+        IntSummaryStatistics topPrices = performance.getPrices().values().stream()
                 .mapToInt(Integer::intValue)
                 .summaryStatistics();
 
-        featuredCard.setUserData(featuredPerformance.getId());
-        featuredTitle.setText(featuredPerformance.getTitle());
-        featuredMeta.setText(featuredPerformance.getGenre() + " · " + featuredPerformance.getVenue() + " · " + featuredPerformance.getDuration());
-        featuredDescription.setText(featuredPerformance.getDescription());
+        featuredCard.setUserData(performance.getId());
+        featuredTitle.setText(performance.getTitle());
+        featuredMeta.setText(performance.getGenre() + " · " + performance.getVenue() + " · " + performance.getDuration());
+        featuredDescription.setText(performance.getDescription());
         featuredPrice.setText("€" + topPrices.getMin());
-        Image featuredImage = loadThumbnail(featuredPerformance.getId());
+        Image featuredImage = loadThumbnail(performance.getId());
         if (featuredImage != null) setPosterImage(featuredPoster, featuredImage, true, false, false, true);   // radius 8 0 0 8
     }
 

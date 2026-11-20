@@ -8,7 +8,6 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -24,7 +23,7 @@
 <BorderPane xmlns:fx="http://javafx.com/fxml" prefWidth="1920" prefHeight="1080" stylesheets="@../styles/common.css, @../styles/checkout.css" styleClass="at-s2"
             fx:controller="tech.andreaskapsalis.theasis.controllers.CheckoutController">
     <fx:define>
-        <ToggleGroup fx:id="paymentGroup"/>
+        <javafx.scene.control.ToggleGroup fx:id="paymentGroup"/>
     </fx:define>
 
     <top>
