@@ -1,6 +1,6 @@
-# Seat: id, row, number, zone, visibility/comfort/access (1-5), distance (m), blocked (optional)
+# Seat: id, row, number, zone, visibility/comfort/access (1-5), distance (m)
 # Venue: 6 rows x 6 seats, aisle between seats 3 and 4
-- {id: A1, row: A, number: 1, zone: A, visibility: 3, comfort: 4, access: 4, distance: 2.5, blocked: true}
+- {id: A1, row: A, number: 1, zone: A, visibility: 3, comfort: 4, access: 4, distance: 2.5}
 - {id: A2, row: A, number: 2, zone: A, visibility: 4, comfort: 5, access: 2, distance: 2.5}
 - {id: A3, row: A, number: 3, zone: A, visibility: 4, comfort: 5, access: 2, distance: 2.5}
 - {id: A4, row: A, number: 4, zone: A, visibility: 4, comfort: 5, access: 2, distance: 2.5}
@@ -35,4 +35,4 @@
 - {id: F3, row: F, number: 3, zone: C, visibility: 3, comfort: 3, access: 3, distance: 9.5}
 - {id: F4, row: F, number: 4, zone: C, visibility: 3, comfort: 3, access: 3, distance: 9.5}
 - {id: F5, row: F, number: 5, zone: C, visibility: 3, comfort: 3, access: 3, distance: 9.5}
-- {id: F6, row: F, number: 6, zone: C, visibility: 2, comfort: 2, access: 5, distance: 9.5, blocked: true}
+- {id: F6, row: F, number: 6, zone: C, visibility: 2, comfort: 2, access: 5, distance: 9.5}

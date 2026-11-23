@@ -14,5 +14,4 @@ public class Seat {
     private int comfort;
     private int access;
     private double distance;
-    private boolean blocked;
 }

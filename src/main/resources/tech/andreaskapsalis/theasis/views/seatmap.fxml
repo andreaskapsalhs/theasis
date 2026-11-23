@@ -9,7 +9,7 @@
 <?import org.kordamp.ikonli.javafx.*?>
 
 <!-- Seat selection: 6x6 map, legend, persona suggestions and summary.
-     Seat states are style classes on .seat: reserved, blocked, recommended (+ :selected). -->
+     Seat states are style classes on .seat: reserved, recommended (+ :selected). -->
 
 <BorderPane prefHeight="1080" prefWidth="1920" styleClass="at-s1" stylesheets="@../styles/common.css, @../styles/seatmap.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="tech.andreaskapsalis.theasis.controllers.SeatMapController">
     <top>
@@ -71,7 +71,7 @@
                         <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Α" /><Label styleClass="caption" text="€22 / θέση" /></VBox>
                         <Label styleClass="row-letter" text="A" />
                         <HBox styleClass="seats">
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, blocked" text="1" userData="A1"><graphic><FontIcon iconLiteral="fas-lock" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="A1" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="2" userData="A2"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="A3" />
                             <Region styleClass="aisle" />
@@ -152,7 +152,7 @@
                             <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="4" userData="F4"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="F5" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, blocked" text="6" userData="F6"><graphic><FontIcon iconLiteral="fas-lock" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="F6" />
                         </HBox>
                         <Label styleClass="row-letter" text="F" />
                         <Region styleClass="zone-cell" />
@@ -164,7 +164,6 @@
                     <Label text="Διαθέσιμη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small" /></graphic></Label>
                     <Label text="Επιλεγμένη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" selected="true" styleClass="seat, small"><graphic><FontIcon iconLiteral="fas-check" /></graphic></ToggleButton></graphic></Label>
                     <Label text="Κρατημένη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, reserved"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton></graphic></Label>
-                    <Label text="Μη διαθέσιμη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, blocked"><graphic><FontIcon iconLiteral="fas-lock" /></graphic></ToggleButton></graphic></Label>
                     <Label text="Προτεινόμενη"><graphic><StackPane><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, recommended" /><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT" /></StackPane></graphic></Label>
                 </HBox>
 
@@ -184,15 +183,18 @@
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                 <VBox styleClass="sidebar-body">
                     <!-- Ticket count -->
-                    <HBox alignment="CENTER_LEFT">
-                        <Label styleClass="section-label" text="Αριθμός εισιτηρίων" />
-                        <Region HBox.hgrow="ALWAYS" />
-                        <HBox alignment="CENTER" styleClass="box, counter">
-                            <Button onAction="#onDecrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-minus" iconSize="11" /></graphic></Button>
-                            <Label fx:id="countLabel" styleClass="counter-value" text="2" />
-                            <Button onAction="#onIncrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-plus" iconSize="11" /></graphic></Button>
+                    <VBox spacing="6">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="section-label" text="Αριθμός εισιτηρίων" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <HBox alignment="CENTER" styleClass="box, counter">
+                                <Button onAction="#onDecrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-minus" iconSize="11" /></graphic></Button>
+                                <Label fx:id="countLabel" styleClass="counter-value" text="2" />
+                                <Button onAction="#onIncrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-plus" iconSize="11" /></graphic></Button>
+                            </HBox>
                         </HBox>
-                    </HBox>
+                        <Label fx:id="ticketCountError" managed="false" styleClass="caption, warn" visible="false" wrapText="true" />
+                    </VBox>
 
                     <!-- Suggestions -->
                     <VBox>
