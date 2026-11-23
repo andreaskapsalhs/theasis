@@ -2,7 +2,6 @@ package tech.andreaskapsalis.theasis.controllers;
 
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Label;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
@@ -18,15 +17,14 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SessionState;
+import tech.andreaskapsalis.theasis.app.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.Zone;
 
-import java.io.InputStream;
 import java.util.List;
 
 public class DetailsController {
@@ -53,7 +51,6 @@ public class DetailsController {
     @FXML
     private VBox zoneTable;
 
-    private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
     private static final int TOTAL_SEATS = 36;
     private Performance selectedPerformance;
 
@@ -61,7 +58,7 @@ public class DetailsController {
     private void initialize() {
         selectedPerformance = SessionState.getSelectedPerformance();
 
-        Image thumbnail = loadThumbnail(SessionState.getSelectedPerformance().getId());
+        Image thumbnail = Utils.loadThumbnail(SessionState.getSelectedPerformance().getId());
         if (thumbnail != null) setPosterImage(posterBox, posterImage, thumbnail);
         titleLabel.setText(selectedPerformance.getTitle());
         venueLabel.setText(selectedPerformance.getVenue());
@@ -141,43 +138,9 @@ public class DetailsController {
         }
     }
 
-    private static Image loadThumbnail(String performanceId) {
-        try (InputStream in = DetailsController.class.getResourceAsStream(THUMBS_DIR + performanceId + ".png")) {
-            if (in == null) return null;
-            Image image = new Image(in);
-            return image.isError() ? null : image;
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
-    // Γεμίζει το poster με την εικόνα: κρατά την αναλογία και κάνει center-crop ώστε να καλύπτει όλο το χώρο
     private static void setPosterImage(StackPane box, ImageView view, Image image) {
-        view.setImage(image);
-
-        // Inner shadow και από τις τέσσερις πλευρές
         view.setEffect(new InnerShadow(BlurType.GAUSSIAN, Color.rgb(0, 0, 0, 0.45), 24, 0, 0, 0));
-
-        Runnable fit = () -> {
-            double w = box.getWidth();
-            double h = box.getHeight();
-            if (w <= 0 || h <= 0) return;
-            Rectangle clip = new Rectangle(w, h);          // ίδιο radius με το .rounded-lg (8)
-            clip.setArcWidth(16);
-            clip.setArcHeight(16);
-            box.setClip(clip);
-            double iw = image.getWidth();
-            double ih = image.getHeight();
-            double scale = Math.max(w / iw, h / ih);       // cover: να καλύπτει και τις δύο διαστάσεις
-            double vw = w / scale;                          // ορατό τμήμα της εικόνας (σε pixel εικόνας)
-            double vh = h / scale;
-            view.setViewport(new Rectangle2D((iw - vw) / 2, (ih - vh) / 2, vw, vh));
-            view.setFitWidth(w);
-            view.setFitHeight(h);
-        };
-        box.widthProperty().addListener((obs, oldV, newV) -> fit.run());
-        box.heightProperty().addListener((obs, oldV, newV) -> fit.run());
-        fit.run();
+        Utils.fitCover(box, view, image, 8);               // ίδιο radius με το .rounded-lg (8)
     }
 
     @FXML
