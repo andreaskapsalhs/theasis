@@ -416,6 +416,55 @@
     -fx-icon-color: -error;
 }
 
+/* Popup σφάλματος (Utils.showError) */
+.popup-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: -line;
+    -fx-border-radius: 12;
+    -fx-padding: 24;
+    -fx-pref-width: 440;
+    -fx-min-width: 440;
+    -fx-max-width: 440;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 28, 0.05, 0, 8);
+}
+
+.popup-badge {
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-max-width: 44;
+    -fx-max-height: 44;
+    -fx-background-color: -error-bg;
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(179, 38, 30, 0.25);
+    -fx-border-radius: 22;
+}
+
+.popup-badge .ikonli-font-icon,
+.popup-icon {
+    -fx-icon-color: -error;
+}
+
+.popup-title {
+    -fx-font-size: 17px;
+    -fx-text-fill: -ink;
+}
+
+.popup-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: -muted;
+    -fx-line-spacing: 3px;
+}
+
+.popup-button {
+    -fx-min-width: 96;
+    -fx-padding: 9 20;
+}
+
+.popup-button:focused {
+    -fx-background-insets: 0;
+}
+
 .img-ph {
     -fx-background-color: -tint;
     -fx-border-color: -line-strong;

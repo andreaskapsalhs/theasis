@@ -70,6 +70,10 @@ public class DetailsController {
         fillShowingsTable(selectedPerformance);
 
         showingGroup.selectedToggleProperty().addListener((obs, oldV, newV) -> {
+            if (newV == null) {   // το ίδιο κουμπί πατήθηκε ξανά (αποεπιλογή)
+                SessionState.setSelectedShowing(null);
+                return;
+            }
             String id = (String) newV.getUserData();
             for (Showing s : selectedPerformance.getShowings()) {
                 if (s.getId().equals(id)) {
@@ -150,6 +154,12 @@ public class DetailsController {
 
     @FXML
     private void onContinue() {
+        if (showingGroup.getSelectedToggle() == null) {
+            Utils.showError(titleLabel.getScene().getWindow(),
+                    "Δεν έχει επιλεχθεί ημερομηνία και ώρα!",
+                    "Επίλεξε μια ημερομηνία και ώρα για να συνεχίσεις.");
+            return;
+        }
         SceneManager.showScene("seatmap");
     }
 }
