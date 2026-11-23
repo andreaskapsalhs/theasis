@@ -1,51 +1,86 @@
-.seat-map { -fx-padding: 24 32; -fx-alignment: top-center; }
+/* ---------- Top: nav (back + centered stepper) and performance band ---------- */
+.nav-bar { -fx-padding: 12 28; -fx-alignment: center-left; }
+
+.show-band {
+    -fx-padding: 16 28;
+    -fx-spacing: 20;
+    -fx-alignment: center-left;
+    -fx-background-color: -panel;
+    -fx-border-color: -line-soft transparent -line-soft transparent;
+}
+.show-band .step > .label { -fx-font-size: 13px; }
+.show-thumb {
+    -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;
+    -fx-min-height: 64; -fx-pref-height: 64; -fx-max-height: 64;
+}
+.show-info { -fx-spacing: 6; -fx-alignment: center-left; }
+.show-heading { -fx-spacing: 12; -fx-alignment: center-left; }
+.show-meta { -fx-spacing: 24; -fx-alignment: center-left; }
+.show-meta > .label { -fx-font-size: 13px; -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
+.show-meta > .show-when { -fx-text-fill: -ink; -fx-font-family: "Segoe UI Semibold"; }
+
+/* ---------- Seat map: scaled up (56px seats), centered both ways ---------- */
+.seat-map { -fx-padding: 20 48; -fx-alignment: center; }
+.map-card {
+    -fx-padding: 28 72 24 72;
+    -fx-alignment: top-center;
+    -fx-background-color: -panel;
+    -fx-border-color: -line-soft;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
 
 .stage-shape {
-    -fx-min-width: 440; -fx-max-width: 440;
-    -fx-min-height: 40; -fx-max-height: 40;
+    -fx-min-width: 760; -fx-max-width: 760;
+    -fx-min-height: 56; -fx-max-height: 56;
     -fx-background-color: -ink, -tint;
     -fx-background-insets: 0, 2;
     -fx-background-radius: 0 0 50% 50%;
 }
-.stage-label { -fx-font-size: 11px; -fx-font-family: "Segoe UI Semibold"; }
+.stage-label { -fx-font-size: 14px; -fx-font-family: "Segoe UI Semibold"; }
 
-
-.seat-row { -fx-spacing: 12; -fx-padding: 4 0; -fx-alignment: center-left; }
+.seat-rows { -fx-padding: 24 0 0 0; }
+.seat-row { -fx-spacing: 18; -fx-padding: 5 0; -fx-alignment: center-left; }
 .seat-row.zone-break {
-    -fx-padding: 28 0 4 0;
+    -fx-padding: 30 0 5 0;
     -fx-border-color: -line transparent transparent transparent;
     -fx-border-style: dashed;
-    -fx-border-insets: 12 0 0 0;
+    -fx-border-insets: 13 0 0 0;
 }
-.zone-cell { -fx-min-width: 96; -fx-pref-width: 96; -fx-alignment: center-right; }
-.zone-name { -fx-font-size: 11px; -fx-font-family: "Segoe UI Semibold"; }
+/* the zone column is mirrored on the right so the seats sit on the exact center axis */
+.zone-cell { -fx-min-width: 170; -fx-pref-width: 170; -fx-alignment: center-right; }
+/* zone label: lines centered to each other, nudged left, and centered between the zone's two rows
+   (translate-y = half a seat row: 68px seat + 2 x 5px row padding = 78 / 2) */
+VBox.zone-cell { -fx-padding: 0 44 0 0; -fx-translate-y: 39; }
+VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-text-alignment: center; }
+.zone-name { -fx-font-size: 15px; -fx-font-family: "Segoe UI Semibold"; }
+.zone-cell > .caption { -fx-font-size: 13px; -fx-padding: 2 0 0 0; }
 .row-letter {
-    -fx-min-width: 16;
+    -fx-min-width: 22;
     -fx-alignment: center;
     -fx-font-family: "Consolas";
-    -fx-font-size: 12px;
+    -fx-font-size: 15px;
     -fx-text-fill: -subtle;
 }
-.seats { -fx-spacing: 8; -fx-alignment: center-left; }
-.aisle { -fx-min-width: 16; }
-.exit-note { -fx-padding: 12 0 0 136; -fx-text-fill: -faint; }
+.seats { -fx-spacing: 14; -fx-alignment: center-left; }
+.aisle { -fx-min-width: 48; }
 
 .seat {
-    -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40;
+    -fx-min-width: 68; -fx-min-height: 68; -fx-max-width: 68; -fx-max-height: 68;
     -fx-padding: 0;
     -fx-background-color: -ink, white;
     -fx-background-insets: 0, 2;
-    -fx-background-radius: 6, 4;
-    -fx-font-size: 12px;
+    -fx-background-radius: 10, 8;
+    -fx-font-size: 18px;
     -fx-font-weight: 500;
     -fx-text-fill: -ink;
     -fx-cursor: hand;
 }
 .seat:hover { -fx-background-color: -ink, -tint; }
-.seat .ikonli-font-icon { -fx-icon-size: 14; }
+.seat .ikonli-font-icon { -fx-icon-size: 24; }
 
 .seat:selected { -fx-background-color: -ink; -fx-text-fill: white; -fx-content-display: graphic-only; }
-.seat:selected .ikonli-font-icon { -fx-icon-color: white; -fx-icon-size: 15; }
+.seat:selected .ikonli-font-icon { -fx-icon-color: white; -fx-icon-size: 26; }
 
 .seat.reserved {
     -fx-content-display: graphic-only;
@@ -60,37 +95,35 @@
     -fx-background-color: transparent;
     -fx-border-color: -faint;
     -fx-border-style: dashed;
-    -fx-border-radius: 6;
+    -fx-border-radius: 10;
 }
-.seat.blocked .ikonli-font-icon { -fx-icon-color: -faint; -fx-icon-size: 12; }
+.seat.blocked .ikonli-font-icon { -fx-icon-color: -faint; -fx-icon-size: 20; }
 
 .seat.recommended:hover, .seat.recommended {
     -fx-border-color: -gold;
     -fx-border-style: dashed;
     -fx-border-width: 2;
-    -fx-border-insets: -4;
-    -fx-border-radius: 9;
+    -fx-border-insets: -6;
+    -fx-border-radius: 13;
 }
 .seat.recommended:selected { -fx-border-color: transparent; }
 .rec-badge {
     -fx-icon-color: -gold;
-    -fx-icon-size: 10;
-    -fx-translate-x: 6;
-    -fx-translate-y: -6;
+    -fx-icon-size: 15;
+    -fx-translate-x: 8;
+    -fx-translate-y: -8;
 }
-.seat.small { -fx-min-width: 24; -fx-min-height: 24; -fx-max-width: 24; -fx-max-height: 24; }
-.seat.small .ikonli-font-icon { -fx-icon-size: 12; }
+.seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4; -fx-font-size: 12px; }
+.seat.small .ikonli-font-icon { -fx-icon-size: 13; }
 
 .legend {
-    -fx-spacing: 20;
+    -fx-spacing: 28;
     -fx-alignment: center;
-    -fx-padding: 12 20;
-    -fx-background-color: -panel;
-    -fx-border-color: -line-soft;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-padding: 16 0 0 0;
+    -fx-background-color: transparent;
+    -fx-border-color: -line-soft transparent transparent transparent;
 }
-.legend > .label { -fx-font-size: 12px; -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
+.legend > .label { -fx-font-size: 14px; -fx-text-fill: -muted; -fx-graphic-text-gap: 10; }
 
 .status {
     -fx-spacing: 8;
