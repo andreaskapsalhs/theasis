@@ -40,7 +40,7 @@
 .stage-label { -fx-font-size: 14px; -fx-font-family: "Segoe UI Semibold"; }
 
 .seat-rows { -fx-padding: 24 0 0 0; }
-.seat-row { -fx-spacing: 18; -fx-padding: 5 0; -fx-alignment: center-left; }
+.seat-row { -fx-spacing: 18; -fx-padding: 7 0; -fx-alignment: center-left; }   /* 14px κενό ανάμεσα στις σειρές: χωράνε τα πλαίσια προτάσεων */
 .seat-row.zone-break {
     -fx-padding: 30 0 5 0;
     -fx-border-color: -line transparent transparent transparent;
@@ -98,16 +98,38 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
     -fx-border-color: -gold;
     -fx-border-style: dashed;
     -fx-border-width: 2;
-    -fx-border-insets: -6;
-    -fx-border-radius: 13;
+    -fx-border-insets: -4;   /* = OUTLINE_PADDING στον controller */
+    -fx-border-radius: 11;
 }
 .seat.recommended:selected { -fx-border-color: transparent; }
-.rec-badge {
-    -fx-icon-color: -gold;
-    -fx-icon-size: 15;
-    -fx-translate-x: 8;
-    -fx-translate-y: -8;
+/* Ένα πλαίσιο + ένα αστέρι για ολόκληρη ομάδα διπλανών προτεινόμενων θέσεων */
+.rec-group {
+    -fx-border-color: -gold;
+    -fx-border-style: dashed;
+    -fx-border-width: 2;
+    -fx-border-radius: 11;
 }
+
+.suggestion-badge {
+    -fx-background-color: -gold;
+    -fx-background-radius: 999;
+    -fx-min-width: 18; -fx-min-height: 18;
+    -fx-max-width: 18; -fx-max-height: 18;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-content-display: graphic-only;
+}
+.suggestion-badge .ikonli-font-icon { -fx-icon-color: white; -fx-icon-size: 10; }
+.suggestion-badge.on-seat { -fx-translate-x: 8; -fx-translate-y: -8; }
+
+/* Απόχρωση ανά πρόταση (πλαίσια + badges):
+   #1 = -gold (κλασικό χρυσό), #2 = βαθύ μπρούντζινο, #3 = φωτεινό σαφρανί χρυσό */
+.seat.recommended.rank-2, .rec-group.rank-2 { -fx-border-color: #6B4A12; }
+.seat.recommended.rank-3, .rec-group.rank-3 { -fx-border-color: #E3A82B; }
+.seat.recommended.rank-2:selected, .seat.recommended.rank-3:selected { -fx-border-color: transparent; }
+.suggestion-badge.rank-2 { -fx-background-color: #6B4A12; }
+.suggestion-badge.rank-3 { -fx-background-color: #E3A82B; }
+.suggestion-badge.rank-3 .ikonli-font-icon { -fx-icon-color: -ink; }   /* σκούρο εικονίδιο: το λευκό χάνεται στο ανοιχτό φόντο */
 .seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4; -fx-font-size: 12px; }
 .seat.small .ikonli-font-icon { -fx-icon-size: 13; }
 
