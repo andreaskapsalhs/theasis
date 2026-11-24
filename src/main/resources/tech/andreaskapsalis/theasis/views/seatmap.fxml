@@ -72,11 +72,11 @@
                         <Label styleClass="row-letter" text="A" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="A1" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="2" userData="A2"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="A2"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="A3" />
                             <Region styleClass="aisle" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="4" userData="A4"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="5" userData="A5"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="A4"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="A5"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="A6" />
                         </HBox>
                         <Label styleClass="row-letter" text="A" />
@@ -87,11 +87,11 @@
                         <Label styleClass="row-letter" text="B" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="B1" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="2" userData="B2"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="B2"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="B3" />
                             <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="B4" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="5" userData="B5"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="B5"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="B6" />
                         </HBox>
                         <Label styleClass="row-letter" text="B" />
@@ -103,11 +103,11 @@
                         <HBox styleClass="seats">
                             <StackPane><ToggleButton onAction="#onSeatClick" styleClass="seat, recommended" text="1" userData="C1" /><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT" /></StackPane>
                             <StackPane><ToggleButton onAction="#onSeatClick" styleClass="seat, recommended" text="2" userData="C2" /><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT" /></StackPane>
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="3" userData="C3"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="C3"></ToggleButton>
                             <Region styleClass="aisle" />
                             <StackPane><ToggleButton onAction="#onSeatClick" styleClass="seat, recommended" text="4" userData="C4" /><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT" /></StackPane>
                             <StackPane><ToggleButton onAction="#onSeatClick" styleClass="seat, recommended" text="5" userData="C5" /><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT" /></StackPane>
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="6" userData="C6"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="C6"></ToggleButton>
                         </HBox>
                         <Label styleClass="row-letter" text="C" />
                         <Region styleClass="zone-cell" />
@@ -116,11 +116,11 @@
                         <Region styleClass="zone-cell" />
                         <Label styleClass="row-letter" text="D" />
                         <HBox styleClass="seats">
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="1" userData="D1"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="D1"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="D2" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="D3" />
                             <Region styleClass="aisle" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="4" userData="D4"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="D4"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="D5" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="D6" />
                         </HBox>
@@ -131,13 +131,13 @@
                         <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Γ" /><Label styleClass="caption" text="€9 / θέση" /></VBox>
                         <Label styleClass="row-letter" text="E" />
                         <HBox styleClass="seats">
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="1" userData="E1"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="E1"></ToggleButton>
                             <StackPane><ToggleButton onAction="#onSeatClick" styleClass="seat, recommended" text="2" userData="E2" /><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT" /></StackPane>
                             <StackPane><ToggleButton onAction="#onSeatClick" styleClass="seat, recommended" text="3" userData="E3" /><FontIcon iconLiteral="fas-star" styleClass="rec-badge" StackPane.alignment="TOP_RIGHT" /></StackPane>
                             <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="E4" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="5" userData="E5"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="6" userData="E6"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="E5"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="E6"></ToggleButton>
                         </HBox>
                         <Label styleClass="row-letter" text="E" />
                         <Region styleClass="zone-cell" />
@@ -147,10 +147,10 @@
                         <Label styleClass="row-letter" text="F" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="F1" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="2" userData="F2"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="F2"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="F3" />
                             <Region styleClass="aisle" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat, reserved" text="4" userData="F4"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="F4"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="F5" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="F6" />
                         </HBox>

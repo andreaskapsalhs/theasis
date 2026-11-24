@@ -18,6 +18,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import lombok.Getter;
+import org.kordamp.ikonli.javafx.FontIcon;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.Utils;
@@ -61,8 +62,9 @@ public class SeatMapController {
 
     @FXML
     private void initialize() {
-        fillPerformanceSection(SessionState.getSelectedPerformance(), SessionState.getSelectedShowing());
-        collectSeats();
+        Showing showing = SessionState.getSelectedShowing();
+        fillPerformanceSection(SessionState.getSelectedPerformance(), showing);
+        collectSeats(showing);
 
         ticketCount.addListener((obs, oldVal, newVal) -> {
             countLabel.setText(String.valueOf(newVal.intValue()));
@@ -72,12 +74,22 @@ public class SeatMapController {
         countLabel.setText(String.valueOf(ticketCount.get()));
     }
 
-    private void collectSeats() {
+    private void collectSeats(Showing showing) {
         Cursor reservedCursor = loadReservedCursor();
+        Set<String> reservedIds = new HashSet<>(showing.getReserved());
 
         for (Node node : seatRows.lookupAll(".seat")) {
             ToggleButton seat = (ToggleButton) node;
-            seatButtons.put((String) seat.getUserData(), seat);
+            String seatId = (String) seat.getUserData();
+            seatButtons.put(seatId, seat);
+
+            if (reservedIds.contains(seatId)) {
+                if (!seat.getStyleClass().contains("reserved")) seat.getStyleClass().add("reserved");
+                seat.setGraphic(new FontIcon("fas-times"));
+            } else {
+                seat.getStyleClass().remove("reserved");
+                seat.setGraphic(null);
+            }
 
             // custom cursor στο hover πάνω από κρατημένες θέσεις και hand στις ελεύθερες
             if (isBookable(seat)) seat.setCursor(Cursor.HAND);
@@ -178,6 +190,7 @@ public class SeatMapController {
 
     @FXML
     private void onChooseSuggestion(ActionEvent event) {
+
     }
 
     @FXML
