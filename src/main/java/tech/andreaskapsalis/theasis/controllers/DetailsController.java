@@ -1,9 +1,7 @@
 package tech.andreaskapsalis.theasis.controllers;
 
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.effect.BlurType;
@@ -98,7 +96,7 @@ public class DetailsController {
             time.getStyleClass().add("showing-time");
 
             int free = TOTAL_SEATS - showing.getReserved().size();
-            Label freeLabel = new Label(free + "/" + TOTAL_SEATS + " ελεύθερες");
+            Label freeLabel = new Label(free + "/" + TOTAL_SEATS + " διαθέσιμες");
             freeLabel.getStyleClass().add("showing-free");
 
             Region spacer = new Region();
@@ -112,8 +110,8 @@ public class DetailsController {
             button.setToggleGroup(showingGroup);
             button.setUserData(showing.getId());
             button.setGraphic(content);
-            // ίδιο με το prefWidth="${showing0.width - 26}" του FXML: το graphic γεμίζει το κουμπί
-            content.prefWidthProperty().bind(button.widthProperty().subtract(26));
+            // -32 λόγω του padding του κουμπιού (16 αριστερά και 16 δεξιά)
+            button.widthProperty().addListener((obs, oldW, newW) -> content.setPrefWidth(newW.doubleValue() - 32));
 
             showingGrid.add(button, i % 2, i / 2);   // 2 στήλες
         }
@@ -128,12 +126,13 @@ public class DetailsController {
             Integer price = performance.getPrices().get(zone.getId());
 
             Label name = new Label(zone.getName());
-            Label rows = new Label(", σειρές " + zone.getRows());
-            rows.getStyleClass().addAll("meta", "subtle");
+            name.getStyleClass().add("zone-name");
+            Label rows = new Label(" - σειρές " + zone.getRows());
+            rows.getStyleClass().add("zone-rows");
             Region spacer = new Region();
             HBox.setHgrow(spacer, Priority.ALWAYS);
             Label priceLabel = new Label("€" + price);
-            priceLabel.getStyleClass().add("price");
+            priceLabel.getStyleClass().add("zone-price");
 
             HBox row = new HBox(name, rows, spacer, priceLabel);
             row.getStyleClass().addAll("zone-row", "row-divider");

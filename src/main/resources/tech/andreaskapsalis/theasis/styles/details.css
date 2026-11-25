@@ -1,25 +1,54 @@
-.details { -fx-padding: 24 40; }
+/* (!) Τα styles αυτού του αρχείου έγιναν με τη βοήθεια του Claude Opus 5.5 (Anthropic) */
 
-.poster { -fx-min-height: 420; -fx-pref-height: 420; }
 
+.details { -fx-padding: 32; }
+
+.poster { -fx-min-height: 360; -fx-pref-height: 360; -fx-max-height: 360; }
+
+/* Οι δύο κάρτες κάτω από την αφίσα */
+.details-card {
+    -fx-background-color: white;
+    -fx-border-color: -line-soft;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 6, 0, 0, 1);
+}
+
+.details-meta { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
+.details-meta-sep { -fx-text-fill: -faint; }
+
+.step-divider {
+    -fx-min-height: 1; -fx-pref-height: 1; -fx-max-height: 1;
+    -fx-background-color: -line-soft;
+}
+
+/* Κουμπιά παραστάσεων (επιλέξιμα tiles) */
 .showing {
     -fx-max-width: infinity;
     -fx-alignment: center-left;
     -fx-content-display: graphic-only;
-    -fx-background-color: -line-strong, white;
+    -fx-background-color: -line, white;
     -fx-background-insets: 0, 1;
-    -fx-background-radius: 6, 5;
-    -fx-padding: 10 12;
+    -fx-background-radius: 4, 3;
+    -fx-padding: 12 16;   /* οριζόντιο padding: ίδιο με το "width - 32" του graphic */
     -fx-cursor: hand;
 }
 .showing:hover { -fx-background-color: -ink, white; }
 .showing:selected { -fx-background-color: -ink; }
 .showing-content { -fx-alignment: center-left; }
-.showing-date { -fx-font-size: 14px; -fx-font-weight: 500; }
-.showing-time { -fx-font-size: 12px; -fx-text-fill: -muted; }
-.showing-free { -fx-font-size: 11px; -fx-text-fill: -subtle; }
+.showing-date { -fx-font-family: "Segoe UI Semibold"; }
+.showing-time { -fx-font-size: 0.857em; -fx-text-fill: -muted; }
+.showing-free { -fx-font-size: 0.857em; -fx-text-fill: -subtle; }
 .showing:selected .showing-date { -fx-text-fill: white; }
-.showing:selected .showing-time { -fx-text-fill: rgba(255, 255, 255, 0.7); }
+.showing:selected .showing-time,
 .showing:selected .showing-free { -fx-text-fill: rgba(255, 255, 255, 0.8); }
 
-.zone-row { -fx-padding: 8 12; -fx-alignment: center-left; }
+.zone-table { -fx-border-color: -line-soft; }
+.zone-row {
+    -fx-min-height: 2.857em; -fx-pref-height: 2.857em;
+    -fx-padding: 0 16;
+    -fx-alignment: center-left;
+}
+.zone-rows { -fx-text-fill: -subtle; }
+.zone-price { -fx-font-family: "Segoe UI Semibold"; }
