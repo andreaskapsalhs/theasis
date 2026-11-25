@@ -97,19 +97,19 @@ public final class Utils {
 
         // Το error icon
         FontIcon icon = new FontIcon("fas-exclamation");
-        icon.setIconSize(18);
+        icon.setIconSize(20);
         icon.getStyleClass().add("popup-icon");
         StackPane badge = new StackPane(icon);
         badge.getStyleClass().add("popup-badge");
 
         // Το popup title
         Label titleLabel = new Label(title);
-        titleLabel.getStyleClass().addAll("h4", "popup-title");
+        titleLabel.getStyleClass().addAll("h2", "popup-title");
         titleLabel.setWrapText(true);
         Label messageLabel = new Label(message);
         messageLabel.getStyleClass().addAll("body", "popup-message");
         messageLabel.setWrapText(true);
-        VBox text = new VBox(6, titleLabel, messageLabel);
+        VBox text = new VBox(8, titleLabel, messageLabel);
         HBox.setHgrow(text, Priority.ALWAYS);
 
         HBox top = new HBox(16, badge, text);

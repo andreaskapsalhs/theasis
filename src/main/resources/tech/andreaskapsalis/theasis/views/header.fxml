@@ -29,7 +29,7 @@
         <Label fx:id="userNameLabel" text="Χρήστος Παπαδόπουλος" />
         <Button onAction="#onLogout" styleClass="link" text="Αποσύνδεση">
             <HBox.margin><Insets left="8" /></HBox.margin>
-            <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconSize="13" /></graphic>
+            <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconSize="14" /></graphic>
         </Button>
     </HBox>
 </HBox>

@@ -37,31 +37,31 @@
         </StackPane>
         <VBox maxHeight="-Infinity" maxWidth="560" styleClass="tagline" StackPane.alignment="BOTTOM_LEFT">
             <StackPane.margin><Insets bottom="24" left="24" /></StackPane.margin>
-            <Label styleClass="lead" text="Βρες την παράσταση και τη θέση" wrapText="true" />
-            <Label styleClass="tagline-emph" text="ΠΟΥ ΣΟΥ ΤΑΙΡΙΑΖΕΙ." wrapText="true" />
+            <Label styleClass="h2" text="Βρες την παράσταση και τη θέση" wrapText="true" />
+            <Label styleClass="display, tagline-emph" text="ΠΟΥ ΣΟΥ ΤΑΙΡΙΑΖΕΙ." wrapText="true" />
         </VBox>
     </StackPane>
 
     <!-- Login form -->
     <StackPane>
         <padding><Insets topRightBottomLeft="40" /></padding>
-        <VBox maxHeight="-Infinity" maxWidth="360" spacing="20" styleClass="login-card">
+        <VBox maxHeight="-Infinity" maxWidth="360" spacing="24" styleClass="login-card">
             <VBox>
-                <Label styleClass="h3, brand-lg" text="Theasis">
+                <Label styleClass="h2, brand-lg" text="Theasis">
                     <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="24" /></graphic>
                 </Label>
-                <Label styleClass="h2" text="Σύνδεση">
+                <Label styleClass="h1" text="Σύνδεση">
                     <VBox.margin><Insets top="24" /></VBox.margin>
                 </Label>
             </VBox>
 
             <HBox fx:id="formError" managed="false" styleClass="alert-error" visible="false">
-                <FontIcon iconLiteral="fas-exclamation-circle" iconSize="15" />
+                <FontIcon iconLiteral="fas-exclamation-circle" iconSize="16" />
                 <Label fx:id="formErrorLabel" text="Λάθος email ή κωδικός. Δοκίμασε ξανά." wrapText="true" />
             </HBox>
 
             <VBox spacing="16">
-                <VBox spacing="6">
+                <VBox spacing="8">
                     <Label styleClass="field-label" text="Email" />
                     <StackPane alignment="CENTER_LEFT" styleClass="icon-field">
                         <TextField fx:id="emailField" promptText="π.χ. onoma@email.com" />
@@ -69,7 +69,7 @@
                     </StackPane>
                     <Label fx:id="emailError" managed="false" styleClass="error-text" visible="false" />
                 </VBox>
-                <VBox spacing="6">
+                <VBox spacing="8">
                     <Label styleClass="field-label" text="Κωδικός" />
                     <StackPane alignment="CENTER_LEFT" styleClass="icon-field">
                         <PasswordField fx:id="passwordField" promptText="********" />
@@ -79,7 +79,7 @@
                 </VBox>
             </VBox>
 
-            <Button defaultButton="true" onAction="#onLogin" styleClass="btn, btn-primary, btn-block" text="Σύνδεση" />
+            <Button defaultButton="true" onAction="#onLogin" styleClass="btn, btn-lg, btn-primary, btn-block" text="Σύνδεση" />
 
             <VBox styleClass="demo-box">
                 <Label styleClass="overline" text="ΛΟΓΑΡΙΑΣΜΟΙ DEMO">

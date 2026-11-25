@@ -208,7 +208,7 @@ public class HomepageController {
         popularity.setGraphic(new FontIcon("fas-chart-line"));
 
         FontIcon icon = new FontIcon("fas-chart-line");
-        icon.setIconSize(10);
+        icon.setIconSize(12);
         popularity.setGraphic(icon);
 
         Region spacer = new Region();

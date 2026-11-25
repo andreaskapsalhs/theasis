@@ -1,8 +1,25 @@
-/*
-    Σε αυτό το CSS File βρίσκονται τα κοινά styles που ισχύουν για κάθε screen
+/* (!) Τα styles αυτού του αρχείου έγιναν με τη βοήθεια του Claude Opus 5.5 (Anthropic) */
+
+    DESIGN SYSTEM
+    -------------
+    Τυπογραφία: όλα τα font sizes είναι σε em ως προς το .root (14px), ώστε όλη η εφαρμογή
+    να κλιμακώνεται αλλάζοντας ΜΟΝΟ το -fx-font-size του .root. Κλίμακα (Windows / Fluent):
+        caption   12px  0.857em   .caption .meta .tiny .overline .field-label .chip
+        body      14px  1em       (default) .body .title .section-label
+        body-lg   16px  1.143em   .body-lg .h3
+        subtitle  20px  1.429em   .h2
+        title     28px  2em       .h1
+        display   40px  2.857em   .display
+    Ύψη controls (κι αυτά σε em, ώστε το κείμενο να χωράει πάντα): 32px κανονικά,
+    40px για το βασικό CTA της οθόνης (.btn-lg), 24px για τα μικρά (.btn-xs).
+    Κενά: grid του 4 (4 · 8 · 12 · 16 · 24 · 32 · 48), σε px.
+        μέσα σε ένα στοιχείο 4–8, μέσα σε ομάδα 12–16, ανάμεσα σε ενότητες / κάρτες 24–32.
+        Λωρίδες σε όλο το πλάτος (header, toolbars, panels): padding 24.
+        Κεντραρισμένες σελίδες: padding 32.
+    Γωνίες: 4 για controls, 8 για κάρτες / panels / εικόνες.
 */
 
-/* Μεταβλητές για χρώματα, σετάρισμα default font, font siz, και bg color */
+/* Μεταβλητές για χρώματα, σετάρισμα default font, font size, και bg color */
 .root {
     -ink: #2B2926;
     -muted: #55524C;
@@ -33,70 +50,73 @@
     -fx-icon-color: -muted;
 }
 
+/* Display 40 */
+.display {
+    -fx-font-size: 2.857em;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+/* Title 28 */
 .h1 {
-    -fx-font-size: 30px;
+    -fx-font-size: 2em;
     -fx-font-family: "Segoe UI Semibold";
 }
 
+/* Subtitle 20 */
 .h2 {
-    -fx-font-size: 24px;
+    -fx-font-size: 1.429em;
     -fx-font-family: "Segoe UI Semibold";
 }
 
+/* Body large strong 16 */
 .h3 {
-    -fx-font-size: 20px;
+    -fx-font-size: 1.143em;
     -fx-font-family: "Segoe UI Semibold";
 }
 
-.h4 {
-    -fx-font-size: 16px;
-    -fx-font-family: "Segoe UI Semibold";
-}
-
+/* Body strong 14 */
 .title {
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-family: "Segoe UI Semibold";
 }
 
-.lead {
-    -fx-font-size: 18px;
-    -fx-font-family: "Segoe UI Semibold";
-}
-
+/* Body 14 */
 .body {
     -fx-text-fill: -muted;
-    -fx-line-spacing: 3px;
+    -fx-line-spacing: 4px;
 }
 
-.meta {
-    -fx-font-size: 12px;
-    -fx-text-fill: -muted;
+/* Body large 16 */
+.body-lg {
+    -fx-font-size: 1.143em;
+    -fx-line-spacing: 4px;
 }
 
-.caption {
-    -fx-font-size: 11px;
+/* Caption 12 */
+.meta, .caption {
+    -fx-font-size: 0.857em;
     -fx-text-fill: -muted;
 }
 
 .tiny {
-    -fx-font-size: 10px;
+    -fx-font-size: 0.857em;
     -fx-text-fill: -subtle;
 }
 
 .overline {
-    -fx-font-size: 11px;
+    -fx-font-size: 0.857em;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: -subtle;
 }
 
 .field-label {
-    -fx-font-size: 12px;
+    -fx-font-size: 0.857em;
     -fx-font-weight: 500;
     -fx-text-fill: -muted;
 }
 
 .section-label {
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-weight: 500;
 }
 
@@ -126,7 +146,7 @@
 }
 
 .error-text {
-    -fx-font-size: 12px;
+    -fx-font-size: 0.857em;
     -fx-font-weight: 500;
     -fx-text-fill: -error;
 }
@@ -144,7 +164,7 @@
 }
 
 .toolbar {
-    -fx-padding: 12 28;
+    -fx-padding: 12 24;
     -fx-border-color: transparent transparent -line-soft transparent;
 }
 
@@ -177,14 +197,23 @@
     -fx-shape: null;
 }
 
+/* Κουμπί 32px (2.286em) · βασικό CTA .btn-lg 40px (2.857em) */
 .btn {
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
     -fx-border-width: 1;
-    -fx-padding: 10 16;
-    -fx-font-size: 14px;
+    -fx-min-height: 2.286em;
+    -fx-pref-height: 2.286em;
+    -fx-padding: 0 1.143em;
+    -fx-font-size: 1em;
     -fx-font-weight: 500;
     -fx-cursor: hand;
+}
+
+.btn-lg {
+    -fx-min-height: 2.857em;
+    -fx-pref-height: 2.857em;
+    -fx-padding: 0 1.714em;
 }
 
 .btn-primary {
@@ -218,13 +247,16 @@
     -fx-max-width: infinity;
 }
 
+/* Μικρό κουμπί 24px (2em των 12px) */
 .btn-xs {
     -fx-background-color: transparent;
     -fx-border-color: -ink;
     -fx-background-radius: 4;
     -fx-border-radius: 4;
-    -fx-padding: 4 10;
-    -fx-font-size: 11px;
+    -fx-min-height: 2em;
+    -fx-pref-height: 2em;
+    -fx-padding: 0 0.667em;
+    -fx-font-size: 0.857em;
     -fx-font-weight: 500;
     -fx-text-fill: -ink;
     -fx-cursor: hand;
@@ -237,9 +269,9 @@
 .link {
     -fx-background-color: transparent;
     -fx-padding: 0;
-    -fx-font-size: 12px;
+    -fx-font-size: 1em;
     -fx-text-fill: -muted;
-    -fx-graphic-text-gap: 6;
+    -fx-graphic-text-gap: 8;
     -fx-cursor: hand;
 }
 
@@ -252,21 +284,24 @@
 }
 
 .link-lg {
-    -fx-font-size: 14px;
+    -fx-font-size: 1em;
     -fx-font-weight: 500;
-    -fx-padding: 10 0;
+    -fx-padding: 8 0;
 }
 
 .link-lg:hover {
     -fx-underline: true;
 }
 
+/* Πεδία 32px (2.286em) */
 .text-field, .password-field {
     -fx-background-color: -line-strong, white;
     -fx-background-insets: 0, 1;
-    -fx-background-radius: 6, 5;
-    -fx-padding: 10 12;
-    -fx-font-size: 14px;
+    -fx-background-radius: 4, 3;
+    -fx-min-height: 2.286em;
+    -fx-pref-height: 2.286em;
+    -fx-padding: 0 0.857em;
+    -fx-font-size: 1em;
     -fx-text-fill: -ink;
     -fx-prompt-text-fill: -faint;
     -fx-highlight-fill: -line;
@@ -276,7 +311,7 @@
 .text-field:focused, .password-field:focused {
     -fx-background-color: -ring, -ink, white;
     -fx-background-insets: -2, 0, 1;
-    -fx-background-radius: 8, 6, 5;
+    -fx-background-radius: 6, 4, 3;
     -fx-prompt-text-fill: -faint;
 }
 
@@ -286,7 +321,7 @@
 }
 
 .icon-field > .text-field, .icon-field > .password-field {
-    -fx-padding: 10 12 10 36;
+    -fx-padding: 0 0.857em 0 2.571em;
 }
 
 .icon-field > .ikonli-font-icon {
@@ -297,9 +332,11 @@
 .combo-box {
     -fx-background-color: -line-strong, white;
     -fx-background-insets: 0, 1;
-    -fx-background-radius: 6, 5;
-    -fx-padding: 2 0;
-    -fx-font-size: 14px;
+    -fx-background-radius: 4, 3;
+    -fx-min-height: 2.286em;
+    -fx-pref-height: 2.286em;
+    -fx-padding: 0;
+    -fx-font-size: 1em;
 }
 
 .combo-box:focused {
@@ -362,8 +399,8 @@
     -fx-border-color: -line-strong;
     -fx-background-radius: 99;
     -fx-border-radius: 99;
-    -fx-padding: 2 10;
-    -fx-font-size: 11px;
+    -fx-padding: 2 8;
+    -fx-font-size: 0.857em;
     -fx-font-weight: 500;
     -fx-text-fill: -muted;
     -fx-graphic-text-gap: 4;
@@ -395,15 +432,15 @@
 .box {
     -fx-background-color: white;
     -fx-border-color: -line-strong;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
 }
 
 .alert-error {
     -fx-background-color: -error-bg;
     -fx-border-color: -error;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-padding: 12;
     -fx-spacing: 8;
 }
@@ -419,9 +456,9 @@
 /* Popup σφάλματος (Utils.showError) */
 .popup-card {
     -fx-background-color: white;
-    -fx-background-radius: 12;
+    -fx-background-radius: 8;
     -fx-border-color: -line;
-    -fx-border-radius: 12;
+    -fx-border-radius: 8;
     -fx-padding: 24;
     -fx-pref-width: 440;
     -fx-min-width: 440;
@@ -430,14 +467,14 @@
 }
 
 .popup-badge {
-    -fx-min-width: 44;
-    -fx-min-height: 44;
-    -fx-max-width: 44;
-    -fx-max-height: 44;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-max-width: 40;
+    -fx-max-height: 40;
     -fx-background-color: -error-bg;
-    -fx-background-radius: 22;
+    -fx-background-radius: 20;
     -fx-border-color: rgba(179, 38, 30, 0.25);
-    -fx-border-radius: 22;
+    -fx-border-radius: 20;
 }
 
 .popup-badge .ikonli-font-icon,
@@ -446,19 +483,15 @@
 }
 
 .popup-title {
-    -fx-font-size: 17px;
     -fx-text-fill: -ink;
 }
 
 .popup-message {
-    -fx-font-size: 14px;
     -fx-text-fill: -muted;
-    -fx-line-spacing: 3px;
 }
 
 .popup-button {
     -fx-min-width: 96;
-    -fx-padding: 9 20;
 }
 
 .popup-button:focused {
@@ -477,9 +510,9 @@
 
 .img-ph > .label {
     -fx-background-color: -tint;
-    -fx-padding: 0 6;
+    -fx-padding: 0 8;
     -fx-font-family: "Consolas";
-    -fx-font-size: 10px;
+    -fx-font-size: 0.857em;
     -fx-text-fill: -subtle;
 }
 
@@ -494,7 +527,7 @@
 }
 
 .dots {
-    -fx-spacing: 2;
+    -fx-spacing: 4;
     -fx-alignment: center-left;
 }
 
@@ -526,7 +559,7 @@
 .brand {
     -fx-background-color: transparent;
     -fx-padding: 0;
-    -fx-font-size: 15px;
+    -fx-font-size: 1.143em;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: -ink;
     -fx-graphic-text-gap: 8;
@@ -548,7 +581,7 @@
 .header-search > .text-field {
     -fx-background-color: -line-strong, #F7F6F3;
     -fx-background-radius: 99, 99;
-    -fx-padding: 8 12 8 36;
+    -fx-padding: 0 0.857em 0 2.571em;
 }
 
 .header-search > .text-field:focused {
@@ -564,7 +597,7 @@
     -fx-alignment: center;
     -fx-border-color: -ink;
     -fx-border-radius: 16;
-    -fx-font-size: 12px;
+    -fx-font-size: 0.857em;
     -fx-font-family: "Segoe UI Semibold";
 }
 
@@ -589,7 +622,7 @@
 }
 
 .step-dot > .label {
-    -fx-font-size: 11px;
+    -fx-font-size: 0.857em;
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: -faint;
 }
@@ -600,7 +633,7 @@
 }
 
 .step > .label {
-    -fx-font-size: 12px;
+    -fx-font-size: 0.857em;
     -fx-text-fill: -faint;
 }
 

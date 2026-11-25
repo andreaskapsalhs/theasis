@@ -10,17 +10,17 @@
 
 <HBox xmlns:fx="http://javafx.com/fxml" styleClass="stepper">
     <HBox styleClass="step, s1">
-        <StackPane styleClass="step-dot"><Label text="1"/><FontIcon iconLiteral="fas-check" iconSize="10"/></StackPane>
+        <StackPane styleClass="step-dot"><Label text="1"/><FontIcon iconLiteral="fas-check" iconSize="12"/></StackPane>
         <Label text="Θέσεις"/>
     </HBox>
     <Region styleClass="step-line"/>
     <HBox styleClass="step, s2">
-        <StackPane styleClass="step-dot"><Label text="2"/><FontIcon iconLiteral="fas-check" iconSize="10"/></StackPane>
+        <StackPane styleClass="step-dot"><Label text="2"/><FontIcon iconLiteral="fas-check" iconSize="12"/></StackPane>
         <Label text="Στοιχεία &amp; πληρωμή"/>
     </HBox>
     <Region styleClass="step-line"/>
     <HBox styleClass="step, s3">
-        <StackPane styleClass="step-dot"><Label text="3"/><FontIcon iconLiteral="fas-check" iconSize="10"/></StackPane>
+        <StackPane styleClass="step-dot"><Label text="3"/><FontIcon iconLiteral="fas-check" iconSize="12"/></StackPane>
         <Label text="Επιβεβαίωση"/>
     </HBox>
 </HBox>

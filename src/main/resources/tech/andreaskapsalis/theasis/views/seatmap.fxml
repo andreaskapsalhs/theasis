@@ -19,7 +19,7 @@
             <!-- Navigation: just the back link (same pattern as the details screen) -->
             <HBox styleClass="nav-bar">
                 <Button onAction="#onBack" styleClass="link" text="Πίσω στην επιλογή παρουσίασης">
-                    <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="13" /></graphic>
+                    <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="14" /></graphic>
                 </Button>
             </HBox>
 
@@ -35,19 +35,19 @@
                     </HBox>
                     <HBox styleClass="show-meta">
                         <Label fx:id="dateLabel" styleClass="show-when" text="Πεμ 14 Νοε">
-                            <graphic><FontIcon iconLiteral="far-calendar-alt" iconSize="13" /></graphic>
+                            <graphic><FontIcon iconLiteral="far-calendar-alt" iconSize="14" /></graphic>
                         </Label>
                         <Label fx:id="timeLabel" styleClass="show-when" text="20:00">
-                            <graphic><FontIcon iconLiteral="far-clock" iconSize="13" /></graphic>
+                            <graphic><FontIcon iconLiteral="far-clock" iconSize="14" /></graphic>
                         </Label>
                         <Label fx:id="venueLabel" text="Θέατρο Αθηνά">
-                            <graphic><FontIcon iconLiteral="fas-map-marker-alt" iconSize="13" /></graphic>
+                            <graphic><FontIcon iconLiteral="fas-map-marker-alt" iconSize="14" /></graphic>
                         </Label>
                         <Label fx:id="hallLabel" text="Κεντρική Σκηνή">
-                            <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="13" /></graphic>
+                            <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="14" /></graphic>
                         </Label>
-                        <Label fx:id="durationLabel" text="1 ώρα 50′">
-                            <graphic><FontIcon iconLiteral="fas-hourglass-half" iconSize="12" /></graphic>
+                        <Label fx:id="durationLabel" text="1 ώρα 50'">
+                            <graphic><FontIcon iconLiteral="fas-hourglass-half" iconSize="14" /></graphic>
                         </Label>
                     </HBox>
                 </VBox>
@@ -183,18 +183,18 @@
 
     <!-- Sidebar -->
     <right>
-        <VBox prefWidth="330" styleClass="sidebar, panel">
+        <VBox prefWidth="336" styleClass="sidebar, panel">
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                 <VBox styleClass="sidebar-body">
                     <!-- Ticket count -->
-                    <VBox spacing="6">
+                    <VBox spacing="8">
                         <HBox alignment="CENTER_LEFT">
                             <Label styleClass="section-label" text="Αριθμός εισιτηρίων" />
                             <Region HBox.hgrow="ALWAYS" />
                             <HBox alignment="CENTER" styleClass="box, counter">
-                                <Button onAction="#onDecrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-minus" iconSize="11" /></graphic></Button>
+                                <Button onAction="#onDecrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-minus" iconSize="12" /></graphic></Button>
                                 <Label fx:id="countLabel" styleClass="counter-value" text="2" />
-                                <Button onAction="#onIncrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-plus" iconSize="11" /></graphic></Button>
+                                <Button onAction="#onIncrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-plus" iconSize="12" /></graphic></Button>
                             </HBox>
                         </HBox>
                         <Label fx:id="ticketCountError" managed="false" styleClass="caption, warn" visible="false" wrapText="true" />
@@ -203,10 +203,10 @@
                     <!-- Suggestions -->
                     <VBox>
                         <Label styleClass="title" text="Προτάσεις για σένα">
-                            <graphic><FontIcon iconLiteral="fas-magic" iconSize="13" /></graphic>
+                            <graphic><FontIcon iconLiteral="fas-magic" iconSize="14" /></graphic>
                         </Label>
                         <Label fx:id="criteriaLabel" styleClass="caption, subtle" text="χαμηλή τιμή › ορατότητα › άνεση › πρόσβαση">
-                            <VBox.margin><Insets bottom="10" top="2" /></VBox.margin>
+                            <VBox.margin><Insets bottom="8" top="4" /></VBox.margin>
                         </Label>
                         <VBox fx:id="suggestionList" spacing="8" />
                     </VBox>
@@ -217,7 +217,7 @@
                             <VBox.margin><Insets bottom="8" /></VBox.margin>
                         </Label>
                         <Label fx:id="seatInfoHint" styleClass="meta, subtle" text="Πέρασε τον δείκτη πάνω από μια θέση για λεπτομέρειες." wrapText="true" />
-                        <VBox fx:id="seatInfo" managed="false" spacing="6" visible="false">
+                        <VBox fx:id="seatInfo" managed="false" spacing="8" visible="false">
                             <Label styleClass="section-label" text="Θέση E2 · Ζώνη Γ · €9" />
                             <HBox styleClass="info-row"><Label styleClass="meta" text="Ορατότητα" /><Region HBox.hgrow="ALWAYS" /><HBox styleClass="dots"><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot" /><Region styleClass="rating-dot" /></HBox></HBox>
                             <HBox styleClass="info-row"><Label styleClass="meta" text="Άνεση" /><Region HBox.hgrow="ALWAYS" /><HBox styleClass="dots"><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot" /><Region styleClass="rating-dot" /></HBox></HBox>
@@ -237,9 +237,9 @@
                 <HBox alignment="BASELINE_LEFT">
                     <Label styleClass="muted" text="Σύνολο" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="totalLabel" styleClass="h3" text="€0" />
+                    <Label fx:id="totalLabel" styleClass="h2" text="€0" />
                 </HBox>
-                <Button fx:id="continueBtn" disable="true" onAction="#onContinue" styleClass="btn, btn-primary, btn-block" text="Συνέχεια στο checkout" />
+                <Button fx:id="continueBtn" disable="true" onAction="#onContinue" styleClass="btn, btn-lg, btn-primary, btn-block" text="Συνέχεια στο checkout" />
             </VBox>
         </VBox>
     </right>

@@ -1,33 +1,32 @@
 /* ---------- Top: nav (back + centered stepper) and performance band ---------- */
-.nav-bar { -fx-padding: 12 28; -fx-alignment: center-left; }
+.nav-bar { -fx-padding: 12 24; -fx-alignment: center-left; }
 
 .show-band {
-    -fx-padding: 16 28;
-    -fx-spacing: 20;
+    -fx-padding: 16 24;
+    -fx-spacing: 24;
     -fx-alignment: center-left;
     -fx-background-color: -panel;
     -fx-border-color: -line-soft transparent -line-soft transparent;
 }
-.show-band .step > .label { -fx-font-size: 13px; }
 .show-thumb {
     -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;
     -fx-min-height: 64; -fx-pref-height: 64; -fx-max-height: 64;
 }
-.show-info { -fx-spacing: 6; -fx-alignment: center-left; }
+.show-info { -fx-spacing: 8; -fx-alignment: center-left; }
 .show-heading { -fx-spacing: 12; -fx-alignment: center-left; }
 .show-meta { -fx-spacing: 24; -fx-alignment: center-left; }
-.show-meta > .label { -fx-font-size: 13px; -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
+.show-meta > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
 .show-meta > .show-when { -fx-text-fill: -ink; -fx-font-family: "Segoe UI Semibold"; }
 
-/* ---------- Seat map: scaled up (56px seats), centered both ways ---------- */
-.seat-map { -fx-padding: 20 48; -fx-alignment: center; }
+/* ---------- Seat map: μεγάλες θέσεις (68px), κεντραρισμένες και στους δύο άξονες ---------- */
+.seat-map { -fx-padding: 24 48; -fx-alignment: center; }
 .map-card {
-    -fx-padding: 28 72 24 72;
+    -fx-padding: 32 72 24 72;
     -fx-alignment: top-center;
     -fx-background-color: -panel;
     -fx-border-color: -line-soft;
-    -fx-background-radius: 12;
-    -fx-border-radius: 12;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
 }
 
 .stage-shape {
@@ -37,32 +36,32 @@
     -fx-background-insets: 0, 2;
     -fx-background-radius: 0 0 50% 50%;
 }
-.stage-label { -fx-font-size: 14px; -fx-font-family: "Segoe UI Semibold"; }
+.stage-label { -fx-font-family: "Segoe UI Semibold"; }
 
 .seat-rows { -fx-padding: 24 0 0 0; }
-.seat-row { -fx-spacing: 18; -fx-padding: 7 0; -fx-alignment: center-left; }   /* 14px κενό ανάμεσα στις σειρές: χωράνε τα πλαίσια προτάσεων */
+.seat-row { -fx-spacing: 16; -fx-padding: 8 0; -fx-alignment: center-left; }   /* 16px κενό ανάμεσα στις σειρές: χωράνε τα πλαίσια προτάσεων */
 .seat-row.zone-break {
-    -fx-padding: 30 0 5 0;
+    -fx-padding: 32 0 8 0;   /* η διακεκομμένη γραμμή στη μέση: 8 + 12 πάνω, 32 − 12 κάτω */
     -fx-border-color: -line transparent transparent transparent;
     -fx-border-style: dashed;
-    -fx-border-insets: 13 0 0 0;
+    -fx-border-insets: 12 0 0 0;
 }
 /* the zone column is mirrored on the right so the seats sit on the exact center axis */
-.zone-cell { -fx-min-width: 170; -fx-pref-width: 170; -fx-alignment: center-right; }
+.zone-cell { -fx-min-width: 168; -fx-pref-width: 168; -fx-alignment: center-right; }
 /* zone label: lines centered to each other, nudged left, and centered between the zone's two rows
-   (translate-y = half a seat row: 68px seat + 2 x 5px row padding = 78 / 2) */
-VBox.zone-cell { -fx-padding: 0 44 0 0; -fx-translate-y: 39; }
+   (translate-y = μισή σειρά: 68px θέση + 2 × 8px padding σειράς = 84 / 2) */
+VBox.zone-cell { -fx-padding: 0 48 0 0; -fx-translate-y: 42; }
 VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-text-alignment: center; }
-.zone-name { -fx-font-size: 15px; -fx-font-family: "Segoe UI Semibold"; }
-.zone-cell > .caption { -fx-font-size: 13px; -fx-padding: 2 0 0 0; }
+.zone-name { -fx-font-size: 1.143em; -fx-font-family: "Segoe UI Semibold"; }
+.zone-cell > .caption { -fx-padding: 4 0 0 0; }
 .row-letter {
-    -fx-min-width: 22;
+    -fx-min-width: 24;
     -fx-alignment: center;
     -fx-font-family: "Consolas";
-    -fx-font-size: 15px;
+    -fx-font-size: 1.143em;
     -fx-text-fill: -subtle;
 }
-.seats { -fx-spacing: 14; -fx-alignment: center-left; }
+.seats { -fx-spacing: 16; -fx-alignment: center-left; }
 .aisle { -fx-min-width: 48; }
 
 .seat {
@@ -70,8 +69,8 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
     -fx-padding: 0;
     -fx-background-color: -ink, white;
     -fx-background-insets: 0, 2;
-    -fx-background-radius: 10, 8;
-    -fx-font-size: 18px;
+    -fx-background-radius: 8, 6;
+    -fx-font-size: 1.143em;
     -fx-font-weight: 500;
     -fx-text-fill: -ink;
 }
@@ -99,7 +98,7 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
     -fx-border-style: dashed;
     -fx-border-width: 2;
     -fx-border-insets: -4;   /* = OUTLINE_PADDING στον controller */
-    -fx-border-radius: 11;
+    -fx-border-radius: 12;   /* = 8 της θέσης + 4 απόσταση */
 }
 .seat.recommended:selected { -fx-border-color: transparent; }
 /* Ένα πλαίσιο + ένα αστέρι για ολόκληρη ομάδα διπλανών προτεινόμενων θέσεων */
@@ -107,7 +106,7 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
     -fx-border-color: -gold;
     -fx-border-style: dashed;
     -fx-border-width: 2;
-    -fx-border-radius: 11;
+    -fx-border-radius: 12;
 }
 
 .suggestion-badge {
@@ -130,17 +129,17 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
 .suggestion-badge.rank-2 { -fx-background-color: #6B4A12; }
 .suggestion-badge.rank-3 { -fx-background-color: #E3A82B; }
 .suggestion-badge.rank-3 .ikonli-font-icon { -fx-icon-color: -ink; }   /* σκούρο εικονίδιο: το λευκό χάνεται στο ανοιχτό φόντο */
-.seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4; -fx-font-size: 12px; }
+.seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4; -fx-font-size: 0.857em; }
 .seat.small .ikonli-font-icon { -fx-icon-size: 13; }
 
 .legend {
-    -fx-spacing: 28;
+    -fx-spacing: 32;
     -fx-alignment: center;
     -fx-padding: 16 0 0 0;
     -fx-background-color: transparent;
     -fx-border-color: -line-soft transparent transparent transparent;
 }
-.legend > .label { -fx-font-size: 14px; -fx-text-fill: -muted; -fx-graphic-text-gap: 10; }
+.legend > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
 
 .status {
     -fx-spacing: 8;
@@ -148,17 +147,17 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
     -fx-padding: 8 12;
     -fx-background-color: white;
     -fx-border-color: -ink;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
 }
-.status .label { -fx-font-size: 12px; }
+.status .label { -fx-font-size: 0.857em; }
 .status.error { -fx-background-color: -error-bg; -fx-border-color: -error; }
 .status.error .label { -fx-text-fill: -error; }
 .status.error .ikonli-font-icon { -fx-icon-color: -error; }
 
 .sidebar { -fx-border-color: transparent transparent transparent -line; }
-.sidebar-body { -fx-padding: 20; -fx-spacing: 20; }
-.counter-btn { -fx-background-color: transparent; -fx-padding: 9; -fx-cursor: hand; }
+.sidebar-body { -fx-padding: 24; -fx-spacing: 24; }
+.counter-btn { -fx-background-color: transparent; -fx-padding: 8; -fx-cursor: hand; }
 .counter-btn:hover { -fx-background-color: -tint; }
 .counter-btn .ikonli-font-icon { -fx-icon-color: -ink; }
 .counter-value { -fx-min-width: 28; -fx-alignment: center; -fx-font-family: "Consolas"; }
@@ -173,7 +172,7 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
 
 .summary {
     -fx-spacing: 12;
-    -fx-padding: 20;
+    -fx-padding: 24;
     -fx-background-color: white;
     -fx-border-color: -line transparent transparent transparent;
 }

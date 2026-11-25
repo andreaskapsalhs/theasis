@@ -65,7 +65,7 @@
             <VBox styleClass="discovery">
                 <!-- Greeting + recommendation criteria -->
                 <VBox>
-                    <Label fx:id="greetingLabel" styleClass="h3" text="Καλησπέρα, Χρήστος!" />
+                    <Label fx:id="greetingLabel" styleClass="h2" text="Καλησπέρα, Χρήστος!" />
                 </VBox>
 
                 <!-- Empty state (shown when no performance matches the filters) -->
@@ -86,24 +86,21 @@
                     </StackPane>
                     <VBox styleClass="featured-body" GridPane.columnIndex="1">
                         <Label styleClass="chip, chip-dark" text="Κορυφαία πρόταση">
-                            <graphic><FontIcon iconLiteral="fas-magic" iconSize="10" /></graphic>
+                            <graphic><FontIcon iconLiteral="fas-magic" iconSize="12" /></graphic>
                         </Label>
-                        <Label fx:id="featuredTitle" styleClass="h3, featured-title" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true">
+                        <Label fx:id="featuredTitle" styleClass="h1" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true">
                             <VBox.margin><Insets top="12" /></VBox.margin>
                         </Label>
-                        <Label fx:id="featuredMeta" styleClass="meta, featured-meta" text="Κωμωδία · Θέατρο Αθηνά · 1 ώρα 50′">
-                            <VBox.margin><Insets top="4" /></VBox.margin>
+                        <Label fx:id="featuredMeta" styleClass="featured-meta" text="Κωμωδία | Θέατρο Αθηνά | 1 ώρα 50'">
+                            <VBox.margin><Insets top="8" /></VBox.margin>
                         </Label>
-                        <Label fx:id="featuredDescription" maxHeight="96" styleClass="body, featured-description" text="Ο Μολιέρος σε μια ξέφρενη παράσταση για έναν υποχόνδριο που φοβάται τα πάντα εκτός από τους γιατρούς του." wrapText="true">
-                            <VBox.margin><Insets top="12" /></VBox.margin>
+                        <Label fx:id="featuredDescription" maxHeight="96" styleClass="body-lg, featured-description" text="Ο Μολιέρος σε μια ξέφρενη παράσταση για έναν υποχόνδριο που φοβάται τα πάντα εκτός από τους γιατρούς του." wrapText="true">
+                            <VBox.margin><Insets top="16" /></VBox.margin>
                         </Label>
                         <Region VBox.vgrow="ALWAYS" />
                         <HBox alignment="BOTTOM_LEFT">
                             <Label styleClass="subtle" text="από " />
-                            <Label fx:id="featuredPrice" styleClass="semibold" text="€9">
-                        <font>
-                           <Font size="34.0" />
-                        </font></Label>
+                            <Label fx:id="featuredPrice" styleClass="h1" text="€9" />
                             <Region HBox.hgrow="ALWAYS" />
                             <Label styleClass="pill-dark" text="Δες λεπτομέρειες" />
                         </HBox>
@@ -113,8 +110,8 @@
                </rowConstraints>
                 </GridPane>
 
-                <!-- Other recommendations (5 columns, 2 rows) -->
-                <GridPane fx:id="showGrid" hgap="20" prefWidth="1669.0" vgap="20" VBox.vgrow="ALWAYS">
+                <!-- Οι υπόλοιπες παραστάσεις -->
+                <GridPane fx:id="showGrid" hgap="24" vgap="24" VBox.vgrow="ALWAYS">
                     <columnConstraints>
                         <ColumnConstraints percentWidth="20" />
                         <ColumnConstraints percentWidth="20" />
@@ -131,7 +128,7 @@
                             <HBox styleClass="show-stats">
                                 <Label styleClass="meta, ink" text="€10-24" />
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="88%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
+                                <Label styleClass="caption" text="88%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="12" /></graphic></Label>
                             </HBox>                        </VBox>
                     </VBox>
 
@@ -143,7 +140,7 @@
                             <HBox styleClass="show-stats">
                                 <Label styleClass="meta, ink" text="€8-20" />
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="caption" text="68%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="10" /></graphic></Label>
+                                <Label styleClass="caption" text="68%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="12" /></graphic></Label>
                             </HBox>                        </VBox>
                     </VBox>
                <rowConstraints>

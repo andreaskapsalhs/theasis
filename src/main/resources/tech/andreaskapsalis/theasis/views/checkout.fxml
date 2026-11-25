@@ -31,7 +31,7 @@
             <fx:include source="header.fxml"/>
             <HBox styleClass="toolbar" alignment="CENTER_LEFT">
                 <Button text="Πίσω στις θέσεις" styleClass="link" onAction="#onBack">
-                    <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="13"/></graphic>
+                    <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="14"/></graphic>
                 </Button>
                 <Region HBox.hgrow="ALWAYS"/>
                 <fx:include source="stepper.fxml"/>
@@ -45,13 +45,13 @@
                 <VBox styleClass="checkout-form" maxWidth="576">
                     <!-- Error summary (after submit) -->
                     <HBox fx:id="errorSummary" styleClass="alert-error" visible="false" managed="false">
-                        <FontIcon iconLiteral="fas-exclamation-circle" iconSize="15"/>
+                        <FontIcon iconLiteral="fas-exclamation-circle" iconSize="16"/>
                         <Label fx:id="errorSummaryLabel" text="Διόρθωσε 2 πεδία για να ολοκληρωθεί η κράτηση."/>
                     </HBox>
 
                     <!-- Visitor details -->
                     <VBox>
-                        <Label text="Στοιχεία επισκέπτη" styleClass="h4">
+                        <Label text="Στοιχεία επισκέπτη" styleClass="h3">
                             <VBox.margin><Insets bottom="12"/></VBox.margin>
                         </Label>
                         <GridPane hgap="16" vgap="16">
@@ -79,7 +79,7 @@
 
                     <!-- Payment method -->
                     <VBox>
-                        <Label text="Μέθοδος πληρωμής" styleClass="h4">
+                        <Label text="Μέθοδος πληρωμής" styleClass="h3">
                             <VBox.margin><Insets bottom="12"/></VBox.margin>
                         </Label>
                         <GridPane hgap="8">
@@ -97,8 +97,8 @@
                             <VBox.margin><Insets top="16"/></VBox.margin>
                             <columnConstraints>
                                 <ColumnConstraints hgrow="ALWAYS"/>
-                                <ColumnConstraints minWidth="110" maxWidth="110"/>
-                                <ColumnConstraints minWidth="90" maxWidth="90"/>
+                                <ColumnConstraints minWidth="112" maxWidth="112"/>
+                                <ColumnConstraints minWidth="88" maxWidth="88"/>
                             </columnConstraints>
                             <VBox styleClass="field">
                                 <Label text="Αριθμός κάρτας" styleClass="field-label"/>
@@ -118,14 +118,14 @@
                         </GridPane>
 
                         <Label text="Προσομοιωμένη πληρωμή · δεν γίνεται πραγματική χρέωση." styleClass="caption, subtle">
-                            <graphic><FontIcon iconLiteral="fas-shield-alt" iconSize="11"/></graphic>
+                            <graphic><FontIcon iconLiteral="fas-shield-alt" iconSize="12"/></graphic>
                             <VBox.margin><Insets top="8"/></VBox.margin>
                         </Label>
                     </VBox>
 
                     <!-- Terms -->
                     <VBox>
-                        <HBox spacing="10" alignment="TOP_LEFT">
+                        <HBox spacing="12" alignment="TOP_LEFT">
                             <CheckBox fx:id="termsBox"/>
                             <TextFlow styleClass="terms-text">
                                 <Text text="Αποδέχομαι τους "/>
@@ -137,7 +137,7 @@
                         </HBox>
                         <Label fx:id="termsError" text="Πρέπει να αποδεχτείς τους όρους για να συνεχίσεις." styleClass="error-text"
                                visible="false" managed="false">
-                            <VBox.margin><Insets top="4" left="26"/></VBox.margin>
+                            <VBox.margin><Insets top="4" left="28"/></VBox.margin>
                         </Label>
                     </VBox>
                 </VBox>
@@ -147,7 +147,7 @@
 
     <!-- Booking summary -->
     <right>
-        <VBox styleClass="summary-panel, panel" prefWidth="340">
+        <VBox styleClass="summary-panel, panel" prefWidth="336">
             <Label text="ΣΥΝΟΨΗ ΚΡΑΤΗΣΗΣ" styleClass="overline">
                 <VBox.margin><Insets bottom="12"/></VBox.margin>
             </Label>
@@ -181,7 +181,7 @@
                 <Label fx:id="totalLabel" text="€18" styleClass="h2"/>
             </HBox>
             <Region VBox.vgrow="ALWAYS"/>
-            <Button text="Επιβεβαίωση κράτησης" styleClass="btn, btn-primary, btn-block" onAction="#onConfirm"/>
+            <Button text="Επιβεβαίωση κράτησης" styleClass="btn, btn-lg, btn-primary, btn-block" onAction="#onConfirm"/>
         </VBox>
     </right>
 </BorderPane>

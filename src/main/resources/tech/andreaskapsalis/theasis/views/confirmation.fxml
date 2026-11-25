@@ -31,17 +31,17 @@
             <VBox styleClass="confirmation">
                 <!-- Success -->
                 <VBox styleClass="success" maxWidth="672">
-                    <FontIcon iconLiteral="far-check-circle" iconSize="44" styleClass="success-icon"/>
-                    <Label text="Η κράτησή σου ολοκληρώθηκε" styleClass="h2">
+                    <FontIcon iconLiteral="far-check-circle" iconSize="48" styleClass="success-icon"/>
+                    <Label text="Η κράτησή σου ολοκληρώθηκε" styleClass="h1">
                         <VBox.margin><Insets top="12"/></VBox.margin>
                     </Label>
-                    <HBox spacing="6" alignment="CENTER">
+                    <HBox spacing="8" alignment="CENTER">
                         <VBox.margin><Insets top="4"/></VBox.margin>
                         <Label text="Κωδικός κράτησης" styleClass="muted"/>
                         <Label fx:id="codeLabel" text="THS-7K2QD" styleClass="booking-code"/>
                     </HBox>
                     <Label fx:id="emailLabel" text="Τα εισιτήρια στάλθηκαν (προσομοίωση) στο xrhstos21@gmail.com" styleClass="meta, subtle">
-                        <graphic><FontIcon iconLiteral="fas-envelope" iconSize="11"/></graphic>
+                        <graphic><FontIcon iconLiteral="fas-envelope" iconSize="12"/></graphic>
                         <VBox.margin><Insets top="8"/></VBox.margin>
                     </Label>
                 </VBox>
@@ -56,7 +56,7 @@
 
                     <HBox styleClass="ticket">
                         <VBox styleClass="ticket-body" HBox.hgrow="ALWAYS">
-                            <Label text="ΕΙΣΙΤΗΡΙΟ" styleClass="overline, ticket-overline"/>
+                            <Label text="ΕΙΣΙΤΗΡΙΟ" styleClass="overline"/>
                             <Label text="Ο Κατά Φαντασίαν Ασθενής" styleClass="title"/>
                             <Label text="Πεμ 14 Νοε · 20:00 · Κεντρική Σκηνή" styleClass="meta"/>
                             <HBox styleClass="ticket-facts">
@@ -76,7 +76,7 @@
 
                     <HBox styleClass="ticket" GridPane.columnIndex="1">
                         <VBox styleClass="ticket-body" HBox.hgrow="ALWAYS">
-                            <Label text="ΕΙΣΙΤΗΡΙΟ" styleClass="overline, ticket-overline"/>
+                            <Label text="ΕΙΣΙΤΗΡΙΟ" styleClass="overline"/>
                             <Label text="Ο Κατά Φαντασίαν Ασθενής" styleClass="title"/>
                             <Label text="Πεμ 14 Νοε · 20:00 · Κεντρική Σκηνή" styleClass="meta"/>
                             <HBox styleClass="ticket-facts">
@@ -101,10 +101,10 @@
                     <Label fx:id="summaryLabel" text="Χρήστος Παπαδόπουλος · Κάρτα" styleClass="muted"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label text="Σύνολο "/>
-                    <Label fx:id="totalLabel" text="€18" styleClass="lead"/>
+                    <Label fx:id="totalLabel" text="€18" styleClass="h2"/>
                 </HBox>
 
-                <Button text="Επιστροφή στις παραστάσεις" styleClass="btn, btn-primary" onAction="#onHome">
+                <Button text="Επιστροφή στις παραστάσεις" styleClass="btn, btn-lg, btn-primary" onAction="#onHome">
                     <VBox.margin><Insets top="24"/></VBox.margin>
                 </Button>
             </VBox>

@@ -301,7 +301,7 @@ public class SeatMapController {
         title.getStyleClass().add("section-label");
         Label cardBadge = createBadge(style.icon());   // ίδιο badge (εικονίδιο + απόχρωση) με τον χάρτη
         cardBadge.getStyleClass().add(rankClass(rank));
-        HBox titleRow = new HBox(6, cardBadge, title);
+        HBox titleRow = new HBox(8, cardBadge, title);
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         Label zoneLabel = new Label(describeZones(seats) + " · σύνολο ");
