@@ -6,6 +6,7 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
+import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.ImageCursor;
@@ -22,8 +23,10 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Path;
 import lombok.Getter;
 import org.kordamp.ikonli.javafx.FontIcon;
+import tech.andreaskapsalis.theasis.app.ArcGeometry;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SeatSuggester;
 import tech.andreaskapsalis.theasis.app.SeatSuggester.Suggestion;
@@ -48,6 +51,7 @@ public class SeatMapController {
     @FXML private Label venueLabel;
     @FXML private Label hallLabel;
     @FXML private Label durationLabel;
+    @FXML private Pane zoneBands;
     @FXML private VBox seatRows;
     @FXML private Pane groupOverlay;
     @FXML private HBox statusBox;
@@ -68,10 +72,16 @@ public class SeatMapController {
     @Getter private final IntegerProperty ticketCount = new SimpleIntegerProperty(1);
 
     // Πόσο εξέχει το πλαίσιο από τις θέσεις. Ίδιο με το -fx-border-insets: -4 του .seat.recommended.
-    // Πρέπει να είναι < μισό κενό ανάμεσα σε θέσεις (14px) και σειρές (14px), αλλιώς τα πλαίσια ακουμπάνε.
+    // Πρέπει να είναι < μισό κενό ανάμεσα σε θέσεις (14px) και σειρές (16px), αλλιώς τα πλαίσια ακουμπάνε.
     private static final double OUTLINE_PADDING = 4;
     // Όσο το -fx-translate του .suggestion-badge.on-seat: το badge εξέχει 8px από τη γωνία της θέσης
     private static final double BADGE_OFFSET = 8;
+
+    // Η γραμμή κάθε ζώνης πέφτει στη μέση του κενού ανάμεσα στις ζώνες. Το κενό είναι 40px
+    // (8 padding της σειράς από πάνω + 32 του .zone-break), άρα 12px κάτω από την αρχή της σειράς.
+    private static final double ZONE_GAP_OFFSET = 12;
+    // πόσο απλώνονται οι γραμμές των ζωνών αριστερά-δεξιά (στις άκρες σβήνουν από το CSS)
+    private static final double ZONE_LINE_HALF_WIDTH = 640;
 
     private final Map<String, ToggleButton> seatButtons = new LinkedHashMap<>();
     private final Set<String> selectedSeats = new HashSet<>();
@@ -131,7 +141,67 @@ public class SeatMapController {
         renderSuggestions();
 
         groupOverlay.layoutBoundsProperty().addListener((obs, oldVal, newVal) -> drawGroupOutlines());
-        seatRows.boundsInParentProperty().addListener((obs, oldVal, newVal) -> drawGroupOutlines());
+        seatRows.needsLayoutProperty().addListener((obs, oldVal, needsLayout) -> {
+            if (needsLayout) return;
+            bendRows();
+            drawZoneBands();
+            drawGroupOutlines();
+        });
+    }
+
+    // Στο FXML οι σειρές είναι ίσιες. Εδώ κάθε θέση (μαζί με το badge της) ανεβαίνει και γέρνει όσο πιο
+    // μακριά είναι από τη μέση, για να βγει το αμφιθέατρο. Το translate/rotate δεν χαλάει το layout.
+    private void bendRows() {
+        for (Node rowNode : seatRows.getChildren()) {
+            HBox row = (HBox) rowNode;
+            double axis = row.getWidth() / 2;   // η μέση, αφού η σειρά είναι συμμετρική
+            double outerLift = 0;
+
+            for (Node cell : row.getChildren()) {
+                if (cell.getStyleClass().contains("row-letter")) {
+                    cell.setTranslateY(-ArcGeometry.lift(centerX(cell) - axis));
+                } else if (cell.getStyleClass().contains("seats")) {
+                    for (Node seat : ((HBox) cell).getChildren()) {
+                        double dx = cell.getLayoutX() + centerX(seat) - axis;
+                        seat.setTranslateY(-ArcGeometry.lift(dx));
+                        seat.setRotate(ArcGeometry.tilt(dx));
+                        outerLift = Math.max(outerLift, ArcGeometry.lift(dx));
+                    }
+                }
+            }
+
+            // το "Ζώνη Χ" να είναι στο ύψος της πρώτης θέσης της σειράς
+            for (Node cell : row.getChildren())
+                if (cell instanceof VBox) cell.setTranslateY(-outerLift);
+        }
+    }
+
+    private static double centerX(Node node) {
+        return node.getLayoutX() + node.getLayoutBounds().getWidth() / 2;
+    }
+
+    // Μια γραμμή κάτω από κάθε ζώνη, με την ίδια καμπύλη με τις σειρές ώστε να μην πλησιάζει τις θέσεις στις άκρες
+    private void drawZoneBands() {
+        zoneBands.getChildren().clear();
+        List<HBox> rows = seatRows.getChildren().stream().map(HBox.class::cast).toList();
+        if (rows.isEmpty()) return;
+
+        double originX = seatRows.getLayoutX() - zoneBands.getLayoutX();
+        double originY = seatRows.getLayoutY() - zoneBands.getLayoutY();
+        double axis = originX + rows.get(0).getLayoutX() + rows.get(0).getWidth() / 2;
+
+        // πού πέφτει η γραμμή στη μέση: πριν από κάθε σειρά που ξεκινάει νέα ζώνη και κάτω από την τελευταία
+        List<Double> boundaries = new ArrayList<>();
+        for (HBox row : rows)
+            if (row.getStyleClass().contains("zone-break")) boundaries.add(originY + row.getLayoutY() + ZONE_GAP_OFFSET);
+        HBox lastRow = rows.get(rows.size() - 1);
+        boundaries.add(originY + lastRow.getLayoutY() + lastRow.getHeight() + ZONE_GAP_OFFSET);
+
+        for (double y : boundaries) {
+            Path line = ArcGeometry.rowCurve(axis, y, ZONE_LINE_HALF_WIDTH);
+            line.getStyleClass().add("zone-arc");
+            zoneBands.getChildren().add(line);
+        }
     }
 
     private void collectSeats(Showing showing) {
@@ -456,30 +526,32 @@ public class SeatMapController {
     }
 
     // Ζωγραφίζει ένα διακεκομμένο πλαίσιο γύρω από όλες τις θέσεις κάθε ομάδας
+    // (καμπυλωτό όπως οι σειρές, δες ArcGeometry.outline)
     private void drawGroupOutlines() {
         groupOverlay.getChildren().clear();
+        if (outlineGroups.isEmpty() || seatRows.getChildren().isEmpty()) return;
+
+        // η μέση της αίθουσας, μετρημένη πάνω στο overlay
+        Region firstRow = (Region) seatRows.getChildren().get(0);
+        double axis = groupOverlay.sceneToLocal(firstRow.localToScene(firstRow.getWidth() / 2, 0)).getX();
 
         for (SeatMark mark : outlineGroups) {
-            // το ορθογώνιο που περικλείει όλες τις θέσεις (μία σειρά ή μπλοκ 2 σειρών)
-            double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE;
-            double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
+            Point2D center = ArcGeometry.centerFor(centerInOverlay(seatButtons.get(mark.seats().get(0).getId())), axis);
+
+            // οι 4 γωνίες κάθε θέσης της ομάδας, μετά το γείρε/ανέβα
+            List<Point2D> corners = new ArrayList<>();
             for (Seat seat : mark.seats()) {
-                Bounds bounds = boundsInOverlay(seatButtons.get(seat.getId()));
-                minX = Math.min(minX, bounds.getMinX());
-                minY = Math.min(minY, bounds.getMinY());
-                maxX = Math.max(maxX, bounds.getMaxX());
-                maxY = Math.max(maxY, bounds.getMaxY());
+                ToggleButton button = seatButtons.get(seat.getId());
+                Bounds local = button.getLayoutBounds();
+                for (double x : new double[]{local.getMinX(), local.getMaxX()})
+                    for (double y : new double[]{local.getMinY(), local.getMaxY()})
+                        corners.add(groupOverlay.sceneToLocal(button.localToScene(x, y)));
             }
+            ArcGeometry.Span seatsSpan = ArcGeometry.spanOf(center, corners);
 
-            double left = minX - OUTLINE_PADDING;
-            double top = minY - OUTLINE_PADDING;
-            double right = maxX + OUTLINE_PADDING;
-            double bottom = maxY + OUTLINE_PADDING;
-
-            Region outline = new Region();
+            Path outline = ArcGeometry.outline(center, seatsSpan.grow(OUTLINE_PADDING));
             outline.getStyleClass().addAll("rec-group", rankClass(mark.rank()));
             outline.setManaged(false);   // το Pane δεν το μετακινεί/αλλάζει μέγεθος μόνο του
-            outline.resizeRelocate(left, top, right - left, bottom - top);
 
             Label badge = createBadge(mark.icon());
             badge.getStyleClass().add(rankClass(mark.rank()));
@@ -489,12 +561,17 @@ public class SeatMapController {
             badge.applyCss();   // μόνο αφού μπει στη σκηνή φορτώνει το CSS και ξέρουμε το μέγεθός του
             badge.autosize();
             // ίδια θέση με το badge μιας μεμονωμένης θέσης: πάνω δεξιά, BADGE_OFFSET έξω από τη γωνία της τελευταίας θέσης
-            badge.relocate(maxX + BADGE_OFFSET - badge.getWidth(), minY - BADGE_OFFSET);
+            double badgeAngle = seatsSpan.toAngle() + (BADGE_OFFSET - badge.getWidth() / 2) / seatsSpan.inner();
+            Point2D badgeCenter = ArcGeometry.pointAt(center, badgeAngle,
+                    seatsSpan.inner() - BADGE_OFFSET + badge.getHeight() / 2);
+            badge.relocate(badgeCenter.getX() - badge.getWidth() / 2, badgeCenter.getY() - badge.getHeight() / 2);
+            badge.setRotate(-Math.toDegrees(badgeAngle));   // να γέρνει όπως και οι θέσεις εκεί
         }
     }
 
-    private Bounds boundsInOverlay(Node node) {
-        return groupOverlay.sceneToLocal(node.localToScene(node.getBoundsInLocal()));
+    private Point2D centerInOverlay(ToggleButton seat) {
+        Bounds local = seat.getLayoutBounds();
+        return groupOverlay.sceneToLocal(seat.localToScene(local.getCenterX(), local.getCenterY()));
     }
 
     private void onChooseSuggestion(List<Seat> seats) {
@@ -515,5 +592,6 @@ public class SeatMapController {
 
     @FXML
     private void onContinue() {
+        SceneManager.showScene("checkout");
     }
 }

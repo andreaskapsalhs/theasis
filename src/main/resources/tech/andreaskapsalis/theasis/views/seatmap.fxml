@@ -62,12 +62,13 @@
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
             <VBox styleClass="seat-map">
             <VBox maxWidth="-Infinity" styleClass="map-card">
+                <!-- Σκηνή: δίσκος σε προοπτική (πάνω έλλειψη + πλαϊνή λωρίδα) -->
                 <StackPane styleClass="stage-shape">
                     <Label styleClass="stage-label" text="Σ Κ Η Ν Η" />
                 </StackPane>
 
-                <!-- seatRows + διάφανο layer από πάνω για τα πλαίσια των διπλανών προτάσεων -->
                 <StackPane maxWidth="-Infinity">
+                <Pane fx:id="zoneBands" minHeight="0" minWidth="0" mouseTransparent="true" prefHeight="0" prefWidth="0" />
                 <VBox fx:id="seatRows" maxWidth="-Infinity" styleClass="seat-rows">
                     <HBox styleClass="seat-row">
                         <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Α" /><Label styleClass="caption" text="€22 / θέση" /></VBox>
@@ -164,7 +165,7 @@
                 </StackPane>
 
                 <HBox styleClass="legend">
-                    <VBox.margin><Insets top="24" /></VBox.margin>
+                    <VBox.margin><Insets top="32" /></VBox.margin>
                     <Label text="Διαθέσιμη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small" /></graphic></Label>
                     <Label text="Επιλεγμένη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" selected="true" styleClass="seat, small"><graphic><FontIcon iconLiteral="fas-check" /></graphic></ToggleButton></graphic></Label>
                     <Label text="Κρατημένη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, reserved"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton></graphic></Label>

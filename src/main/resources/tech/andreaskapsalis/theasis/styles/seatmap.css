@@ -18,7 +18,7 @@
 .show-meta > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
 .show-meta > .show-when { -fx-text-fill: -ink; -fx-font-family: "Segoe UI Semibold"; }
 
-/* ---------- Seat map: μεγάλες θέσεις (68px), κεντραρισμένες και στους δύο άξονες ---------- */
+/* ---------- Seat map: αμφιθεατρική διάταξη (σειρές σε τόξο γύρω από τη σκηνή) ---------- */
 .seat-map { -fx-padding: 24 48; -fx-alignment: center; }
 .map-card {
     -fx-padding: 32 72 24 72;
@@ -29,53 +29,59 @@
     -fx-border-radius: 8;
 }
 
+/* Σκηνή σαν δίσκος σε προοπτική: πλαϊνή λωρίδα (έλλειψη 16px πιο κάτω + ορθογώνιο για τις κάθετες άκρες),
+   χείλος και πάνω επιφάνεια. Ύψος 92 = έλλειψη 76 + πάχος 16· τα 38 = μισή έλλειψη. */
 .stage-shape {
-    -fx-min-width: 760; -fx-max-width: 760;
-    -fx-min-height: 56; -fx-max-height: 56;
-    -fx-background-color: -ink, -tint;
-    -fx-background-insets: 0, 2;
-    -fx-background-radius: 0 0 50% 50%;
+    -fx-min-width: 880; -fx-max-width: 880;
+    -fx-min-height: 92; -fx-max-height: 92;
+    -fx-padding: 0 0 16 0;
+    -fx-background-color:
+        linear-gradient(to right, #B4AEA5, #D6D1C9 25%, #E2DED7 50%, #D6D1C9 75%, #B4AEA5),
+        linear-gradient(to right, #B4AEA5, #D6D1C9 25%, #E2DED7 50%, #D6D1C9 75%, #B4AEA5),
+        #C9C4BC,
+        linear-gradient(to bottom, #FFFFFF, #EEEBE6);
+    -fx-background-insets: 16 0 0 0, 38 0 38 0, 0 0 16 0, 1 1 17 1;
+    -fx-background-radius: 50%, 0, 50%, 50%;
+    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.18), 24, 0, 0, 10);
 }
-.stage-label { -fx-font-family: "Segoe UI Semibold"; }
+.stage-label { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 1.143em; }
 
-.seat-rows { -fx-padding: 24 0 0 0; }
-.seat-row { -fx-spacing: 16; -fx-padding: 8 0; -fx-alignment: center-left; }   /* 16px κενό ανάμεσα στις σειρές: χωράνε τα πλαίσια προτάσεων */
-.seat-row.zone-break {
-    -fx-padding: 32 0 8 0;   /* η διακεκομμένη γραμμή στη μέση: 8 + 12 πάνω, 32 − 12 κάτω */
-    -fx-border-color: -line transparent transparent transparent;
-    -fx-border-style: dashed;
-    -fx-border-insets: 12 0 0 0;
+.zone-arc {
+    -fx-fill: null;
+    -fx-stroke: linear-gradient(to right, transparent, -line 25%, -line 75%, transparent);
+    -fx-stroke-width: 1;
 }
+
+.seat-rows { -fx-padding: 40 0 0 0; }
+.seat-row { -fx-spacing: 16; -fx-padding: 8 0; -fx-alignment: center-left; }   /* 16px κενό ανάμεσα στις σειρές: χωράνε τα πλαίσια προτάσεων */
+.seat-row.zone-break { -fx-padding: 32 0 8 0; }   /* το τόξο της ζώνης περνά στη μέση του κενού των 40px (= ZONE_GAP_OFFSET) */
 /* the zone column is mirrored on the right so the seats sit on the exact center axis */
-.zone-cell { -fx-min-width: 168; -fx-pref-width: 168; -fx-alignment: center-right; }
-/* zone label: lines centered to each other, nudged left, and centered between the zone's two rows
-   (translate-y = μισή σειρά: 68px θέση + 2 × 8px padding σειράς = 84 / 2) */
-VBox.zone-cell { -fx-padding: 0 48 0 0; -fx-translate-y: 42; }
-VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-text-alignment: center; }
+.zone-cell { -fx-min-width: 220; -fx-pref-width: 220; -fx-alignment: center-left; }
+/* ετικέτα ζώνης: αριστερά, στο ύψος της πρώτης σειράς της (ο controller την ανεβάζει όσο και τις ακριανές θέσεις) */
+VBox.zone-cell { -fx-padding: 0 0 0 24; }
 .zone-name { -fx-font-size: 1.143em; -fx-font-family: "Segoe UI Semibold"; }
-.zone-cell > .caption { -fx-padding: 4 0 0 0; }
+.zone-cell > .caption { -fx-padding: 2 0 0 0; }
 .row-letter {
     -fx-min-width: 24;
     -fx-alignment: center;
-    -fx-font-family: "Consolas";
     -fx-font-size: 1.143em;
-    -fx-text-fill: -subtle;
+    -fx-text-fill: -muted;
 }
-.seats { -fx-spacing: 16; -fx-alignment: center-left; }
-.aisle { -fx-min-width: 48; }
+.seats { -fx-spacing: 14; -fx-alignment: center-left; }
+.aisle { -fx-min-width: 136; }
 
 .seat {
-    -fx-min-width: 68; -fx-min-height: 68; -fx-max-width: 68; -fx-max-height: 68;
+    -fx-min-width: 84; -fx-min-height: 60; -fx-max-width: 84; -fx-max-height: 60;
     -fx-padding: 0;
     -fx-background-color: -ink, white;
     -fx-background-insets: 0, 2;
-    -fx-background-radius: 8, 6;
+    -fx-background-radius: 12, 10;
     -fx-font-size: 1.143em;
-    -fx-font-weight: 500;
     -fx-text-fill: -ink;
+    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.16), 10, 0, 0, 4);
 }
 .seat:hover { -fx-background-color: -ink, -tint; }
-.seat .ikonli-font-icon { -fx-icon-size: 24; }
+.seat .ikonli-font-icon { -fx-icon-size: 20; }
 
 .seat:selected, .seat:selected:hover {
     -fx-background-color: -ink;
@@ -87,6 +93,7 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
 
 .seat.reserved {
     -fx-content-display: graphic-only;
+    -fx-effect: null;
     -fx-background-color: -faint,
         linear-gradient(from 0px 0px to 5.66px 5.66px, repeat, -line-soft 0%, -line-soft 50%, -tint-2 50%, -tint-2 100%);
     -fx-background-insets: 0, 1;
@@ -97,16 +104,16 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
     -fx-border-color: -gold;
     -fx-border-style: dashed;
     -fx-border-width: 2;
-    -fx-border-insets: -4;   /* = OUTLINE_PADDING στον controller */
-    -fx-border-radius: 12;   /* = 8 της θέσης + 4 απόσταση */
+    -fx-border-insets: -4;   /* ίδιο με το OUTLINE_PADDING */
+    -fx-border-radius: 16;
 }
 .seat.recommended:selected { -fx-border-color: transparent; }
-/* Ένα πλαίσιο + ένα αστέρι για ολόκληρη ομάδα διπλανών προτεινόμενων θέσεων */
 .rec-group {
-    -fx-border-color: -gold;
-    -fx-border-style: dashed;
-    -fx-border-width: 2;
-    -fx-border-radius: 12;
+    -fx-fill: null;
+    -fx-stroke: -gold;
+    -fx-stroke-width: 2;
+    -fx-stroke-type: centered;
+    -fx-stroke-dash-array: 4 4;
 }
 
 .suggestion-badge {
@@ -123,13 +130,15 @@ VBox.zone-cell > .label { -fx-max-width: infinity; -fx-alignment: center; -fx-te
 
 /* Απόχρωση ανά πρόταση (πλαίσια + badges):
    #1 = -gold (κλασικό χρυσό), #2 = βαθύ μπρούντζινο, #3 = φωτεινό σαφρανί χρυσό */
-.seat.recommended.rank-2, .rec-group.rank-2 { -fx-border-color: #6B4A12; }
-.seat.recommended.rank-3, .rec-group.rank-3 { -fx-border-color: #E3A82B; }
+.seat.recommended.rank-2 { -fx-border-color: #6B4A12; }
+.rec-group.rank-2 { -fx-stroke: #6B4A12; }
+.seat.recommended.rank-3 { -fx-border-color: #E3A82B; }
+.rec-group.rank-3 { -fx-stroke: #E3A82B; }
 .seat.recommended.rank-2:selected, .seat.recommended.rank-3:selected { -fx-border-color: transparent; }
 .suggestion-badge.rank-2 { -fx-background-color: #6B4A12; }
 .suggestion-badge.rank-3 { -fx-background-color: #E3A82B; }
 .suggestion-badge.rank-3 .ikonli-font-icon { -fx-icon-color: -ink; }   /* σκούρο εικονίδιο: το λευκό χάνεται στο ανοιχτό φόντο */
-.seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4; -fx-font-size: 0.857em; }
+.seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4; -fx-font-size: 0.857em; -fx-effect: null; }
 .seat.small .ikonli-font-icon { -fx-icon-size: 13; }
 
 .legend {
