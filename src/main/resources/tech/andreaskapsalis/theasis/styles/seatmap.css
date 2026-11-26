@@ -202,21 +202,44 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
 .seat-metric .tiny { -fx-padding: 0 0 0 4; }
 
 .sidebar { -fx-border-color: transparent transparent transparent -line; }
-.sidebar-body { -fx-padding: 24; -fx-spacing: 24; }
+/* Ζώνη εισιτηρίων: ίδιο φόντο με το panel.
+   Το διαχωριστικό μένει, γιατί οι κάρτες κυλούν από κάτω του. */
+.ticket-section {
+    -fx-spacing: 8;
+    -fx-padding: 16 24;
+    -fx-border-color: transparent transparent -line transparent;
+}
+.sidebar-body { -fx-padding: 24; -fx-spacing: 16; }
+.suggestions-header { -fx-spacing: 4; }
+.suggestions-title { -fx-text-fill: -ink; -fx-graphic-text-gap: 8; }
+.suggestions-title .ikonli-font-icon { -fx-icon-color: -gold; -fx-icon-size: 16; }
+.criteria { -fx-spacing: 4; -fx-alignment: baseline-left; }
 .counter-btn { -fx-background-color: transparent; -fx-padding: 8; -fx-cursor: hand; }
 .counter-btn:hover { -fx-background-color: -tint; }
 .counter-btn .ikonli-font-icon { -fx-icon-color: -ink; }
 .counter-value { -fx-min-width: 28; -fx-alignment: center; -fx-font-family: "Consolas"; }
 
-.suggestion { -fx-padding: 12; }
-.suggestion-scores { -fx-spacing: 16; -fx-padding: 8 0 0 0; }
-.score { -fx-spacing: 4; -fx-alignment: center-left; }
+.suggestion-list { -fx-spacing: 12; }
+.suggestion { -fx-padding: 16; -fx-spacing: 12; }
+/* tags θέσεων: πιο έντονα από απλό κείμενο, ίδιο λεξιλόγιο με chip */
+.seat-tag {
+    -fx-background-color: -tint-2;
+    -fx-border-color: -line;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 2 8;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -ink;
+}
+.suggestion-scores { -fx-spacing: 16; }
+.suggestion-footer { -fx-padding: 12 0 0 0; -fx-border-color: -line-soft transparent transparent transparent; }
+.suggestion-footer .btn-xs { -fx-min-height: 2.5em; -fx-pref-height: 2.5em; -fx-padding: 0 1.333em; }
+.score { -fx-spacing: 4; }
 .ink { -fx-text-fill: -ink; }
 .warn { -fx-text-fill: -warn; }
 
 .summary {
     -fx-spacing: 12;
     -fx-padding: 24;
-    -fx-background-color: white;
     -fx-border-color: -line transparent transparent transparent;
 }

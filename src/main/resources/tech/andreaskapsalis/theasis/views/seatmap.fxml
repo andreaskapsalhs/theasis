@@ -194,33 +194,36 @@
 
     <!-- Sidebar -->
     <right>
-        <VBox prefWidth="336" styleClass="sidebar, panel">
+        <VBox prefWidth="400" styleClass="sidebar, panel">
+            <!-- 1. Ticket count -->
+            <VBox styleClass="sidebar-section, ticket-section">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="section-label" text="Αριθμός εισιτηρίων" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <HBox alignment="CENTER" styleClass="box, counter">
+                        <Button onAction="#onDecrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-minus" iconSize="12" /></graphic></Button>
+                        <Label fx:id="countLabel" styleClass="counter-value" text="2" />
+                        <Button onAction="#onIncrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-plus" iconSize="12" /></graphic></Button>
+                    </HBox>
+                </HBox>
+                <Label fx:id="ticketCountError" managed="false" styleClass="error-text" visible="false" wrapText="true">
+                    <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                </Label>
+            </VBox>
+
+            <!-- Suggestions -->
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                 <VBox styleClass="sidebar-body">
-                    <!-- Ticket count -->
-                    <VBox spacing="8">
-                        <HBox alignment="CENTER_LEFT">
-                            <Label styleClass="section-label" text="Αριθμός εισιτηρίων" />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <HBox alignment="CENTER" styleClass="box, counter">
-                                <Button onAction="#onDecrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-minus" iconSize="12" /></graphic></Button>
-                                <Label fx:id="countLabel" styleClass="counter-value" text="2" />
-                                <Button onAction="#onIncrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-plus" iconSize="12" /></graphic></Button>
-                            </HBox>
+                    <VBox styleClass="suggestions-header">
+                        <Label styleClass="h3, suggestions-title" text="Προτάσεις για σένα">
+                            <graphic><FontIcon iconLiteral="fas-magic" /></graphic>
+                        </Label>
+                        <HBox styleClass="criteria">
+                            <Label styleClass="tiny" text="Προτεραιότητα:" />
+                            <Label fx:id="criteriaLabel" styleClass="caption" text="χαμηλή τιμή > ορατότητα > άνεση" />
                         </HBox>
-                        <Label fx:id="ticketCountError" managed="false" styleClass="caption, warn" visible="false" wrapText="true" />
                     </VBox>
-
-                    <!-- Suggestions -->
-                    <VBox>
-                        <Label styleClass="title" text="Προτάσεις για σένα">
-                            <graphic><FontIcon iconLiteral="fas-magic" iconSize="14" /></graphic>
-                        </Label>
-                        <Label fx:id="criteriaLabel" styleClass="caption, subtle" text="χαμηλή τιμή › ορατότητα › άνεση › πρόσβαση">
-                            <VBox.margin><Insets bottom="8" top="4" /></VBox.margin>
-                        </Label>
-                        <VBox fx:id="suggestionList" spacing="8" />
-                    </VBox>
+                    <VBox fx:id="suggestionList" styleClass="suggestion-list" />
                 </VBox>
             </ScrollPane>
 

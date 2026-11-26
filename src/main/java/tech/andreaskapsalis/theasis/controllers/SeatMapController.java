@@ -6,12 +6,12 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableSet;
-import javafx.collections.SetChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Cursor;
 import javafx.scene.ImageCursor;
 import javafx.scene.Node;
@@ -248,8 +248,8 @@ public class SeatMapController {
         Performance performance = SessionState.getSelectedPerformance();
         String persona = SessionState.getCurrentUser().getPersona();
         criteriaLabel.setText(persona.equals("premium")
-                ? "ορατότητα > άνεση > χαμηλή τιμή"
-                : "χαμηλή τιμή > ορατότητα > άνεση");
+                ? "ορατότητα › άνεση › χαμηλή τιμή"
+                : "χαμηλή τιμή › ορατότητα › άνεση");
 
         List<Suggestion> suggestions = SeatSuggester
                 .suggest(persona, ticketCount.get(), Data.getSeats(), performance.getPrices())
@@ -318,24 +318,45 @@ public class SeatMapController {
 
         RuleStyle style = styleOf(suggestion);
 
-        Label title = new Label("#" + rank + " " + describeSeats(seats));
-        title.getStyleClass().add("section-label");
+        // 1. Τίτλος: badge + όνομα κανόνα, σε όλο το πλάτος της κάρτας
+        Label titleLabel = new Label(style.label());
+        titleLabel.getStyleClass().add("section-label");
+        titleLabel.setWrapText(true);   // fallback αν δεν χωράει, αντί για "..."
         Label cardBadge = createBadge(style.icon());   // ίδιο badge (εικονίδιο + απόχρωση) με τον χάρτη
         cardBadge.getStyleClass().add(rankClass(rank));
-        HBox titleRow = new HBox(8, cardBadge, title);
+        HBox titleRow = new HBox(8, cardBadge, titleLabel);
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
-        Label zoneLabel = new Label(describeZones(seats) + " · σύνολο ");
-        zoneLabel.getStyleClass().add("caption");
+        // 2. Θέσεις: ένα tag ανά θέση
+        FlowPane seatTags = new FlowPane(6, 6);
+        seatTags.setAlignment(Pos.CENTER_LEFT);
+        seatTags.setRowValignment(VPos.CENTER);
+        for (Seat seat : seats) {
+            Label tag = new Label(seat.getRow() + seat.getNumber());
+            tag.getStyleClass().add("seat-tag");
+            seatTags.getChildren().add(tag);
+        }
+
+        // 3. Scores: κάθε score είναι ο μέσος όρος όλων των θέσεων της πρότασης, σε κλίμακα 1-5
+        double avgPrice = seats.stream()
+                .mapToDouble(seat -> 1 + 4 * SeatSuggester.priceScore(seat, zonePrices))   // 0..1 -> 1..5
+                .average().orElse(0);
+        double avgVisibility = seats.stream().mapToInt(Seat::getVisibility).average().orElse(0);
+        double avgComfort = seats.stream().mapToInt(Seat::getComfort).average().orElse(0);
+        HBox scores = new HBox(
+                buildScore("Τιμή", avgPrice),
+                buildScore("Ορατότητα", avgVisibility),
+                buildScore("Άνεση", avgComfort));
+        scores.getStyleClass().add("suggestion-scores");
+        scores.getChildren().forEach(score -> HBox.setHgrow(score, Priority.ALWAYS));   // ίσες στήλες
+
+        // 4. Footer: σύνολο αριστερά, ενέργεια δεξιά (το βλέμμα τελειώνει στο κουμπί)
         Label totalValue = new Label("€" + total);
-        totalValue.getStyleClass().addAll("caption", "semibold", "ink");
-
-        String reason = style.label();
-        if (seats.size() > 1 && !SeatSuggester.areSeatsTogether(seats)) reason += " · όχι δίπλα-δίπλα";
-        Label reasonLabel = new Label(reason);
-        reasonLabel.getStyleClass().addAll("tiny", "subtle");
-
-        VBox info = new VBox(titleRow, new HBox(zoneLabel, totalValue), reasonLabel);
+        totalValue.getStyleClass().add("h3");
+        Label totalCaption = new Label("σύνολο");
+        totalCaption.getStyleClass().add("tiny");
+        HBox totalBox = new HBox(6, totalValue, totalCaption);
+        totalBox.setAlignment(Pos.BASELINE_LEFT);
 
         Button choose = new Button("Επιλογή");
         choose.getStyleClass().add("btn-xs");
@@ -343,15 +364,11 @@ public class SeatMapController {
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox header = new HBox(info, spacer, choose);
-        header.setAlignment(Pos.TOP_LEFT);
+        HBox footer = new HBox(totalBox, spacer, choose);
+        footer.setAlignment(Pos.CENTER_LEFT);
+        footer.getStyleClass().add("suggestion-footer");
 
-        double avgVisibility = seats.stream().mapToInt(Seat::getVisibility).average().orElse(0);
-        double avgComfort = seats.stream().mapToInt(Seat::getComfort).average().orElse(0);
-        HBox scores = new HBox(buildScore("Ορατότητα", avgVisibility), buildScore("Άνεση", avgComfort));
-        scores.getStyleClass().add("suggestion-scores");
-
-        VBox card = new VBox(header, scores);
+        VBox card = new VBox(titleRow, seatTags, scores, footer);
         card.getStyleClass().addAll("box", "suggestion");
         return card;
     }
@@ -512,6 +529,7 @@ public class SeatMapController {
             badge.setManaged(false);
             groupOverlay.getChildren().addAll(outline, badge);
 
+            outline.applyCss();
             badge.applyCss();   // μόνο αφού μπει στη σκηνή φορτώνει το CSS και ξέρουμε το μέγεθός του
             badge.autosize();
             // ίδια θέση με το badge μιας μεμονωμένης θέσης: πάνω δεξιά, BADGE_OFFSET έξω από τη γωνία της τελευταίας θέσης
@@ -572,6 +590,7 @@ public class SeatMapController {
             Path line = ArcGeometry.rowCurve(axis, y, ZONE_LINE_HALF_WIDTH);
             line.getStyleClass().add("zone-arc");
             zoneBands.getChildren().add(line);
+            line.applyCss();
         }
     }
 
@@ -644,15 +663,6 @@ public class SeatMapController {
         Utils.showTemporaryErrorNode(ticketCountError);
     }
 
-    // "Σειρά E · 2, 3" π.χ. αν είναι στην ίδια σειρά, αλλιώς "E4, F3"
-    private static String describeSeats(List<Seat> seats) {
-        boolean sameRow = seats.stream().map(Seat::getRow).distinct().count() == 1;
-        if (!sameRow) return seats.stream().map(Seat::getId).collect(Collectors.joining(", "));
-
-        String numbers = seats.stream().map(seat -> String.valueOf(seat.getNumber())).collect(Collectors.joining(", "));
-        return "Σειρά " + seats.get(0).getRow() + " · " + numbers;
-    }
-
     private static String describeZones(List<Seat> seats) {
         return seats.stream()
                 .map(Seat::getZone)
@@ -664,23 +674,24 @@ public class SeatMapController {
                 .collect(Collectors.joining(" + "));
     }
 
-    private static HBox buildScore(String name, double average) {
+    private static VBox buildScore(String name, double average) {
         Label label = new Label(name);
         label.getStyleClass().add("tiny");
 
-        HBox score = new HBox(label, buildDots(Math.round(average)));
+        VBox score = new VBox(label, buildDots(Math.round(average * 2) / 2.0));   // στρογγυλοποίηση στο κοντινότερο 0.5
         score.getStyleClass().add("score");
         return score;
     }
 
-    // 5 κουκκίδες, με τις πρώτες filled γεμάτες
-    private static HBox buildDots(long filled) {
+    // 5 κουκκίδες, με τις πρώτες filled γεμάτες (π.χ. 3.5 -> 3 γεμάτες + 1 μισή)
+    private static HBox buildDots(double filled) {
         HBox dots = new HBox();
         dots.getStyleClass().add("dots");
         for (int i = 0; i < 5; i++) {
             Region dot = new Region();
             dot.getStyleClass().add("rating-dot");
-            if (i < filled) dot.getStyleClass().add("on");
+            if (i + 1 <= filled) dot.getStyleClass().add("on");
+            else if (i < filled) dot.getStyleClass().add("half");
             dots.getChildren().add(dot);
         }
         return dots;

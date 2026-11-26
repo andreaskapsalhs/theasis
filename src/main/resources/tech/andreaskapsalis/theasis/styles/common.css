@@ -548,6 +548,10 @@
     -fx-background-color: -ink;
 }
 
+.rating-dot.half {
+    -fx-background-color: -ink, linear-gradient(to right, -ink 50%, white 50%);
+}
+
 .app-header {
     -fx-min-height: 56;
     -fx-pref-height: 56;
