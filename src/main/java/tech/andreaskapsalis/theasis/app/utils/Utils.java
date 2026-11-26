@@ -14,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -105,10 +106,12 @@ public final class Utils {
         // Το popup title
         Label titleLabel = new Label(title);
         titleLabel.getStyleClass().addAll("h2", "popup-title");
-        titleLabel.setWrapText(true);
+        titleLabel.setMinWidth(Region.USE_PREF_SIZE);
         Label messageLabel = new Label(message);
         messageLabel.getStyleClass().addAll("body", "popup-message");
         messageLabel.setWrapText(true);
+        messageLabel.setPrefWidth(0);
+        messageLabel.setMaxWidth(Double.MAX_VALUE);
         VBox text = new VBox(8, titleLabel, messageLabel);
         HBox.setHgrow(text, Priority.ALWAYS);
 

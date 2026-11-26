@@ -1,6 +1,7 @@
 package tech.andreaskapsalis.theasis.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
@@ -48,6 +49,8 @@ public class DetailsController {
     private Label showingError;
     @FXML
     private VBox zoneTable;
+    @FXML
+    private Button continueBtn;
 
     private static final int TOTAL_SEATS = 36;
     private Performance selectedPerformance;
@@ -80,6 +83,10 @@ public class DetailsController {
                 }
             }
         });
+
+        continueBtn.disableProperty().bind(
+                showingGroup.selectedToggleProperty().isNull()
+        );
     }
 
     private void fillShowingsTable(Performance performance) {
@@ -153,12 +160,13 @@ public class DetailsController {
 
     @FXML
     private void onContinue() {
-        if (showingGroup.getSelectedToggle() == null) {
-            Utils.showError(titleLabel.getScene().getWindow(),
-                    "Δεν έχει επιλεχθεί ημερομηνία και ώρα!",
-                    "Επίλεξε μια ημερομηνία και ώρα για να συνεχίσεις.");
-            return;
-        }
+        // άλλαξε το logic flow σε binded continue button (δες στο initialize)
+        //        if (showingGroup.getSelectedToggle() == null) {
+        //            Utils.showError(titleLabel.getScene().getWindow(),
+        //                    "Δεν έχει επιλεχθεί ημερομηνία και ώρα!",
+        //                    "Επίλεξε μια ημερομηνία και ώρα για να συνεχίσεις.");
+        //            return;
+        //        }
         SceneManager.showScene("seatmap");
     }
 }

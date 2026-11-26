@@ -1,8 +1,12 @@
 package tech.andreaskapsalis.theasis.controllers;
 
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableSet;
+import javafx.collections.SetChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
@@ -79,13 +83,15 @@ public class SeatMapController {
     @FXML
     private VBox suggestionList;
     @FXML
-    private Label seatInfoHint;
+    private HBox seatInfo;
     @FXML
-    private VBox seatInfo;
+    private Label seatInfoTitle;
+    @FXML
+    private Label seatInfoZone;
+    @FXML
+    private HBox seatInfoMetrics;
     @FXML
     private FlowPane chipPane;
-    @FXML
-    private Label countWarning;
     @FXML
     private Label totalLabel;
     @FXML
@@ -111,8 +117,7 @@ public class SeatMapController {
     private static final double ZONE_LINE_HALF_WIDTH = 640;
 
     private final Map<String, ToggleButton> seatButtons = new LinkedHashMap<>();
-    private final Set<String> selectedSeats = new HashSet<>();
-    // seatId -> badge πρότασης πάνω στη θέση
+    private final ObservableSet<String> selectedSeats = FXCollections.observableSet(new HashSet<>());    // seatId -> badge πρότασης πάνω στη θέση
     private final Map<String, Label> suggestedBadges = new HashMap<>();
     // τμήματα 2+ διπλανών θέσεων, για το outline overlay
     private List<SeatMark> outlineGroups = List.of();
@@ -159,6 +164,14 @@ public class SeatMapController {
             drawZoneBands();
             drawGroupOutlines();
         });
+
+        // το μήνυμα "δεν έχεις επιλέξει θέσεις" φαίνεται μόνο όσο η επιλογή είναι άδεια
+        chipPane.visibleProperty().bind(Bindings.isEmpty(selectedSeats));
+        chipPane.managedProperty().bind(chipPane.visibleProperty());
+
+        continueBtn.disableProperty().bind(
+                Bindings.size(selectedSeats).isNotEqualTo(ticketCount)
+        );
     }
 
     @FXML
@@ -193,6 +206,13 @@ public class SeatMapController {
     private void onIncrease() {
         if (ticketCount.get() < MAX_TICKETS) {
             ticketCount.set(ticketCount.get() + 1);
+            // σε αλλαγή αριθμού εισητηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
+            if (selectedSeats.size() < ticketCount.get()) {
+                seatButtons.forEach((k, v) -> {
+                    if (v.isSelected()) v.setSelected(false);
+                });
+                selectedSeats.clear();
+            }
         } else {
             showTicketCountError("Μέγιστος αριθμός εισιτηρίων: " + MAX_TICKETS + ".");
         }
@@ -202,6 +222,13 @@ public class SeatMapController {
     private void onDecrease() {
         if (ticketCount.get() > MIN_TICKETS) {
             ticketCount.set(ticketCount.get() - 1);
+            // σε αλλαγή αριθμού εισητηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
+            if (selectedSeats.size() > ticketCount.get()) {
+                seatButtons.forEach((k, v) -> {
+                    if (v.isSelected()) v.setSelected(false);
+                });
+                selectedSeats.clear();
+            }
         } else {
             showTicketCountError("Επίλεξε τουλάχιστον " + MIN_TICKETS + " εισιτήριο.");
         }
@@ -363,10 +390,65 @@ public class SeatMapController {
                 seat.setGraphic(null);
             }
 
+            seat.hoverProperty().addListener((obs, wasHovered, hovered) -> {
+                if (hovered) showSeatInfo(seat);
+                else seatInfo.setVisible(false);
+            });
+
             // custom cursor στο hover πάνω από κρατημένες θέσεις και hand στις ελεύθερες
             if (isBookable(seat)) seat.setCursor(Cursor.HAND);
             else if (reservedCursor != null) seat.setCursor(reservedCursor);
         }
+    }
+
+    // Γεμίζει και εμφανίζει την κάρτα λεπτομερειών κάτω από τον χάρτη
+    private void showSeatInfo(ToggleButton button) {
+        String seatId = (String) button.getUserData();
+        Seat seat = Data.getSeats().stream()
+                .filter(s -> s.getId().equals(seatId))
+                .findFirst().orElse(null);
+        if (seat == null) return;
+
+        int price = SessionState.getSelectedPerformance().getPrices().get(seat.getZone());
+        String zoneText = describeZones(List.of(seat)) + " • €" + price;
+        if (!isBookable(button)) zoneText += " • Κρατημένη";
+
+        seatInfoTitle.setText("Θέση " + seatId);
+        seatInfoZone.setText(zoneText);
+        seatInfoMetrics.getChildren().setAll(
+                buildMetric("far-eye", "Ορατότητα", seat.getVisibility()),
+                buildMetric("fas-chair", "Άνεση", seat.getComfort()),
+                buildMetric("fas-chalkboard-teacher", "Απόσταση από σκηνή", distanceScore(seat)),
+                buildMetric("fas-walking", "Πρόσβαση", seat.getAccess())
+        );
+        seatInfo.setVisible(true);
+    }
+
+    // Τα μέτρα σε κλίμακα 1-5: η κοντινότερη στη σκηνή σειρά παίρνει 5, η μακρινότερη 1
+    private static int distanceScore(Seat seat) {
+        DoubleSummaryStatistics range = Data.getSeats().stream()
+                .mapToDouble(Seat::getDistance)
+                .summaryStatistics();
+        double span = range.getMax() - range.getMin();
+        if (span == 0) return 5;
+        return (int) Math.round(5 - 4 * (seat.getDistance() - range.getMin()) / span);
+    }
+
+    // Μια στήλη της κάρτας: εικονίδιο + όνομα, και από κάτω οι κουκκίδες με το x/5
+    private static VBox buildMetric(String iconLiteral, String name, int score) {
+        Label label = new Label(name, new FontIcon(iconLiteral));
+
+        Label value = new Label(score + "/5");
+        value.getStyleClass().add("tiny");
+        HBox dots = buildDots(score);
+        dots.getChildren().add(value);
+
+        VBox metric = new VBox(label, dots);
+        metric.getStyleClass().add("seat-metric");
+        HBox.setHgrow(metric, Priority.ALWAYS);
+        metric.setPrefWidth(0);                   // ίσες στήλες, ανεξάρτητα από το μήκος της ετικέτας
+        metric.setMaxWidth(Double.MAX_VALUE);
+        return metric;
     }
 
     // Στοιχεία παράστασης + thumbnail στο πάνω section
@@ -378,6 +460,12 @@ public class SeatMapController {
         venueLabel.setText(performance.getVenue());
         hallLabel.setText(performance.getHall());
         durationLabel.setText(performance.getDuration());
+
+        // οι τιμές των ζωνών στον χάρτη αλλάζουν ανά παράσταση (userData = zone id)
+        for (Node node : seatRows.lookupAll(".zone-price")) {
+            Label priceLabel = (Label) node;
+            priceLabel.setText("€" + performance.getPrices().get((String) priceLabel.getUserData()) + " / θέση");
+        }
 
         if (showing != null) {
             dateLabel.setText(showing.getDate());
@@ -580,19 +668,22 @@ public class SeatMapController {
         Label label = new Label(name);
         label.getStyleClass().add("tiny");
 
+        HBox score = new HBox(label, buildDots(Math.round(average)));
+        score.getStyleClass().add("score");
+        return score;
+    }
+
+    // 5 κουκκίδες, με τις πρώτες filled γεμάτες
+    private static HBox buildDots(long filled) {
         HBox dots = new HBox();
         dots.getStyleClass().add("dots");
-        long filled = Math.round(average);
         for (int i = 0; i < 5; i++) {
             Region dot = new Region();
             dot.getStyleClass().add("rating-dot");
             if (i < filled) dot.getStyleClass().add("on");
             dots.getChildren().add(dot);
         }
-
-        HBox score = new HBox(label, dots);
-        score.getStyleClass().add("score");
-        return score;
+        return dots;
     }
 
     // Custom cursor για τις reserved θέσεις

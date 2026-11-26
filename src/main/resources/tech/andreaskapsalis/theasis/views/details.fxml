@@ -21,10 +21,6 @@
 
 
 <BorderPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/details.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
-    <fx:define>
-        <ToggleGroup fx:id="showingGroup" />
-    </fx:define>
-
     <top>
         <fx:include source="header.fxml" />
     </top>
@@ -86,7 +82,10 @@
                                     <ColumnConstraints percentWidth="50" />
                                     <ColumnConstraints percentWidth="50" />
                                 </columnConstraints>
-                                <ToggleButton fx:id="showing0" styleClass="showing" toggleGroup="$showingGroup" userData="fantasias-0" GridPane.columnIndex="0">
+                                <ToggleButton fx:id="showing0" styleClass="showing" userData="fantasias-0" GridPane.columnIndex="0">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="showingGroup" />
+                                    </toggleGroup>
                                     <graphic>
                                         <HBox prefWidth="${showing0.width - 32}" styleClass="showing-content">
                                             <VBox>
@@ -141,7 +140,7 @@
                                 </HBox>
                             </VBox>
 
-                            <Button onAction="#onContinue" styleClass="btn, btn-lg, btn-primary, btn-block" text="Επιλογή θέσεων">
+                            <Button fx:id="continueBtn" onAction="#onContinue" styleClass="btn, btn-lg, btn-primary, btn-block" text="Επιλογή θέσεων">
                                 <VBox.margin><Insets top="24" /></VBox.margin>
                             </Button>
                         </VBox>

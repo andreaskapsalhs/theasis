@@ -61,8 +61,9 @@
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
             <VBox styleClass="seat-map">
-            <VBox maxWidth="-Infinity" styleClass="map-card">
-                <!-- Σκηνή: δίσκος σε προοπτική (πάνω έλλειψη + πλαϊνή λωρίδα) -->
+            <VBox maxWidth="-Infinity" styleClass="map-column">
+            <VBox styleClass="map-card">
+                <!-- Σκηνή -->
                 <StackPane styleClass="stage-shape">
                     <Label styleClass="stage-label" text="Σ Κ Η Ν Η" />
                 </StackPane>
@@ -71,7 +72,7 @@
                 <Pane fx:id="zoneBands" minHeight="0" minWidth="0" mouseTransparent="true" prefHeight="0" prefWidth="0" />
                 <VBox fx:id="seatRows" maxWidth="-Infinity" styleClass="seat-rows">
                     <HBox styleClass="seat-row">
-                        <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Α" /><Label styleClass="caption" text="€22 / θέση" /></VBox>
+                        <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Α" /><Label styleClass="caption, zone-price" text="€22 / θέση" userData="A" /></VBox>
                         <Label styleClass="row-letter" text="A" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="A1" />
@@ -101,7 +102,7 @@
                         <Region styleClass="zone-cell" />
                     </HBox>
                     <HBox styleClass="seat-row, zone-break">
-                        <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Β" /><Label styleClass="caption" text="€15 / θέση" /></VBox>
+                        <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Β" /><Label styleClass="caption, zone-price" text="€15 / θέση" userData="B" /></VBox>
                         <Label styleClass="row-letter" text="C" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="C1" />
@@ -131,7 +132,7 @@
                         <Region styleClass="zone-cell" />
                     </HBox>
                     <HBox styleClass="seat-row, zone-break">
-                        <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Γ" /><Label styleClass="caption" text="€9 / θέση" /></VBox>
+                        <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Γ" /><Label styleClass="caption, zone-price" text="€9 / θέση" userData="C" /></VBox>
                         <Label styleClass="row-letter" text="E" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="E1"></ToggleButton>
@@ -165,7 +166,7 @@
                 </StackPane>
 
                 <HBox styleClass="legend">
-                    <VBox.margin><Insets top="32" /></VBox.margin>
+                    <VBox.margin><Insets top="16" /></VBox.margin>
                     <Label text="Διαθέσιμη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small" /></graphic></Label>
                     <Label text="Επιλεγμένη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" selected="true" styleClass="seat, small"><graphic><FontIcon iconLiteral="fas-check" /></graphic></ToggleButton></graphic></Label>
                     <Label text="Κρατημένη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, reserved"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton></graphic></Label>
@@ -177,6 +178,15 @@
                     <FontIcon iconLiteral="fas-info-circle" iconSize="12" />
                     <Label fx:id="statusLabel" text="Η θέση E2 προστέθηκε · €9" />
                 </HBox>
+            </VBox>
+
+            <HBox fx:id="seatInfo" styleClass="seat-info" visible="false">
+                <HBox styleClass="seat-info-heading">
+                    <Label fx:id="seatInfoTitle" styleClass="h2" text="Θέση C3" />
+                    <Label fx:id="seatInfoZone" styleClass="seat-info-chip" text="Ζώνη Β | €15" />
+                </HBox>
+                <HBox fx:id="seatInfoMetrics" styleClass="seat-info-metrics" HBox.hgrow="ALWAYS" />
+            </HBox>
             </VBox>
             </VBox>
         </ScrollPane>
@@ -211,21 +221,6 @@
                         </Label>
                         <VBox fx:id="suggestionList" spacing="8" />
                     </VBox>
-
-                    <!-- Seat details (updated on hover) -->
-                    <VBox styleClass="box, seat-info-box">
-                        <Label styleClass="overline" text="ΛΕΠΤΟΜΕΡΕΙΕΣ ΘΕΣΗΣ">
-                            <VBox.margin><Insets bottom="8" /></VBox.margin>
-                        </Label>
-                        <Label fx:id="seatInfoHint" styleClass="meta, subtle" text="Πέρασε τον δείκτη πάνω από μια θέση για λεπτομέρειες." wrapText="true" />
-                        <VBox fx:id="seatInfo" managed="false" spacing="8" visible="false">
-                            <Label styleClass="section-label" text="Θέση E2 · Ζώνη Γ · €9" />
-                            <HBox styleClass="info-row"><Label styleClass="meta" text="Ορατότητα" /><Region HBox.hgrow="ALWAYS" /><HBox styleClass="dots"><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot" /><Region styleClass="rating-dot" /></HBox></HBox>
-                            <HBox styleClass="info-row"><Label styleClass="meta" text="Άνεση" /><Region HBox.hgrow="ALWAYS" /><HBox styleClass="dots"><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot" /><Region styleClass="rating-dot" /></HBox></HBox>
-                            <HBox styleClass="info-row"><Label styleClass="meta" text="Εύκολη πρόσβαση" /><Region HBox.hgrow="ALWAYS" /><HBox styleClass="dots"><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot, on" /><Region styleClass="rating-dot" /><Region styleClass="rating-dot" /></HBox></HBox>
-                            <HBox styleClass="info-row"><Label styleClass="meta" text="Απόσταση από σκηνή" /><Region HBox.hgrow="ALWAYS" /><Label styleClass="meta, mono" text="≈ 8.1 m" /></HBox>
-                        </VBox>
-                    </VBox>
                 </VBox>
             </ScrollPane>
 
@@ -234,7 +229,6 @@
                 <FlowPane fx:id="chipPane" hgap="6" vgap="6">
                     <Label styleClass="meta, subtle" text="Δεν έχεις επιλέξει θέσεις ακόμα." />
                 </FlowPane>
-                <Label fx:id="countWarning" managed="false" styleClass="caption, warn" text="Έχεις επιλέξει 1 από 2 εισιτήρια." visible="false" />
                 <HBox alignment="BASELINE_LEFT">
                     <Label styleClass="muted" text="Σύνολο" />
                     <Region HBox.hgrow="ALWAYS" />
