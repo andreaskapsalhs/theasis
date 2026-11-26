@@ -23,9 +23,7 @@ import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 
 import java.io.InputStream;
-import java.util.Comparator;
-import java.util.IntSummaryStatistics;
-import java.util.List;
+import java.util.*;
 import java.util.function.Predicate;
 
 
@@ -55,6 +53,11 @@ public class HomepageController {
     @FXML
     private GridPane showGrid;
     @FXML
+    private Label maxPriceLabel;
+    @FXML
+    private Label minPriceLabel;
+
+    @FXML
     private HeaderController headerController;
 
     private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
@@ -72,7 +75,7 @@ public class HomepageController {
         String greetingName = SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
         greetingLabel.setText("Γειά σου, " + greetingName + "!");
 
-        // Φτιάχνουμε την default featured παράσταση και το default grid
+        // Φτιάχνουμε την default featured παράσταση και το default grid + τα price labels στο price range
         refresh();
 
         priceSlider.valueProperty().addListener((obs, o, n) -> {
@@ -88,7 +91,7 @@ public class HomepageController {
         headerController.setOnSearch(this::refresh);
     }
 
-    private void refresh() {
+    private void refreshPerformances() {
         List<Performance> filteredList = performanceList.stream()
                 .filter(genreFilter())
                 .filter(priceFilter())
@@ -108,6 +111,31 @@ public class HomepageController {
             Utils.showNode(showGrid);
             renderPerformanceList(filteredList, featured.getTitle());
         }
+    }
+
+    private void refreshPriceStats() {
+        IntSummaryStatistics priceStats = performanceList.stream()
+                .filter(genreFilter())
+                .filter(priceFilter())
+                .filter(nameFilter())
+                .flatMap(p -> p.getPrices().values().stream())   // όλες οι ζώνες
+                .mapToInt(Integer::intValue)
+                .filter(price -> price <= (int) priceSlider.getValue())
+                .summaryStatistics();
+
+        if (priceStats.getCount() == 0) {
+            minPriceLabel.setText("—");
+            maxPriceLabel.setText("—");
+            return;
+        }
+
+        minPriceLabel.setText("€" + priceStats.getMin());
+        maxPriceLabel.setText("€" + priceStats.getMax());
+    }
+    
+    private void refresh() {
+        refreshPerformances();
+        refreshPriceStats();
     }
 
     @FXML
