@@ -117,7 +117,7 @@ public class SeatMapController {
     private static final double ZONE_LINE_HALF_WIDTH = 640;
 
     private final Map<String, ToggleButton> seatButtons = new LinkedHashMap<>();
-    private final ObservableSet<String> selectedSeats = FXCollections.observableSet(new HashSet<>());    // seatId -> badge πρότασης πάνω στη θέση
+    private final ObservableSet<String> selectedSeatIds = FXCollections.observableSet(new HashSet<>());    // seatId -> badge πρότασης πάνω στη θέση
     private final Map<String, Label> suggestedBadges = new HashMap<>();
     // τμήματα 2+ διπλανών θέσεων, για το outline overlay
     private List<SeatMark> outlineGroups = List.of();
@@ -166,11 +166,11 @@ public class SeatMapController {
         });
 
         // το μήνυμα "δεν έχεις επιλέξει θέσεις" φαίνεται μόνο όσο η επιλογή είναι άδεια
-        chipPane.visibleProperty().bind(Bindings.isEmpty(selectedSeats));
+        chipPane.visibleProperty().bind(Bindings.isEmpty(selectedSeatIds));
         chipPane.managedProperty().bind(chipPane.visibleProperty());
 
         continueBtn.disableProperty().bind(
-                Bindings.size(selectedSeats).isNotEqualTo(ticketCount)
+                Bindings.size(selectedSeatIds).isNotEqualTo(ticketCount)
         );
     }
 
@@ -185,7 +185,7 @@ public class SeatMapController {
         }
 
         if (seat.isSelected()) {
-            if (selectedSeats.size() >= ticketCount.get()) {
+            if (selectedSeatIds.size() >= ticketCount.get()) {
                 seat.setSelected(false);
                 Utils.showError(seat.getScene().getWindow(),
                         "Δεν γίνεται να επιλέξεις αυτή τη θέση!",
@@ -194,9 +194,9 @@ public class SeatMapController {
 
                 return;
             }
-            selectedSeats.add(seatId);
+            selectedSeatIds.add(seatId);
         } else {
-            selectedSeats.remove(seatId);
+            selectedSeatIds.remove(seatId);
         }
 
         Utils.hideNode(ticketCountError);
@@ -207,11 +207,11 @@ public class SeatMapController {
         if (ticketCount.get() < MAX_TICKETS) {
             ticketCount.set(ticketCount.get() + 1);
             // σε αλλαγή αριθμού εισητηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
-            if (selectedSeats.size() < ticketCount.get()) {
+            if (selectedSeatIds.size() < ticketCount.get()) {
                 seatButtons.forEach((k, v) -> {
                     if (v.isSelected()) v.setSelected(false);
                 });
-                selectedSeats.clear();
+                selectedSeatIds.clear();
             }
         } else {
             showTicketCountError("Μέγιστος αριθμός εισιτηρίων: " + MAX_TICKETS + ".");
@@ -223,11 +223,11 @@ public class SeatMapController {
         if (ticketCount.get() > MIN_TICKETS) {
             ticketCount.set(ticketCount.get() - 1);
             // σε αλλαγή αριθμού εισητηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
-            if (selectedSeats.size() > ticketCount.get()) {
+            if (selectedSeatIds.size() > ticketCount.get()) {
                 seatButtons.forEach((k, v) -> {
                     if (v.isSelected()) v.setSelected(false);
                 });
-                selectedSeats.clear();
+                selectedSeatIds.clear();
             }
         } else {
             showTicketCountError("Επίλεξε τουλάχιστον " + MIN_TICKETS + " εισιτήριο.");
@@ -241,6 +241,11 @@ public class SeatMapController {
 
     @FXML
     private void onContinue() {
+        List<Seat> selectedSeats = Data.getSeats().stream()
+                .filter(seat -> selectedSeatIds.contains(seat.getId()))
+                .toList();
+
+        SessionState.setSelectedSeatsBasket(selectedSeats);
         SceneManager.showScene("checkout");
     }
 
@@ -248,8 +253,8 @@ public class SeatMapController {
         Performance performance = SessionState.getSelectedPerformance();
         String persona = SessionState.getCurrentUser().getPersona();
         criteriaLabel.setText(persona.equals("premium")
-                ? "ορατότητα › άνεση › χαμηλή τιμή"
-                : "χαμηλή τιμή › ορατότητα › άνεση");
+                ? "Ορατότητα › Άνεση › Χαμηλή τιμή"
+                : "Χαμηλή τιμή › Ορατότητα › Άνεση");
 
         List<Suggestion> suggestions = SeatSuggester
                 .suggest(persona, ticketCount.get(), Data.getSeats(), performance.getPrices())
@@ -375,15 +380,15 @@ public class SeatMapController {
 
     private void onChooseSuggestion(List<Seat> seats) {
         // η πρόταση αντικαθιστά την τρέχουσα επιλογή
-        for (String seatId : selectedSeats) seatButtons.get(seatId).setSelected(false);
-        selectedSeats.clear();
+        for (String seatId : selectedSeatIds) seatButtons.get(seatId).setSelected(false);
+        selectedSeatIds.clear();
 
         for (Seat suggestedSeat : seats) {
             String seatId = suggestedSeat.getId();
             ToggleButton seat = seatButtons.get(seatId);
             if (!isBookable(seat)) continue;
             seat.setSelected(true);
-            selectedSeats.add(seatId);
+            selectedSeatIds.add(seatId);
         }
 
         Utils.hideNode(ticketCountError);

@@ -3,6 +3,7 @@ package tech.andreaskapsalis.theasis.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import tech.andreaskapsalis.theasis.app.SceneManager;
 
 public class ConfirmationController {
     @FXML private Label codeLabel;
@@ -17,5 +18,6 @@ public class ConfirmationController {
 
     @FXML
     private void onHome() {
+        SceneManager.showScene("homepage");
     }
 }

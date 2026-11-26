@@ -13,5 +13,6 @@ public class User {
     private String name;
     private String logoFileName;
     private String persona; // budget | premium
+    private String phone;
     private List<String> favGenres;
 }

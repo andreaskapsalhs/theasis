@@ -59,15 +59,8 @@ public class HeaderController {
     }
 
     private static Image loadLogo(String fileName) {
-        if (fileName == null || fileName.isBlank()) return null;
-        try (InputStream in = HeaderController.class.getResourceAsStream(IMAGES_DIR + fileName)) {
-            if (in == null) return null;
-            // Φορτώνεται σε διπλάσιο μέγεθος ώστε να φαίνεται καθαρά και σε HiDPI
-            Image image = new Image(in, 64, 64, true, true);
-            return image.isError() ? null : image;
-        } catch (Exception e) {
-            return null;
-        }
+        String url = HeaderController.class.getResource(IMAGES_DIR + fileName).toExternalForm();
+        return new Image(url, 64, 64, true, true);
     }
 
     @FXML

@@ -4,8 +4,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import tech.andreaskapsalis.theasis.data.Performance;
+import tech.andreaskapsalis.theasis.data.Seat;
 import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.User;
+
+import java.util.List;
 
 /**
  * Στατική κλάση που κρατά δεδομένα (state) ανά τις διεπαφές/οθόνες
@@ -14,11 +17,12 @@ import tech.andreaskapsalis.theasis.data.User;
 public final class SessionState {
     @Getter @Setter
     private static User currentUser;
-
     @Getter @Setter
     private static Performance selectedPerformance;
     @Getter @Setter
     private static Showing selectedShowing;
+    @Getter @Setter
+    private static List<Seat> selectedSeatsBasket;
 
     public static void login(User user) {
         setCurrentUser(user);
@@ -26,6 +30,9 @@ public final class SessionState {
 
     public static void logout() {
         setCurrentUser(null);
+        setSelectedSeatsBasket(null);
+        setSelectedPerformance(null);
+        setSelectedShowing(null);
         SceneManager.showScene("login");
     }
 

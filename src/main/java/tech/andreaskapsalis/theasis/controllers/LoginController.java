@@ -15,11 +15,16 @@ import javafx.scene.shape.Rectangle;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.Config;
+import tech.andreaskapsalis.theasis.app.utils.FormValidation;
+import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.User;
 
 public class LoginController {
+    private static final String EMAIL_ERROR_MESSAGE = "Μη έγκυρο email!";
+    private static final String PASSWORD_ERROR_MESSAGE = "Ο κωδικός θέλει 8+ χαρακτήρες, πεζό, κεφαλαίο και αριθμό!";
+
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
     @FXML private Label emailError;
@@ -44,6 +49,9 @@ public class LoginController {
         clip.widthProperty().bind(heroFrame.widthProperty());
         clip.heightProperty().bind(heroFrame.heightProperty());
         heroFrame.setClip(clip);
+
+        FormValidation.attachValidation(emailField, emailError, FormValidation::validateEmail, EMAIL_ERROR_MESSAGE);
+        FormValidation.attachValidation(passwordField, passwordError, FormValidation::validatePassword, PASSWORD_ERROR_MESSAGE);
     }
 
     private void updateHeroViewport() {
@@ -71,16 +79,8 @@ public class LoginController {
         String inputMail = emailField.getText().trim();
         String inputPassword = passwordField.getText();
 
-        boolean isEmailValid = Utils.validateEmail(inputMail);
-        boolean isPasswordValid = Utils.validatePassword(inputPassword);
-
-        emailError.setText("Μη έγκυρο email!");
-        if(!isEmailValid) Utils.showNode(emailError);
-        else Utils.hideNode(emailError);
-
-        passwordError.setText("Ο κωδικός θέλει 8+ χαρακτήρες, πεζό, κεφαλαίο και αριθμό!");
-        if(!isPasswordValid) Utils.showNode(passwordError);
-        else Utils.hideNode(passwordError);
+        boolean isEmailValid = FormValidation.validate(emailField, emailError, FormValidation::validateEmail, EMAIL_ERROR_MESSAGE);
+        boolean isPasswordValid = FormValidation.validate(passwordField, passwordError, FormValidation::validatePassword, PASSWORD_ERROR_MESSAGE);
 
         Utils.hideNode(formError);
 
@@ -121,7 +121,5 @@ public class LoginController {
                 });
 
         Utils.hideNode(formError);
-        Utils.hideNode(emailError);
-        Utils.hideNode(passwordError);
     }
 }
