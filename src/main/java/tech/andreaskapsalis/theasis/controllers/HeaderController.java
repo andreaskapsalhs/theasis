@@ -9,6 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import tech.andreaskapsalis.theasis.app.Config;
 import tech.andreaskapsalis.theasis.app.SessionState;
+import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.User;
 
 import java.io.InputStream;
@@ -33,13 +34,10 @@ public class HeaderController {
         double r = avatarImage.getFitWidth() / 2;
         avatarImage.setClip(new Circle(r, r, r));
 
-        Image logo = loadLogo(user.getLogoFileName());
-        boolean hasLogo = logo != null;
-        avatarImage.setImage(logo);
-        avatarImage.setVisible(hasLogo);
-        avatarImage.setManaged(hasLogo);
-        avatarLabel.setVisible(!hasLogo);
-        avatarLabel.setManaged(!hasLogo);
+        // Είναι στημένο να μην είναι null οπότε δεν χρειαζόμαστε null safety για το demo
+        avatarImage.setImage(loadLogo(user.getLogoFileName()));
+        Utils.showNode(avatarImage);
+        Utils.hideNode(avatarLabel);
     }
 
     public void setOnSearch(Runnable callback) {

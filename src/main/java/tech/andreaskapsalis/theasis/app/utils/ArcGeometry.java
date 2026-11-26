@@ -1,4 +1,4 @@
-package tech.andreaskapsalis.theasis.app;
+package tech.andreaskapsalis.theasis.app.utils;
 
 import javafx.geometry.Point2D;
 import javafx.scene.shape.ArcTo;

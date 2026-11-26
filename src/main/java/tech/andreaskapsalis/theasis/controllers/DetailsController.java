@@ -17,7 +17,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SessionState;
-import tech.andreaskapsalis.theasis.app.Utils;
+import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Showing;

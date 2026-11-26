@@ -26,12 +26,12 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Path;
 import lombok.Getter;
 import org.kordamp.ikonli.javafx.FontIcon;
-import tech.andreaskapsalis.theasis.app.ArcGeometry;
+import tech.andreaskapsalis.theasis.app.utils.ArcGeometry;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SeatSuggester;
 import tech.andreaskapsalis.theasis.app.SeatSuggester.Suggestion;
 import tech.andreaskapsalis.theasis.app.SessionState;
-import tech.andreaskapsalis.theasis.app.Utils;
+import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Seat;
@@ -42,34 +42,61 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class SeatMapController {
-    @FXML private StackPane thumbBox;
-    @FXML private ImageView thumbImage;
-    @FXML private Label titleLabel;
-    @FXML private Label genreChip;
-    @FXML private Label dateLabel;
-    @FXML private Label timeLabel;
-    @FXML private Label venueLabel;
-    @FXML private Label hallLabel;
-    @FXML private Label durationLabel;
-    @FXML private Pane zoneBands;
-    @FXML private VBox seatRows;
-    @FXML private Pane groupOverlay;
-    @FXML private HBox statusBox;
-    @FXML private Label statusLabel;
-    @FXML private Label countLabel;
-    @FXML private Label ticketCountError;
-    @FXML private Label criteriaLabel;
-    @FXML private VBox suggestionList;
-    @FXML private Label seatInfoHint;
-    @FXML private VBox seatInfo;
-    @FXML private FlowPane chipPane;
-    @FXML private Label countWarning;
-    @FXML private Label totalLabel;
-    @FXML private Button continueBtn;
+    @FXML
+    private StackPane thumbBox;
+    @FXML
+    private ImageView thumbImage;
+    @FXML
+    private Label titleLabel;
+    @FXML
+    private Label genreChip;
+    @FXML
+    private Label dateLabel;
+    @FXML
+    private Label timeLabel;
+    @FXML
+    private Label venueLabel;
+    @FXML
+    private Label hallLabel;
+    @FXML
+    private Label durationLabel;
+    @FXML
+    private Pane zoneBands;
+    @FXML
+    private VBox seatRows;
+    @FXML
+    private Pane groupOverlay;
+    @FXML
+    private HBox statusBox;
+    @FXML
+    private Label statusLabel;
+    @FXML
+    private Label countLabel;
+    @FXML
+    private Label ticketCountError;
+    @FXML
+    private Label criteriaLabel;
+    @FXML
+    private VBox suggestionList;
+    @FXML
+    private Label seatInfoHint;
+    @FXML
+    private VBox seatInfo;
+    @FXML
+    private FlowPane chipPane;
+    @FXML
+    private Label countWarning;
+    @FXML
+    private Label totalLabel;
+    @FXML
+    private Button continueBtn;
 
-    @Getter private static final int MIN_TICKETS = 1;
-    @Getter private static final int MAX_TICKETS = 4;
-    @Getter private final IntegerProperty ticketCount = new SimpleIntegerProperty(1);
+    @Getter
+    private static final int MIN_TICKETS = 1;
+    @Getter
+    private static final int MAX_TICKETS = 4;
+    @Getter
+    private final IntegerProperty ticketCount = new SimpleIntegerProperty(1);
 
     // Πόσο εξέχει το πλαίσιο από τις θέσεις. Ίδιο με το -fx-border-insets: -4 του .seat.recommended.
     // Πρέπει να είναι < μισό κενό ανάμεσα σε θέσεις (14px) και σειρές (16px), αλλιώς τα πλαίσια ακουμπάνε.
@@ -90,15 +117,12 @@ public class SeatMapController {
     // τμήματα 2+ διπλανών θέσεων, για το outline overlay
     private List<SeatMark> outlineGroups = List.of();
 
+
     // Ένα σύνολο θέσεων που σημειώνεται μαζί στον χάρτη: εικονίδιο + κατάταξη (για την διαφορετική απόχρωση του κάθε suggestion)
     private record SeatMark(List<Seat> seats, String icon, int rank) {
     }
 
     private static final List<String> RANK_CLASSES = List.of("rank-1", "rank-2", "rank-3");
-
-    private static String rankClass(int rank) {
-        return "rank-" + rank;
-    }
 
     // πώς εμφανίζεται κάθε κανόνας του SeatSuggester: τίτλος + εικονίδιο badge
     private record RuleStyle(String label, String icon) {
@@ -110,20 +134,8 @@ public class SeatMapController {
             "topAllAround", new RuleStyle("Ισορροπημένη επιλογή", "fas-balance-scale"),
             "cheapestTogether", new RuleStyle("Οικονομικότερες διπλανές θέσεις", "fas-coins"),
             "bestVisibilityTogether", new RuleStyle("Διπλανές θέσεις με καλύτερη θέα", "fas-eye"),
-            "cheapestVisibilityAlone", new RuleStyle("Οικονομικότερες", "fas-tag"));
-
-    private static RuleStyle styleOf(Suggestion suggestion) {
-        return RULE_STYLES.get(suggestion.name());
-    }
-
-    //  χρυσό badge με εικονίδιο (για το seatmap και το sidebar δεξιά)
-    private static Label createBadge(String iconLiteral) {
-        Label badge = new Label();
-        badge.setGraphic(new FontIcon(iconLiteral));
-        badge.getStyleClass().add("suggestion-badge");
-        badge.setMouseTransparent(true);
-        return badge;
-    }
+            "cheapestVisibilityAlone", new RuleStyle("Οικονομικότερες", "fas-tag")
+    );
 
     @FXML
     private void initialize() {
@@ -147,140 +159,6 @@ public class SeatMapController {
             drawZoneBands();
             drawGroupOutlines();
         });
-    }
-
-    // Στο FXML οι σειρές είναι ίσιες. Εδώ κάθε θέση (μαζί με το badge της) ανεβαίνει και γέρνει όσο πιο
-    // μακριά είναι από τη μέση, για να βγει το αμφιθέατρο. Το translate/rotate δεν χαλάει το layout.
-    private void bendRows() {
-        for (Node rowNode : seatRows.getChildren()) {
-            HBox row = (HBox) rowNode;
-            double axis = row.getWidth() / 2;   // η μέση, αφού η σειρά είναι συμμετρική
-            double outerLift = 0;
-
-            for (Node cell : row.getChildren()) {
-                if (cell.getStyleClass().contains("row-letter")) {
-                    cell.setTranslateY(-ArcGeometry.lift(centerX(cell) - axis));
-                } else if (cell.getStyleClass().contains("seats")) {
-                    for (Node seat : ((HBox) cell).getChildren()) {
-                        double dx = cell.getLayoutX() + centerX(seat) - axis;
-                        seat.setTranslateY(-ArcGeometry.lift(dx));
-                        seat.setRotate(ArcGeometry.tilt(dx));
-                        outerLift = Math.max(outerLift, ArcGeometry.lift(dx));
-                    }
-                }
-            }
-
-            // το "Ζώνη Χ" να είναι στο ύψος της πρώτης θέσης της σειράς
-            for (Node cell : row.getChildren())
-                if (cell instanceof VBox) cell.setTranslateY(-outerLift);
-        }
-    }
-
-    private static double centerX(Node node) {
-        return node.getLayoutX() + node.getLayoutBounds().getWidth() / 2;
-    }
-
-    // Μια γραμμή κάτω από κάθε ζώνη, με την ίδια καμπύλη με τις σειρές ώστε να μην πλησιάζει τις θέσεις στις άκρες
-    private void drawZoneBands() {
-        zoneBands.getChildren().clear();
-        List<HBox> rows = seatRows.getChildren().stream().map(HBox.class::cast).toList();
-        if (rows.isEmpty()) return;
-
-        double originX = seatRows.getLayoutX() - zoneBands.getLayoutX();
-        double originY = seatRows.getLayoutY() - zoneBands.getLayoutY();
-        double axis = originX + rows.get(0).getLayoutX() + rows.get(0).getWidth() / 2;
-
-        // πού πέφτει η γραμμή στη μέση: πριν από κάθε σειρά που ξεκινάει νέα ζώνη και κάτω από την τελευταία
-        List<Double> boundaries = new ArrayList<>();
-        for (HBox row : rows)
-            if (row.getStyleClass().contains("zone-break")) boundaries.add(originY + row.getLayoutY() + ZONE_GAP_OFFSET);
-        HBox lastRow = rows.get(rows.size() - 1);
-        boundaries.add(originY + lastRow.getLayoutY() + lastRow.getHeight() + ZONE_GAP_OFFSET);
-
-        for (double y : boundaries) {
-            Path line = ArcGeometry.rowCurve(axis, y, ZONE_LINE_HALF_WIDTH);
-            line.getStyleClass().add("zone-arc");
-            zoneBands.getChildren().add(line);
-        }
-    }
-
-    private void collectSeats(Showing showing) {
-        Cursor reservedCursor = loadReservedCursor();
-        Set<String> reservedIds = new HashSet<>(showing.getReserved());
-
-        for (Node node : List.copyOf(seatRows.lookupAll(".seat"))) {
-            ToggleButton seat = (ToggleButton) node;
-            String seatId = (String) seat.getUserData();
-            seatButtons.put(seatId, seat);
-            suggestedBadges.put(seatId, attachBadge(seat));
-
-            if (reservedIds.contains(seatId)) {
-                if (!seat.getStyleClass().contains("reserved")) seat.getStyleClass().add("reserved");
-                seat.setGraphic(new FontIcon("fas-times"));
-            } else {
-                seat.getStyleClass().remove("reserved");
-                seat.setGraphic(null);
-            }
-
-            // custom cursor στο hover πάνω από κρατημένες θέσεις και hand στις ελεύθερες
-            if (isBookable(seat)) seat.setCursor(Cursor.HAND);
-            else if (reservedCursor != null) seat.setCursor(reservedCursor);
-        }
-    }
-
-    private static Label attachBadge(ToggleButton seat) {
-        HBox row = (HBox) seat.getParent();
-        StackPane wrapper = new StackPane();
-        row.getChildren().set(row.getChildren().indexOf(seat), wrapper);
-        wrapper.getChildren().add(seat);
-
-        Label badge = createBadge("fas-star");   // το εικονίδιο αλλάζει ανά πρόταση
-        badge.getStyleClass().add("on-seat");
-        StackPane.setAlignment(badge, Pos.TOP_RIGHT);
-        Utils.hideNode(badge);
-        wrapper.getChildren().add(badge);
-
-        return badge;
-    }
-
-    // Custom cursor για τις reserved θέσεις
-    private static Cursor loadReservedCursor() {
-        var url = SeatMapController.class.getResource("/tech/andreaskapsalis/theasis/images/utils/cursor.png");
-        if (url == null) return null;
-
-        Image image = new Image(url.toExternalForm(), 32, 32, true, true);
-        return new ImageCursor(image, 16, 16);
-    }
-
-    private boolean isBookable(ToggleButton seat) {
-        return !seat.getStyleClass().contains("reserved");
-    }
-
-    // Στοιχεία παράστασης + thumbnail στο πάνω section
-    private void fillPerformanceSection(Performance performance, Showing showing) {
-        if (performance == null) return;
-
-        titleLabel.setText(performance.getTitle());
-        genreChip.setText(performance.getGenre());
-        venueLabel.setText(performance.getVenue());
-        hallLabel.setText(performance.getHall());
-        durationLabel.setText(performance.getDuration());
-
-        if (showing != null) {
-            dateLabel.setText(showing.getDate());
-            timeLabel.setText(showing.getTime());
-        } else {
-            Utils.hideNode(dateLabel);
-            Utils.hideNode(timeLabel);
-        }
-
-        Image thumbnail = Utils.loadThumbnail(performance.getId());
-        if (thumbnail != null) Utils.fitCover(thumbBox, thumbImage, thumbnail, 4);   // ίδιο radius με το .rounded (4)
-    }
-
-    @FXML
-    private void onBack() {
-        SceneManager.showScene("details");
     }
 
     @FXML
@@ -312,6 +190,15 @@ public class SeatMapController {
     }
 
     @FXML
+    private void onIncrease() {
+        if (ticketCount.get() < MAX_TICKETS) {
+            ticketCount.set(ticketCount.get() + 1);
+        } else {
+            showTicketCountError("Μέγιστος αριθμός εισιτηρίων: " + MAX_TICKETS + ".");
+        }
+    }
+
+    @FXML
     private void onDecrease() {
         if (ticketCount.get() > MIN_TICKETS) {
             ticketCount.set(ticketCount.get() - 1);
@@ -321,17 +208,13 @@ public class SeatMapController {
     }
 
     @FXML
-    private void onIncrease() {
-        if (ticketCount.get() < MAX_TICKETS) {
-            ticketCount.set(ticketCount.get() + 1);
-        } else {
-            showTicketCountError("Μέγιστος αριθμός εισιτηρίων: " + MAX_TICKETS + ".");
-        }
+    private void onBack() {
+        SceneManager.showScene("details");
     }
 
-    private void showTicketCountError(String message) {
-        ticketCountError.setText(message);
-        Utils.showNode(ticketCountError);
+    @FXML
+    private void onContinue() {
+        SceneManager.showScene("checkout");
     }
 
     private void renderSuggestions() {
@@ -359,6 +242,47 @@ public class SeatMapController {
         }
 
         highlightSuggestedSeats(suggestions);
+    }
+
+    // Κάθε πρόταση σπάει σε τμήματα διπλανών θέσεων:
+    //  - τμήμα 2+ θέσεων -> ένα πλαίσιο + ένα badge για όλο το τμήμα (στο overlay)
+    //  - μεμονωμένη θέση -> πλαίσιο + badge πάνω στη θέση
+    // Η απόχρωση (rank-1/2/3) ξεχωρίζει τις προτάσεις μεταξύ τους.
+    private void highlightSuggestedSeats(List<Suggestion> suggestions) {
+        Map<String, SeatMark> singleSeatMarks = new HashMap<>();
+        List<SeatMark> runs = new ArrayList<>();
+
+        for (int i = 0; i < suggestions.size(); i++) {
+            Suggestion suggestion = suggestions.get(i);
+            String icon = styleOf(suggestion).icon();
+
+            for (List<Seat> run : seperateGroupedSeats(suggestion.seatsList())) {
+                SeatMark mark = new SeatMark(run, icon, i + 1);
+                if (run.size() > 1) runs.add(mark);
+                else singleSeatMarks.put(run.get(0).getId(), mark);
+            }
+        }
+
+        outlineGroups = runs;
+        Platform.runLater(this::drawGroupOutlines);   // μετά το layout, για σωστές συντεταγμένες
+
+        seatButtons.forEach((seatId, seat) -> {
+            Label badge = suggestedBadges.get(seatId);
+            seat.getStyleClass().remove("recommended");
+            seat.getStyleClass().removeAll(RANK_CLASSES);
+            badge.getStyleClass().removeAll(RANK_CLASSES);
+
+            SeatMark mark = singleSeatMarks.get(seatId);
+            if (mark == null) {
+                Utils.hideNode(badge);
+                return;
+            }
+
+            seat.getStyleClass().addAll("recommended", rankClass(mark.rank()));
+            badge.getStyleClass().add(rankClass(mark.rank()));
+            ((FontIcon) badge.getGraphic()).setIconLiteral(mark.icon());
+            Utils.showNode(badge);
+        });
     }
 
     private VBox buildSuggestionCard(int rank, Suggestion suggestion, Map<String, Integer> zonePrices) {
@@ -405,124 +329,66 @@ public class SeatMapController {
         return card;
     }
 
-    // "Σειρά E · 2, 3" π.χ. αν είναι στην ίδια σειρά, αλλιώς "E4, F3"
-    private static String describeSeats(List<Seat> seats) {
-        boolean sameRow = seats.stream().map(Seat::getRow).distinct().count() == 1;
-        if (!sameRow) return seats.stream().map(Seat::getId).collect(Collectors.joining(", "));
+    private void onChooseSuggestion(List<Seat> seats) {
+        // η πρόταση αντικαθιστά την τρέχουσα επιλογή
+        for (String seatId : selectedSeats) seatButtons.get(seatId).setSelected(false);
+        selectedSeats.clear();
 
-        String numbers = seats.stream().map(seat -> String.valueOf(seat.getNumber())).collect(Collectors.joining(", "));
-        return "Σειρά " + seats.get(0).getRow() + " · " + numbers;
-    }
-
-    private static String describeZones(List<Seat> seats) {
-        return seats.stream()
-                .map(Seat::getZone)
-                .distinct()
-                .map(zoneId -> Data.getZones().stream()
-                        .filter(zone -> zone.getId().equals(zoneId))
-                        .map(Zone::getName)
-                        .findFirst().orElse(zoneId))
-                .collect(Collectors.joining(" + "));
-    }
-
-    private static HBox buildScore(String name, double average) {
-        Label label = new Label(name);
-        label.getStyleClass().add("tiny");
-
-        HBox dots = new HBox();
-        dots.getStyleClass().add("dots");
-        long filled = Math.round(average);
-        for (int i = 0; i < 5; i++) {
-            Region dot = new Region();
-            dot.getStyleClass().add("rating-dot");
-            if (i < filled) dot.getStyleClass().add("on");
-            dots.getChildren().add(dot);
+        for (Seat suggestedSeat : seats) {
+            String seatId = suggestedSeat.getId();
+            ToggleButton seat = seatButtons.get(seatId);
+            if (!isBookable(seat)) continue;
+            seat.setSelected(true);
+            selectedSeats.add(seatId);
         }
 
-        HBox score = new HBox(label, dots);
-        score.getStyleClass().add("score");
-        return score;
+        Utils.hideNode(ticketCountError);
     }
 
-    // Κάθε πρόταση σπάει σε τμήματα διπλανών θέσεων:
-    //  - τμήμα 2+ θέσεων -> ένα πλαίσιο + ένα badge για όλο το τμήμα (στο overlay)
-    //  - μεμονωμένη θέση -> πλαίσιο + badge πάνω στη θέση
-    // Η απόχρωση (rank-1/2/3) ξεχωρίζει τις προτάσεις μεταξύ τους.
-    private void highlightSuggestedSeats(List<Suggestion> suggestions) {
-        Map<String, SeatMark> singleSeatMarks = new HashMap<>();
-        List<SeatMark> runs = new ArrayList<>();
+    private void collectSeats(Showing showing) {
+        Cursor reservedCursor = loadReservedCursor();
+        Set<String> reservedIds = new HashSet<>(showing.getReserved());
 
-        for (int i = 0; i < suggestions.size(); i++) {
-            Suggestion suggestion = suggestions.get(i);
-            String icon = styleOf(suggestion).icon();
+        for (Node node : List.copyOf(seatRows.lookupAll(".seat"))) {
+            ToggleButton seat = (ToggleButton) node;
+            String seatId = (String) seat.getUserData();
+            seatButtons.put(seatId, seat);
+            suggestedBadges.put(seatId, attachBadge(seat));
 
-            for (List<Seat> run : seperateGroupedSeats(suggestion.seatsList())) {
-                SeatMark mark = new SeatMark(run, icon, i + 1);
-                if (run.size() > 1) runs.add(mark);
-                else singleSeatMarks.put(run.get(0).getId(), mark);
+            if (reservedIds.contains(seatId)) {
+                if (!seat.getStyleClass().contains("reserved")) seat.getStyleClass().add("reserved");
+                seat.setGraphic(new FontIcon("fas-times"));
+            } else {
+                seat.getStyleClass().remove("reserved");
+                seat.setGraphic(null);
             }
+
+            // custom cursor στο hover πάνω από κρατημένες θέσεις και hand στις ελεύθερες
+            if (isBookable(seat)) seat.setCursor(Cursor.HAND);
+            else if (reservedCursor != null) seat.setCursor(reservedCursor);
         }
-
-        outlineGroups = runs;
-        Platform.runLater(this::drawGroupOutlines);   // μετά το layout, για σωστές συντεταγμένες
-
-        seatButtons.forEach((seatId, seat) -> {
-            Label badge = suggestedBadges.get(seatId);
-            seat.getStyleClass().remove("recommended");
-            seat.getStyleClass().removeAll(RANK_CLASSES);
-            badge.getStyleClass().removeAll(RANK_CLASSES);
-
-            SeatMark mark = singleSeatMarks.get(seatId);
-            if (mark == null) {
-                Utils.hideNode(badge);
-                return;
-            }
-
-            seat.getStyleClass().addAll("recommended", rankClass(mark.rank()));
-            badge.getStyleClass().add(rankClass(mark.rank()));
-            ((FontIcon) badge.getGraphic()).setIconLiteral(mark.icon());
-            Utils.showNode(badge);
-        });
     }
 
-    // [E5, F2, F3] -> [[E5], [F2, F3]]: οι συνεχόμενες θέσεις της ίδιας σειράς μένουν μαζί
-    private static List<List<Seat>> seperateGroupedSeats(List<Seat> seats) {
-        List<Seat> sorted = new ArrayList<>(seats);
-        sorted.sort(Comparator.comparing(Seat::getRow).thenComparingInt(Seat::getNumber));
+    // Στοιχεία παράστασης + thumbnail στο πάνω section
+    private void fillPerformanceSection(Performance performance, Showing showing) {
+        if (performance == null) return;
 
-        List<List<Seat>> runs = new ArrayList<>();
-        List<Seat> currentRun = new ArrayList<>();
+        titleLabel.setText(performance.getTitle());
+        genreChip.setText(performance.getGenre());
+        venueLabel.setText(performance.getVenue());
+        hallLabel.setText(performance.getHall());
+        durationLabel.setText(performance.getDuration());
 
-        for (Seat seat : sorted) {
-            if (!currentRun.isEmpty()) {
-                Seat previous = currentRun.get(currentRun.size() - 1);
-                boolean continuesRun = previous.getRow().equals(seat.getRow())
-                        && seat.getNumber() == previous.getNumber() + 1;
-
-                if (!continuesRun) {
-                    runs.add(currentRun);
-                    currentRun = new ArrayList<>();
-                }
-            }
-            currentRun.add(seat);
+        if (showing != null) {
+            dateLabel.setText(showing.getDate());
+            timeLabel.setText(showing.getTime());
+        } else {
+            Utils.hideNode(dateLabel);
+            Utils.hideNode(timeLabel);
         }
-        if (!currentRun.isEmpty()) runs.add(currentRun);
 
-        // [[B4, B5], [C4, C5]] -> [[B4, B5, C4, C5]]: ένα μπλοκ 2 σειρών παίρνει ένα κοινό πλαίσιο
-        List<List<Seat>> merged = new ArrayList<>();
-        for (List<Seat> run : runs) {
-            if (!merged.isEmpty()) {
-                List<Seat> previous = merged.get(merged.size() - 1);
-                List<Seat> combined = new ArrayList<>(previous);
-                combined.addAll(run);
-                if (previous.size() == run.size() && SeatSuggester.areSeatsTogether(combined)) {
-                    merged.set(merged.size() - 1, combined);
-                    continue;
-                }
-            }
-            merged.add(run);
-        }
-        return merged;
+        Image thumbnail = Utils.loadThumbnail(performance.getId());
+        if (thumbnail != null) Utils.fitCover(thumbBox, thumbImage, thumbnail, 4);   // ίδιο radius με το .rounded (4)
     }
 
     // Ζωγραφίζει ένα διακεκομμένο πλαίσιο γύρω από όλες τις θέσεις κάθε ομάδας
@@ -569,29 +435,193 @@ public class SeatMapController {
         }
     }
 
+    // Στο FXML οι σειρές είναι ίσιες. Εδώ κάθε θέση (μαζί με το badge της) ανεβαίνει και γέρνει όσο πιο
+    // μακριά είναι από τη μέση, για να βγει το αμφιθέατρο. Το translate/rotate δεν χαλάει το layout.
+    private void bendRows() {
+        for (Node rowNode : seatRows.getChildren()) {
+            HBox row = (HBox) rowNode;
+            double axis = row.getWidth() / 2;   // η μέση, αφού η σειρά είναι συμμετρική
+            double outerLift = 0;
+
+            for (Node cell : row.getChildren()) {
+                if (cell.getStyleClass().contains("row-letter")) {
+                    cell.setTranslateY(-ArcGeometry.lift(centerX(cell) - axis));
+                } else if (cell.getStyleClass().contains("seats")) {
+                    for (Node seat : ((HBox) cell).getChildren()) {
+                        double dx = cell.getLayoutX() + centerX(seat) - axis;
+                        seat.setTranslateY(-ArcGeometry.lift(dx));
+                        seat.setRotate(ArcGeometry.tilt(dx));
+                        outerLift = Math.max(outerLift, ArcGeometry.lift(dx));
+                    }
+                }
+            }
+
+            // το "Ζώνη Χ" να είναι στο ύψος της πρώτης θέσης της σειράς
+            for (Node cell : row.getChildren())
+                if (cell instanceof VBox) cell.setTranslateY(-outerLift);
+        }
+    }
+
+    // Μια γραμμή κάτω από κάθε ζώνη, με την ίδια καμπύλη με τις σειρές ώστε να μην πλησιάζει τις θέσεις στις άκρες
+    private void drawZoneBands() {
+        zoneBands.getChildren().clear();
+        List<HBox> rows = seatRows.getChildren().stream().map(HBox.class::cast).toList();
+        if (rows.isEmpty()) return;
+
+        double originX = seatRows.getLayoutX() - zoneBands.getLayoutX();
+        double originY = seatRows.getLayoutY() - zoneBands.getLayoutY();
+        double axis = originX + rows.get(0).getLayoutX() + rows.get(0).getWidth() / 2;
+
+        // πού πέφτει η γραμμή στη μέση: πριν από κάθε σειρά που ξεκινάει νέα ζώνη και κάτω από την τελευταία
+        List<Double> boundaries = new ArrayList<>();
+        for (HBox row : rows)
+            if (row.getStyleClass().contains("zone-break"))
+                boundaries.add(originY + row.getLayoutY() + ZONE_GAP_OFFSET);
+        HBox lastRow = rows.get(rows.size() - 1);
+        boundaries.add(originY + lastRow.getLayoutY() + lastRow.getHeight() + ZONE_GAP_OFFSET);
+
+        for (double y : boundaries) {
+            Path line = ArcGeometry.rowCurve(axis, y, ZONE_LINE_HALF_WIDTH);
+            line.getStyleClass().add("zone-arc");
+            zoneBands.getChildren().add(line);
+        }
+    }
+
+    // [E5, F2, F3] -> [[E5], [F2, F3]]: οι συνεχόμενες θέσεις της ίδιας σειράς μένουν μαζί
+    private static List<List<Seat>> seperateGroupedSeats(List<Seat> seats) {
+        List<Seat> sorted = new ArrayList<>(seats);
+        sorted.sort(Comparator.comparing(Seat::getRow).thenComparingInt(Seat::getNumber));
+
+        List<List<Seat>> runs = new ArrayList<>();
+        List<Seat> currentRun = new ArrayList<>();
+
+        for (Seat seat : sorted) {
+            if (!currentRun.isEmpty()) {
+                Seat previous = currentRun.get(currentRun.size() - 1);
+                boolean continuesRun = previous.getRow().equals(seat.getRow())
+                        && seat.getNumber() == previous.getNumber() + 1;
+
+                if (!continuesRun) {
+                    runs.add(currentRun);
+                    currentRun = new ArrayList<>();
+                }
+            }
+            currentRun.add(seat);
+        }
+        if (!currentRun.isEmpty()) runs.add(currentRun);
+
+        // [[B4, B5], [C4, C5]] -> [[B4, B5, C4, C5]]: ένα μπλοκ 2 σειρών παίρνει ένα κοινό πλαίσιο
+        List<List<Seat>> merged = new ArrayList<>();
+        for (List<Seat> run : runs) {
+            if (!merged.isEmpty()) {
+                List<Seat> previous = merged.get(merged.size() - 1);
+                List<Seat> combined = new ArrayList<>(previous);
+                combined.addAll(run);
+                if (previous.size() == run.size() && SeatSuggester.areSeatsTogether(combined)) {
+                    merged.set(merged.size() - 1, combined);
+                    continue;
+                }
+            }
+            merged.add(run);
+        }
+        return merged;
+    }
+
     private Point2D centerInOverlay(ToggleButton seat) {
         Bounds local = seat.getLayoutBounds();
         return groupOverlay.sceneToLocal(seat.localToScene(local.getCenterX(), local.getCenterY()));
     }
 
-    private void onChooseSuggestion(List<Seat> seats) {
-        // η πρόταση αντικαθιστά την τρέχουσα επιλογή
-        for (String seatId : selectedSeats) seatButtons.get(seatId).setSelected(false);
-        selectedSeats.clear();
+    private static Label attachBadge(ToggleButton seat) {
+        HBox row = (HBox) seat.getParent();
+        StackPane wrapper = new StackPane();
+        row.getChildren().set(row.getChildren().indexOf(seat), wrapper);
+        wrapper.getChildren().add(seat);
 
-        for (Seat suggestedSeat : seats) {
-            String seatId = suggestedSeat.getId();
-            ToggleButton seat = seatButtons.get(seatId);
-            if (!isBookable(seat)) continue;
-            seat.setSelected(true);
-            selectedSeats.add(seatId);
-        }
+        Label badge = createBadge("fas-star");   // το εικονίδιο αλλάζει ανά πρόταση
+        badge.getStyleClass().add("on-seat");
+        StackPane.setAlignment(badge, Pos.TOP_RIGHT);
+        Utils.hideNode(badge);
+        wrapper.getChildren().add(badge);
 
-        Utils.hideNode(ticketCountError);
+        return badge;
     }
 
-    @FXML
-    private void onContinue() {
-        SceneManager.showScene("checkout");
+    private boolean isBookable(ToggleButton seat) {
+        return !seat.getStyleClass().contains("reserved");
+    }
+
+    private void showTicketCountError(String message) {
+        ticketCountError.setText(message);
+        Utils.showNode(ticketCountError);
+    }
+
+    // "Σειρά E · 2, 3" π.χ. αν είναι στην ίδια σειρά, αλλιώς "E4, F3"
+    private static String describeSeats(List<Seat> seats) {
+        boolean sameRow = seats.stream().map(Seat::getRow).distinct().count() == 1;
+        if (!sameRow) return seats.stream().map(Seat::getId).collect(Collectors.joining(", "));
+
+        String numbers = seats.stream().map(seat -> String.valueOf(seat.getNumber())).collect(Collectors.joining(", "));
+        return "Σειρά " + seats.get(0).getRow() + " · " + numbers;
+    }
+
+    private static String describeZones(List<Seat> seats) {
+        return seats.stream()
+                .map(Seat::getZone)
+                .distinct()
+                .map(zoneId -> Data.getZones().stream()
+                        .filter(zone -> zone.getId().equals(zoneId))
+                        .map(Zone::getName)
+                        .findFirst().orElse(zoneId))
+                .collect(Collectors.joining(" + "));
+    }
+
+    private static HBox buildScore(String name, double average) {
+        Label label = new Label(name);
+        label.getStyleClass().add("tiny");
+
+        HBox dots = new HBox();
+        dots.getStyleClass().add("dots");
+        long filled = Math.round(average);
+        for (int i = 0; i < 5; i++) {
+            Region dot = new Region();
+            dot.getStyleClass().add("rating-dot");
+            if (i < filled) dot.getStyleClass().add("on");
+            dots.getChildren().add(dot);
+        }
+
+        HBox score = new HBox(label, dots);
+        score.getStyleClass().add("score");
+        return score;
+    }
+
+    // Custom cursor για τις reserved θέσεις
+    private static Cursor loadReservedCursor() {
+        var url = SeatMapController.class.getResource("/tech/andreaskapsalis/theasis/images/utils/cursor.png");
+        if (url == null) return null;
+
+        Image image = new Image(url.toExternalForm(), 32, 32, true, true);
+        return new ImageCursor(image, 16, 16);
+    }
+
+    private static double centerX(Node node) {
+        return node.getLayoutX() + node.getLayoutBounds().getWidth() / 2;
+    }
+
+    //  χρυσό badge με εικονίδιο (για το seatmap και το sidebar δεξιά)
+    private static Label createBadge(String iconLiteral) {
+        Label badge = new Label();
+        badge.setGraphic(new FontIcon(iconLiteral));
+        badge.getStyleClass().add("suggestion-badge");
+        badge.setMouseTransparent(true);
+        return badge;
+    }
+
+    private static RuleStyle styleOf(Suggestion suggestion) {
+        return RULE_STYLES.get(suggestion.name());
+    }
+
+    private static String rankClass(int rank) {
+        return "rank-" + rank;
     }
 }

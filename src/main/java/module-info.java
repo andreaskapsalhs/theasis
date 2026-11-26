@@ -13,4 +13,6 @@ module tech.andreaskapsalis.theasis {
     opens tech.andreaskapsalis.theasis.controllers to javafx.fxml;
     exports tech.andreaskapsalis.theasis.data;
     opens tech.andreaskapsalis.theasis.data to org.yaml.snakeyaml;
+    exports tech.andreaskapsalis.theasis.app.utils;
+    opens tech.andreaskapsalis.theasis.app.utils to javafx.fxml;
 }

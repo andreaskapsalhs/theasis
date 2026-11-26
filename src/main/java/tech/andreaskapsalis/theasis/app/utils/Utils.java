@@ -1,4 +1,4 @@
-package tech.andreaskapsalis.theasis.app;
+package tech.andreaskapsalis.theasis.app.utils;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
