@@ -434,6 +434,32 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 6, 0, 0, 1);
 }
 
+/* Κάρτα ενότητας (checkout, επιβεβαίωση): ίδιο λεξιλόγιο με το .map-card των θέσεων,
+   panel φόντο, απαλό περίγραμμα, γωνίες 8. Λευκά μένουν μόνο τα στοιχεία μέσα της
+   (πεδία, tiles, εισιτήρια), όπως οι θέσεις πάνω στον χάρτη. */
+.section-card {
+    -fx-spacing: 16;
+    -fx-padding: 24;
+    -fx-background-color: -panel;
+    -fx-border-color: -line-soft;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* κεφαλίδα κάρτας όπως το "Προτάσεις για σένα": χρυσό εικονίδιο + h3, από κάτω μία γραμμή που εξηγεί το γιατί */
+.card-header {
+    -fx-spacing: 4;
+}
+
+.card-title {
+    -fx-graphic-text-gap: 8;
+}
+
+.card-title .ikonli-font-icon {
+    -fx-icon-color: -gold;
+    -fx-icon-size: 16;
+}
+
 .box {
     -fx-background-color: white;
     -fx-border-color: -line-strong;

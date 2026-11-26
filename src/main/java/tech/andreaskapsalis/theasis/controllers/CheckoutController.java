@@ -25,7 +25,6 @@ import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Seat;
 import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.User;
-import tech.andreaskapsalis.theasis.data.Zone;
 
 import java.util.List;
 
@@ -122,7 +121,7 @@ public class CheckoutController {
         for (Seat seat : seats) {
             Label seatLabel = new Label("Θέση " + seat.getId());
 
-            Label zoneLabel = new Label(" · " + zoneName(seat.getZone()));
+            Label zoneLabel = new Label(" · " + Data.getZoneName(seat.getZone()));
             zoneLabel.getStyleClass().addAll("meta", "subtle");
 
             Region spacer = new Region();
@@ -138,13 +137,6 @@ public class CheckoutController {
 
         // η τελευταία γραμμή δεν έχει διαχωριστικό
         if (!seats.isEmpty()) summarySeats.getChildren().get(seats.size() - 1).getStyleClass().add("last");
-    }
-
-    private static String zoneName(String zoneId) {
-        return Data.getZones().stream()
-                .filter(zone -> zone.getId().equals(zoneId))
-                .map(Zone::getName)
-                .findFirst().orElse(zoneId);
     }
 
     private boolean isFormValid() {

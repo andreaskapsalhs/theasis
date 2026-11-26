@@ -29,14 +29,16 @@
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
-            <StackPane alignment="TOP_CENTER" styleClass="checkout">
-                <VBox maxWidth="576" styleClass="checkout-form">
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
+            <StackPane alignment="CENTER" minHeight="-Infinity" styleClass="checkout">
+                <VBox maxHeight="-Infinity" maxWidth="640" styleClass="checkout-form">
                     <!-- Visitor details -->
-                    <VBox>
-                        <Label styleClass="h3" text="Στοιχεία επισκέπτη">
-                            <VBox.margin><Insets bottom="12" /></VBox.margin>
-                        </Label>
+                    <VBox styleClass="section-card">
+                        <VBox styleClass="card-header">
+                            <Label styleClass="h3, card-title" text="Στοιχεία επισκέπτη">
+                                <graphic><FontIcon iconLiteral="fas-user" /></graphic>
+                            </Label>
+                        </VBox>
                         <GridPane hgap="16" vgap="16">
                             <columnConstraints>
                                 <ColumnConstraints percentWidth="50" />
@@ -63,34 +65,42 @@
                                     <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
                                 </Label>
                             </VBox>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
                         </GridPane>
                     </VBox>
 
                     <!-- Payment method -->
-                    <VBox>
-                        <Label styleClass="h3" text="Μέθοδος πληρωμής">
-                            <VBox.margin><Insets bottom="12" /></VBox.margin>
-                        </Label>
-                        <GridPane hgap="8">
+                    <VBox styleClass="section-card">
+                        <VBox styleClass="card-header">
+                            <Label styleClass="h3, card-title" text="Μέθοδος πληρωμής">
+                                <graphic><FontIcon iconLiteral="fas-wallet" /></graphic>
+                            </Label>
+                        </VBox>
+                        <!-- tiles σαν τις θέσεις: λευκά με σκιά, συμπαγή σκούρα όταν επιλεγούν -->
+                        <GridPane hgap="12">
                             <columnConstraints>
                                 <ColumnConstraints percentWidth="33.33" />
                                 <ColumnConstraints percentWidth="33.33" />
                                 <ColumnConstraints percentWidth="33.33" />
                             </columnConstraints>
-                            <RadioButton fx:id="cardRadio" selected="true" styleClass="pay-option" text="Κάρτα" toggleGroup="$paymentGroup" />
-                            <RadioButton styleClass="pay-option" text="PayPal" toggleGroup="$paymentGroup" GridPane.columnIndex="1" />
-                            <RadioButton styleClass="pay-option" text="Πληρωμή στο ταμείο" toggleGroup="$paymentGroup" GridPane.columnIndex="2" />
-                     <rowConstraints>
-                        <RowConstraints />
-                     </rowConstraints>
+                            <RadioButton fx:id="cardRadio" selected="true" styleClass="pay-option" text="Κάρτα" toggleGroup="$paymentGroup">
+                                <graphic><FontIcon iconLiteral="fas-credit-card" /></graphic>
+                            </RadioButton>
+                            <RadioButton styleClass="pay-option" text="PayPal" toggleGroup="$paymentGroup" GridPane.columnIndex="1">
+                                <graphic><FontIcon iconLiteral="fab-paypal" /></graphic>
+                            </RadioButton>
+                            <RadioButton styleClass="pay-option" text="Πληρωμή στο ταμείο" toggleGroup="$paymentGroup" GridPane.columnIndex="2">
+                                <graphic><FontIcon iconLiteral="fas-cash-register" /></graphic>
+                            </RadioButton>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
                         </GridPane>
 
-                        <GridPane fx:id="cardFields" hgap="12">
-                            <VBox.margin><Insets top="16" /></VBox.margin>
+                        <GridPane fx:id="cardFields" hgap="16" styleClass="card-details">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="ALWAYS" />
                                 <ColumnConstraints maxWidth="112" minWidth="112" />
@@ -117,30 +127,31 @@
                                     <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
                                 </Label>
                             </VBox>
-                     <rowConstraints>
-                        <RowConstraints />
-                     </rowConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
                         </GridPane>
                     </VBox>
 
-                    <!-- Terms -->
-                    <VBox>
-                        <HBox alignment="TOP_LEFT" spacing="12">
-                            <CheckBox fx:id="termsBox" />
-                            <TextFlow styleClass="terms-text">
-                                <Text text="Αποδέχομαι τους " />
-                                <Hyperlink onAction="#onShowTerms" text="όρους κράτησης" />
-                                <Text text=" και την " />
-                                <Hyperlink onAction="#onShowTerms" text="πολιτική ακυρώσεων." />
-                            </TextFlow>
-                        </HBox>
-                        <Label fx:id="termsError" managed="false" styleClass="error-text" text="Πρέπει να αποδεχτείς τους όρους για να συνεχίσεις." visible="false" wrapText="true">
-                            <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
-                            <VBox.margin><Insets left="28" top="4" /></VBox.margin>
-                        </Label>
-                    </VBox>
+                    <VBox styleClass="checkout-actions">
+                        <VBox>
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <CheckBox fx:id="termsBox" />
+                                <TextFlow styleClass="terms-text">
+                                    <Text text="Αποδέχομαι τους " />
+                                    <Hyperlink onAction="#onShowTerms" text="όρους κράτησης" />
+                                    <Text text=" και την " />
+                                    <Hyperlink onAction="#onShowTerms" text="πολιτική ακυρώσεων." />
+                                </TextFlow>
+                            </HBox>
+                            <Label fx:id="termsError" managed="false" styleClass="error-text" text="Πρέπει να αποδεχτείς τους όρους για να συνεχίσεις." visible="false" wrapText="true">
+                                <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                                <VBox.margin><Insets left="28" top="4" /></VBox.margin>
+                            </Label>
+                        </VBox>
 
-                    <Button fx:id="confirmButton" onAction="#onConfirm" styleClass="btn, btn-lg, btn-primary, btn-block" text="Επιβεβαίωση κράτησης" />
+                        <Button fx:id="confirmButton" onAction="#onConfirm" styleClass="btn, btn-lg, btn-primary, btn-block" text="Επιβεβαίωση κράτησης" />
+                    </VBox>
                 </VBox>
             </StackPane>
         </ScrollPane>
@@ -148,23 +159,23 @@
 
     <!-- Booking summary -->
     <right>
-        <VBox prefWidth="336" styleClass="summary-panel, panel">
+        <VBox prefWidth="400" styleClass="summary-panel, panel">
             <Label styleClass="overline" text="ΣΥΝΟΨΗ ΚΡΑΤΗΣΗΣ">
                 <VBox.margin><Insets bottom="12" /></VBox.margin>
             </Label>
-            <HBox spacing="12">
-                <StackPane fx:id="thumbBox" styleClass="img-ph, rounded, thumb">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <StackPane fx:id="thumbBox" styleClass="img-ph, rounded, summary-thumb">
                     <Region styleClass="img-ph-cross" />
                     <ImageView fx:id="thumbImage" managed="false" preserveRatio="true" />
                 </StackPane>
-                <VBox>
+                <VBox minWidth="0" styleClass="summary-info" HBox.hgrow="ALWAYS">
                     <Label fx:id="summaryTitle" styleClass="title" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true" />
                     <Label fx:id="summaryDate" styleClass="meta" text="Πεμ 14 Νοε, 20:00" />
                     <Label fx:id="summaryVenue" styleClass="meta" text="Θέατρο Αθηνά, Κεντρική Σκηνή" />
                 </VBox>
             </HBox>
             <VBox fx:id="summarySeats" styleClass="summary-seats">
-                <VBox.margin><Insets top="16" /></VBox.margin>
+                <VBox.margin><Insets top="24" /></VBox.margin>
                 <HBox styleClass="summary-line, row-divider">
                     <Label text="Θέση E2" />
                     <Label styleClass="meta, subtle" text=" - Ζώνη Γ" />

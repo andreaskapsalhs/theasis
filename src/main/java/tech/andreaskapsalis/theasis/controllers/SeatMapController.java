@@ -40,7 +40,6 @@ import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Seat;
 import tech.andreaskapsalis.theasis.data.Showing;
-import tech.andreaskapsalis.theasis.data.Zone;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -681,10 +680,7 @@ public class SeatMapController {
         return seats.stream()
                 .map(Seat::getZone)
                 .distinct()
-                .map(zoneId -> Data.getZones().stream()
-                        .filter(zone -> zone.getId().equals(zoneId))
-                        .map(Zone::getName)
-                        .findFirst().orElse(zoneId))
+                .map(Data::getZoneName)
                 .collect(Collectors.joining(" + "));
     }
 

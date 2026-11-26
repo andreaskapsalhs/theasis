@@ -23,6 +23,13 @@ public final class Data {
     @Getter private static final List<Zone> zones = loadYMLFile("zones.yml", Zone[].class);
     @Getter private static final List<Seat> seats = loadYMLFile("seats.yml", Seat[].class);
 
+    public static String getZoneName(String zoneId) {
+        return zones.stream()
+                .filter(zone -> zone.getId().equals(zoneId))
+                .map(Zone::getName)
+                .findFirst().orElse(zoneId);
+    }
+
     // Μέθοδος για την μετατροπή των YML data σε List με τις αντίστοιχες κλάσεις που έχουν το ίδιο schema
     // TODO: Μήπως αλλαχτούν σε Records αντί για classes (!)
     private static <T> List<T> loadYMLFile(String file, Class<T[]> type) {

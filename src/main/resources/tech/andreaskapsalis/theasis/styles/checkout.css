@@ -1,22 +1,62 @@
-.checkout { -fx-padding: 32; }
-.checkout-form { -fx-spacing: 32; }
+/* (!) Τα styles αυτού του αρχείου έγιναν με τη βοήθεια του Claude Opus 5.5 (Anthropic) */
+
+.checkout { -fx-padding: 32 32 96 32; }
+.checkout-form { -fx-spacing: 24; }
+
+.card-details {
+    -fx-padding: 16 0 0 0;
+    -fx-border-color: -line-soft transparent transparent transparent;
+}
+.checkout-actions { -fx-spacing: 16; -fx-padding: 8 0 0 0; }
 .field { -fx-spacing: 8; }
 
-/* Επιλογή πληρωμής: επιλέξιμα tiles 40px */
+/* Επιλογή πληρωμής: tiles 72px με το λεξιλόγιο των θέσεων.
+   Λευκό + σκιά = διαθέσιμο, σκούρο περίγραμμα στο hover, συμπαγές -ink = επιλεγμένο.
+   Ο κύκλος του radio κρύβεται: την επιλογή τη δείχνει όλο το tile (μεγαλύτερος στόχος, Fitts). */
 .pay-option {
     -fx-max-width: infinity;
-    -fx-min-height: 2.857em;
-    -fx-pref-height: 2.857em;
+    -fx-min-height: 5.143em;
+    -fx-pref-height: 5.143em;
     -fx-padding: 0 12;
+    -fx-alignment: center;
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 6;
+    -fx-label-padding: 0;
+    -fx-text-fill: -ink;
+    -fx-font-weight: 500;
     -fx-background-color: -line-strong, white;
     -fx-background-insets: 0, 1;
-    -fx-background-radius: 4, 3;
-    -fx-graphic-text-gap: 8;
+    -fx-background-radius: 8, 7;
+    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.10), 10, 0, 0, 3);
 }
-.pay-option:selected {
-    -fx-background-color: -ring, -ink, white;
-    -fx-background-insets: -2, 0, 1;
-    -fx-background-radius: 6, 4, 3;
+.pay-option .ikonli-font-icon { -fx-icon-color: -ink; -fx-icon-size: 20; }
+.pay-option:hover { -fx-background-color: -ink, -tint-2; }
+.pay-option:selected, .pay-option:selected:hover {
+    -fx-background-color: -ink;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+}
+.pay-option:selected .ikonli-font-icon { -fx-icon-color: white; }
+.pay-option:focused {
+    -fx-background-color: -ring, -line-strong, white;
+    -fx-background-insets: -3, 0, 1;
+    -fx-background-radius: 11, 8, 7;
+}
+.pay-option:focused:hover { -fx-background-color: -ring, -ink, -tint-2; }
+.pay-option:selected:focused {
+    -fx-background-color: -ring, -ink;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 11, 8;
+}
+.pay-option > .radio, .pay-option:selected > .radio, .pay-option:focused > .radio {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+.pay-option > .radio > .dot, .pay-option:selected > .radio > .dot {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
 }
 
 .terms-text > .text { -fx-fill: -ink; }
@@ -28,12 +68,15 @@
 }
 .terms-text > .hyperlink:visited { -fx-text-fill: -ink; }
 
-/* Summary sidebar */
 .summary-panel {
     -fx-padding: 24;
     -fx-border-color: transparent transparent transparent -line;
 }
-.thumb { -fx-min-width: 64; -fx-max-width: 64; -fx-min-height: 80; -fx-max-height: 80; }
+.summary-thumb {
+    -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;
+    -fx-min-height: 64; -fx-pref-height: 64; -fx-max-height: 64;
+}
+.summary-info { -fx-spacing: 4; }
 .summary-seats {
     -fx-border-color: -line-soft transparent -line-soft transparent;
 }
