@@ -15,7 +15,7 @@ import tech.andreaskapsalis.theasis.data.User;
 import java.io.InputStream;
 
 public class HeaderController {
-    private static final String IMAGES_DIR = "/tech/andreaskapsalis/theasis/images/";
+    private static final String IMAGES_DIR = "/tech/andreaskapsalis/theasis/images/users/";
 
     @FXML private TextField searchField;
     @FXML private Label avatarLabel;

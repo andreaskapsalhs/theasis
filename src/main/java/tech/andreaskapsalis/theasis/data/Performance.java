@@ -19,4 +19,10 @@ public class Performance {
     private int popularity;
     private Map<String, Integer> prices; // zone id -> price
     private List<Showing> showings;
+
+    public int getTotalTicketsPrice(List<Seat> seats) {
+        return seats.stream()
+                .mapToInt(seat -> prices.get(seat.getZone()))
+                .sum();
+    }
 }

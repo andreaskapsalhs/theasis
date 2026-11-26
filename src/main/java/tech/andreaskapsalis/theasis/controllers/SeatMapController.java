@@ -139,7 +139,7 @@ public class SeatMapController {
             "topAllAround", new RuleStyle("Ισορροπημένη επιλογή", "fas-balance-scale"),
             "cheapestTogether", new RuleStyle("Οικονομικότερες διπλανές θέσεις", "fas-coins"),
             "bestVisibilityTogether", new RuleStyle("Διπλανές θέσεις με καλύτερη θέα", "fas-eye"),
-            "cheapestVisibilityAlone", new RuleStyle("Οικονομικότερες", "fas-tag")
+            "cheapestVisibilityAlone", new RuleStyle("Οικονομικότερες ισορροπημένες", "fas-tag")
     );
 
     @FXML
@@ -172,6 +172,12 @@ public class SeatMapController {
         continueBtn.disableProperty().bind(
                 Bindings.size(selectedSeatIds).isNotEqualTo(ticketCount)
         );
+
+        Performance performance = SessionState.getSelectedPerformance();
+        totalLabel.textProperty().bind(Bindings.createStringBinding(
+                () -> "€" + performance.getTotalTicketsPrice(getSelectedSeats()),
+                selectedSeatIds
+        ));
     }
 
     @FXML
@@ -241,12 +247,15 @@ public class SeatMapController {
 
     @FXML
     private void onContinue() {
-        List<Seat> selectedSeats = Data.getSeats().stream()
+        SessionState.setSelectedSeatsBasket(getSelectedSeats());
+        SceneManager.showScene("checkout");
+    }
+
+    // οι θέσεις της τρέχουσας επιλογής στον χάρτη
+    private List<Seat> getSelectedSeats() {
+        return Data.getSeats().stream()
                 .filter(seat -> selectedSeatIds.contains(seat.getId()))
                 .toList();
-
-        SessionState.setSelectedSeatsBasket(selectedSeats);
-        SceneManager.showScene("checkout");
     }
 
     private void renderSuggestions() {

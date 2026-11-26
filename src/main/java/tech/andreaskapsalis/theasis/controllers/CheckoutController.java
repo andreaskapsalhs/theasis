@@ -8,13 +8,26 @@ import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import tech.andreaskapsalis.theasis.app.SceneManager;
-import tech.andreaskapsalis.theasis.app.utils.FormValidation;
 import tech.andreaskapsalis.theasis.app.SessionState;
+import tech.andreaskapsalis.theasis.app.utils.FormValidation;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
+import tech.andreaskapsalis.theasis.data.Data;
+import tech.andreaskapsalis.theasis.data.Performance;
+import tech.andreaskapsalis.theasis.data.Seat;
+import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.User;
+import tech.andreaskapsalis.theasis.data.Zone;
+
+import java.util.List;
 
 public class CheckoutController {
     private static final String NAME_ERROR_MESSAGE = "Γράψε όνομα και επώνυμο.";
@@ -41,6 +54,8 @@ public class CheckoutController {
     @FXML private Label cvvError;
     @FXML private CheckBox termsBox;
     @FXML private Label termsError;
+    @FXML private StackPane thumbBox;
+    @FXML private ImageView thumbImage;
     @FXML private Label summaryTitle;
     @FXML private Label summaryDate;
     @FXML private Label summaryVenue;
@@ -50,11 +65,22 @@ public class CheckoutController {
 
     @FXML
     private void initialize() {
-        User currentUser = SessionState.getCurrentUser();
+        User user = SessionState.getCurrentUser();
+        Performance performance = SessionState.getSelectedPerformance();
+        Showing showing = SessionState.getSelectedShowing();
 
-        nameField.setText(currentUser.getName());
-        emailField.setText(currentUser.getEmail());
-        if(currentUser.getPhone() != null) phoneField.setText(currentUser.getPhone());
+        nameField.setText(user.getName());
+        emailField.setText(user.getEmail());
+        if(user.getPhone() != null) phoneField.setText(user.getPhone());
+
+        summaryTitle.setText(performance.getTitle());
+        summaryDate.setText(showing.getDate());
+        summaryVenue.setText(performance.getVenue());
+        renderSummarySeats();
+        totalLabel.setText("€" + performance.getTotalTicketsPrice(SessionState.getSelectedSeatsBasket()));
+
+        Image thumbnail = Utils.loadThumbnail(performance.getId());
+        if (thumbnail != null) Utils.fitCover(thumbBox, thumbImage, thumbnail, 4);   // ίδιο radius με το .rounded (4)
 
         paymentGroup.selectedToggleProperty().addListener((obs, oldV, newV) -> {
             if (newV == null) return;
@@ -85,6 +111,40 @@ public class CheckoutController {
                 nameField.textProperty(), emailField.textProperty(), phoneField.textProperty(),
                 cardField.textProperty(), expField.textProperty(), cvvField.textProperty(),
                 cardRadio.selectedProperty(), termsBox.selectedProperty()));
+    }
+
+    // μια γραμμή ανά επιλεγμένη θέση: "Θέση E2 · Ζώνη Γ ........ €9"
+    private void renderSummarySeats() {
+        Performance performance = SessionState.getSelectedPerformance();
+        List<Seat> seats = SessionState.getSelectedSeatsBasket();
+
+        summarySeats.getChildren().clear();   // φεύγουν οι placeholder γραμμές του FXML
+        for (Seat seat : seats) {
+            Label seatLabel = new Label("Θέση " + seat.getId());
+
+            Label zoneLabel = new Label(" · " + zoneName(seat.getZone()));
+            zoneLabel.getStyleClass().addAll("meta", "subtle");
+
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, Priority.ALWAYS);   // σπρώχνει την τιμή δεξιά
+
+            Label priceLabel = new Label("€" + performance.getPrices().get(seat.getZone()));
+            priceLabel.getStyleClass().add("mono");
+
+            HBox line = new HBox(seatLabel, zoneLabel, spacer, priceLabel);
+            line.getStyleClass().addAll("summary-line", "row-divider");
+            summarySeats.getChildren().add(line);
+        }
+
+        // η τελευταία γραμμή δεν έχει διαχωριστικό
+        if (!seats.isEmpty()) summarySeats.getChildren().get(seats.size() - 1).getStyleClass().add("last");
+    }
+
+    private static String zoneName(String zoneId) {
+        return Data.getZones().stream()
+                .filter(zone -> zone.getId().equals(zoneId))
+                .map(Zone::getName)
+                .findFirst().orElse(zoneId);
     }
 
     private boolean isFormValid() {

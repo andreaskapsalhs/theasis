@@ -4,6 +4,7 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <?import org.kordamp.ikonli.javafx.*?>
@@ -138,6 +139,8 @@
                             <VBox.margin><Insets left="28" top="4" /></VBox.margin>
                         </Label>
                     </VBox>
+
+                    <Button fx:id="confirmButton" onAction="#onConfirm" styleClass="btn, btn-lg, btn-primary, btn-block" text="Επιβεβαίωση κράτησης" />
                 </VBox>
             </StackPane>
         </ScrollPane>
@@ -150,7 +153,10 @@
                 <VBox.margin><Insets bottom="12" /></VBox.margin>
             </Label>
             <HBox spacing="12">
-                <StackPane styleClass="img-ph, rounded, thumb"><Region styleClass="img-ph-cross" /></StackPane>
+                <StackPane fx:id="thumbBox" styleClass="img-ph, rounded, thumb">
+                    <Region styleClass="img-ph-cross" />
+                    <ImageView fx:id="thumbImage" managed="false" preserveRatio="true" />
+                </StackPane>
                 <VBox>
                     <Label fx:id="summaryTitle" styleClass="title" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true" />
                     <Label fx:id="summaryDate" styleClass="meta" text="Πεμ 14 Νοε, 20:00" />
@@ -178,8 +184,6 @@
                 <Region HBox.hgrow="ALWAYS" />
                 <Label fx:id="totalLabel" styleClass="h2" text="€18" />
             </HBox>
-            <Region VBox.vgrow="ALWAYS" />
-            <Button fx:id="confirmButton" onAction="#onConfirm" styleClass="btn, btn-lg, btn-primary, btn-block" text="Επιβεβαίωση κράτησης" />
         </VBox>
     </right>
 </BorderPane>
