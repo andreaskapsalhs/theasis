@@ -1,5 +1,6 @@
 package tech.andreaskapsalis.theasis.app.utils;
 
+import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
@@ -23,6 +24,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.stage.Window;
+import javafx.util.Duration;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.InputStream;
@@ -32,6 +34,8 @@ import java.util.regex.Pattern;
 public final class Utils {
     public static final Pattern VALID_EMAIL_ADDRESS_REGEX = Pattern.compile("^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$", Pattern.CASE_INSENSITIVE);
     private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
+    private static final Duration ERROR_DURATION = Duration.seconds(5);
+    private static final String HIDE_TIMER_KEY = "hideTimer";
 
     /**
         Regex για κωδικό με τους εξής κανόνες για το demo:
@@ -165,6 +169,20 @@ public final class Utils {
     public static void hideNode(Node node) {
         node.setVisible(false);
         node.setManaged(false);
+    }
+
+    /**
+     * Εμφανίζει ένα node (για τώρα μόνο κάποια σχετικά με errors) που κρύβεται μόνο του μετά από 5 δευτερόλεπτα.
+     */
+    public static void showTemporaryErrorNode(Node node) {
+        PauseTransition timer = (PauseTransition) node.getProperties().get(HIDE_TIMER_KEY);
+        if (timer == null) {
+            timer = new PauseTransition(ERROR_DURATION);
+            timer.setOnFinished(e -> hideNode(node));
+            node.getProperties().put(HIDE_TIMER_KEY, timer);
+        }
+        showNode(node);
+        timer.playFromStart();
     }
 
 }

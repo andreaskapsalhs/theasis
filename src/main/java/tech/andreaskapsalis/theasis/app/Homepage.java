@@ -1,15 +1,21 @@
 package tech.andreaskapsalis.theasis.app;
 
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.User;
 
+import java.util.Objects;
+
 public class Homepage extends javafx.application.Application {
+    private static final String ICON = "/tech/andreaskapsalis/theasis/images/utils/icon.png";
+
     @Override
     public void start(Stage stage) {
         SceneManager.initialize(stage);
 
         stage.setTitle("Theasis");
+        stage.getIcons().add(new Image(Homepage.class.getResourceAsStream(ICON)));
         stage.setMinWidth(1200);
         stage.setMinHeight(760);
         stage.setMaximized(true);

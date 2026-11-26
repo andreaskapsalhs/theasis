@@ -147,8 +147,13 @@
 
 .error-text {
     -fx-font-size: 0.857em;
-    -fx-font-weight: 500;
+    -fx-font-weight: bold;
     -fx-text-fill: -error;
+    -fx-graphic-text-gap: 4;
+}
+
+.error-text .ikonli-font-icon {
+    -fx-icon-color: -error;
 }
 
 .panel {
@@ -446,6 +451,7 @@
 }
 
 .alert-error .label {
+    -fx-font-weight: bold;
     -fx-text-fill: -error;
 }
 

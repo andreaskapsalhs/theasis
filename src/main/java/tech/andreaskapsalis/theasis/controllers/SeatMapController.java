@@ -641,7 +641,7 @@ public class SeatMapController {
 
     private void showTicketCountError(String message) {
         ticketCountError.setText(message);
-        Utils.showNode(ticketCountError);
+        Utils.showTemporaryErrorNode(ticketCountError);
     }
 
     // "Σειρά E · 2, 3" π.χ. αν είναι στην ίδια σειρά, αλλιώς "E4, F3"

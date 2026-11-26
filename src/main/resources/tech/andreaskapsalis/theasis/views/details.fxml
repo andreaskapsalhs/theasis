@@ -110,7 +110,9 @@
                                     </graphic>
                                 </ToggleButton>
                             </GridPane>
-                            <Label fx:id="showingError" managed="false" styleClass="error-text" text="Επίλεξε μια ημερομηνία για να συνεχίσεις." visible="false" />
+                            <Label fx:id="showingError" managed="false" styleClass="error-text" text="Επίλεξε μια ημερομηνία για να συνεχίσεις." visible="false" wrapText="true">
+                                <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                            </Label>
 
                             <Region styleClass="step-divider">
                                 <VBox.margin><Insets bottom="24" top="24" /></VBox.margin>

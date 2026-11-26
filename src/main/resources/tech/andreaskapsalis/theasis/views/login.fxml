@@ -45,7 +45,7 @@
     <!-- Login form -->
     <StackPane>
         <padding><Insets topRightBottomLeft="40" /></padding>
-        <VBox maxHeight="-Infinity" maxWidth="360" spacing="24" styleClass="login-card">
+        <VBox maxHeight="-Infinity" maxWidth="400" spacing="24" styleClass="login-card">
             <VBox>
                 <Label styleClass="h2, brand-lg" text="Theasis">
                     <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="24" /></graphic>
@@ -56,7 +56,7 @@
             </VBox>
 
             <HBox fx:id="formError" managed="false" styleClass="alert-error" visible="false">
-                <FontIcon iconLiteral="fas-exclamation-circle" iconSize="16" />
+                <FontIcon iconLiteral="fas-exclamation-triangle" iconSize="16" />
                 <Label fx:id="formErrorLabel" text="Λάθος email ή κωδικός. Δοκίμασε ξανά." wrapText="true" />
             </HBox>
 
@@ -67,7 +67,9 @@
                         <TextField fx:id="emailField" promptText="π.χ. onoma@email.com" />
                         <FontIcon iconLiteral="fas-envelope" iconSize="14" mouseTransparent="true" />
                     </StackPane>
-                    <Label fx:id="emailError" managed="false" styleClass="error-text" visible="false" />
+                    <Label fx:id="emailError" managed="false" styleClass="error-text" visible="false" wrapText="true">
+                        <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                    </Label>
                 </VBox>
                 <VBox spacing="8">
                     <Label styleClass="field-label" text="Κωδικός" />
@@ -75,7 +77,9 @@
                         <PasswordField fx:id="passwordField" promptText="********" />
                         <FontIcon iconLiteral="fas-lock" iconSize="14" mouseTransparent="true" />
                     </StackPane>
-                    <Label fx:id="passwordError" managed="false" styleClass="error-text" visible="false" />
+                    <Label fx:id="passwordError" managed="false" styleClass="error-text" visible="false">
+                        <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                    </Label>
                 </VBox>
             </VBox>
 

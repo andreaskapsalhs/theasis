@@ -45,7 +45,7 @@
                 <VBox styleClass="checkout-form" maxWidth="576">
                     <!-- Error summary (after submit) -->
                     <HBox fx:id="errorSummary" styleClass="alert-error" visible="false" managed="false">
-                        <FontIcon iconLiteral="fas-exclamation-circle" iconSize="16"/>
+                        <FontIcon iconLiteral="fas-exclamation-triangle" iconSize="16"/>
                         <Label fx:id="errorSummaryLabel" text="Διόρθωσε 2 πεδία για να ολοκληρωθεί η κράτηση."/>
                     </HBox>
 
@@ -62,17 +62,23 @@
                             <VBox styleClass="field" GridPane.columnSpan="2">
                                 <Label text="Ονοματεπώνυμο" styleClass="field-label"/>
                                 <TextField fx:id="nameField" text="Χρήστος Παπαδόπουλος"/>
-                                <Label fx:id="nameError" styleClass="error-text" visible="false" managed="false"/>
+                                <Label fx:id="nameError" styleClass="error-text" visible="false" managed="false" wrapText="true">
+                                    <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                                </Label>
                             </VBox>
                             <VBox styleClass="field" GridPane.rowIndex="1">
                                 <Label text="Email" styleClass="field-label"/>
                                 <TextField fx:id="emailField" text="xrhstos21@gmail.com"/>
-                                <Label fx:id="emailError" styleClass="error-text" visible="false" managed="false"/>
+                                <Label fx:id="emailError" styleClass="error-text" visible="false" managed="false" wrapText="true">
+                                    <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                                </Label>
                             </VBox>
                             <VBox styleClass="field" GridPane.rowIndex="1" GridPane.columnIndex="1">
                                 <Label text="Κινητό τηλέφωνο" styleClass="field-label"/>
                                 <TextField fx:id="phoneField" promptText="69XXXXXXXX"/>
-                                <Label fx:id="phoneError" styleClass="error-text" visible="false" managed="false"/>
+                                <Label fx:id="phoneError" styleClass="error-text" visible="false" managed="false" wrapText="true">
+                                    <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                                </Label>
                             </VBox>
                         </GridPane>
                     </VBox>
@@ -103,17 +109,23 @@
                             <VBox styleClass="field">
                                 <Label text="Αριθμός κάρτας" styleClass="field-label"/>
                                 <TextField fx:id="cardField" promptText="0000 0000 0000 0000"/>
-                                <Label fx:id="cardError" styleClass="error-text" visible="false" managed="false"/>
+                                <Label fx:id="cardError" styleClass="error-text" visible="false" managed="false" wrapText="true">
+                                    <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                                </Label>
                             </VBox>
                             <VBox styleClass="field" GridPane.columnIndex="1">
                                 <Label text="Λήξη" styleClass="field-label"/>
                                 <TextField fx:id="expField" promptText="ΜΜ/ΕΕ"/>
-                                <Label fx:id="expError" styleClass="error-text" visible="false" managed="false"/>
+                                <Label fx:id="expError" styleClass="error-text" visible="false" managed="false" wrapText="true">
+                                    <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                                </Label>
                             </VBox>
                             <VBox styleClass="field" GridPane.columnIndex="2">
                                 <Label text="CVV" styleClass="field-label"/>
                                 <TextField fx:id="cvvField" promptText="123"/>
-                                <Label fx:id="cvvError" styleClass="error-text" visible="false" managed="false"/>
+                                <Label fx:id="cvvError" styleClass="error-text" visible="false" managed="false" wrapText="true">
+                                    <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
+                                </Label>
                             </VBox>
                         </GridPane>
 
@@ -135,8 +147,9 @@
                                 <Text text=" (δωρεάν ακύρωση έως 48 ώρες πριν)."/>
                             </TextFlow>
                         </HBox>
-                        <Label fx:id="termsError" text="Πρέπει να αποδεχτείς τους όρους για να συνεχίσεις." styleClass="error-text"
+                        <Label fx:id="termsError" text="Πρέπει να αποδεχτείς τους όρους για να συνεχίσεις." styleClass="error-text" wrapText="true"
                                visible="false" managed="false">
+                            <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
                             <VBox.margin><Insets top="4" left="28"/></VBox.margin>
                         </Label>
                     </VBox>

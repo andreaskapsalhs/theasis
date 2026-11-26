@@ -26,6 +26,6 @@
     -fx-content-display: graphic-only;
     -fx-cursor: hand;
 }
-.demo-row > HBox { -fx-pref-width: 334; }   /* 360 (login-card) − 2 × 12 padding − 2 border */
+.demo-row > HBox { -fx-pref-width: 374; }   /* 400 (login-card) − 2 × 12 padding − 2 border */
 .demo-row .label { -fx-font-size: 0.857em; }
 .demo-row:hover .label { -fx-underline: true; }
