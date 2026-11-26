@@ -80,8 +80,11 @@ public class HomepageController {
 
         priceSlider.valueProperty().addListener((obs, o, n) -> {
             priceLabel.setText("€" + n.intValue());
+            paintSliderFill();
             refresh();
         });
+        // το .track υπάρχει μόνο αφού δημιουργηθεί το skin του slider
+        priceSlider.skinProperty().addListener((obs, o, n) -> paintSliderFill());
 
         genreBox.valueProperty().addListener((obsV, oldV, newV) -> {
             refresh();
@@ -205,6 +208,16 @@ public class HomepageController {
         }
     }
 
+    // Γεμίζει τη γραμμή του slider ως τη λαβή (brand), ώστε να φαίνεται το επιλεγμένο εύρος τιμής
+    private void paintSliderFill() {
+        Node track = priceSlider.lookup(".track");
+        if (track == null) return;
+
+        double pct = (priceSlider.getValue() - priceSlider.getMin()) / (priceSlider.getMax() - priceSlider.getMin()) * 100;
+        track.setStyle(String.format(Locale.ROOT,
+                "-fx-background-color: linear-gradient(to right, -brand %.1f%%, -line %.1f%%);", pct, pct));
+    }
+
     private Node createPerformanceCard(Performance p) {
         // Poster placeholder
         Region cross = new Region();
@@ -221,7 +234,7 @@ public class HomepageController {
         title.setWrapText(true);
 
         Label genre = new Label(p.getGenre());
-        genre.getStyleClass().add("caption");
+        genre.getStyleClass().add("chip");
 
         // Εύρος τιμής: €min–max
         IntSummaryStatistics prices = p.getPrices().values().stream()

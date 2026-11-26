@@ -1,11 +1,12 @@
 /* ---------- Top: nav (back + centered stepper) and performance band ---------- */
-.nav-bar { -fx-padding: 12 24; -fx-alignment: center-left; }
+/* nav + performance band: μία λευκή λωρίδα κάτω από τον header, πάνω στο -canvas */
+.nav-bar { -fx-padding: 12 24; -fx-alignment: center-left; -fx-background-color: white; }
 
 .show-band {
     -fx-padding: 16 24;
     -fx-spacing: 24;
     -fx-alignment: center-left;
-    -fx-background-color: -panel;
+    -fx-background-color: white;
     -fx-border-color: -line-soft transparent -line-soft transparent;
 }
 .show-thumb {
@@ -16,6 +17,7 @@
 .show-heading { -fx-spacing: 12; -fx-alignment: center-left; }
 .show-meta { -fx-spacing: 24; -fx-alignment: center-left; }
 .show-meta > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
+.show-thumb { -fx-border-color: transparent; -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2); }
 .show-meta > .show-when { -fx-text-fill: -ink; -fx-font-family: "Segoe UI Semibold"; }
 
 /* ---------- Seat map: αμφιθεατρική διάταξη (σειρές σε τόξο γύρω από τη σκηνή) ---------- */
@@ -24,32 +26,33 @@
 .map-card {
     -fx-padding: 20 72 16 72;
     -fx-alignment: top-center;
-    -fx-background-color: -panel;
-    -fx-border-color: -line-soft;
+    -fx-background-color: white;
+    -fx-border-color: -line;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
 
-/* Σκηνή σαν δίσκος σε προοπτική: πλαϊνή λωρίδα (έλλειψη 16px πιο κάτω + ορθογώνιο για τις κάθετες άκρες),
-   χείλος και πάνω επιφάνεια. Ύψος 92 = έλλειψη 76 + πάχος 16· τα 38 = μισή έλλειψη. */
 .stage-shape {
     -fx-min-width: 880; -fx-max-width: 880;
     -fx-min-height: 92; -fx-max-height: 92;
     -fx-padding: 0 0 16 0;
     -fx-background-color:
-        linear-gradient(to right, #B4AEA5, #D6D1C9 25%, #E2DED7 50%, #D6D1C9 75%, #B4AEA5),
-        linear-gradient(to right, #B4AEA5, #D6D1C9 25%, #E2DED7 50%, #D6D1C9 75%, #B4AEA5),
-        #C9C4BC,
-        linear-gradient(to bottom, #FFFFFF, #EEEBE6);
-    -fx-background-insets: 16 0 0 0, 38 0 38 0, 0 0 16 0, 1 1 17 1;
-    -fx-background-radius: 50%, 0, 50%, 50%;
-    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.18), 24, 0, 0, 10);
+        linear-gradient(to right, #4A0E21, #741A36 20%, #962C4C 50%, #741A36 80%, #4A0E21),
+        linear-gradient(from 0px 0px to 18px 0px, repeat, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(to right, #4A0E21, #741A36 20%, #962C4C 50%, #741A36 80%, #4A0E21),
+        linear-gradient(from 0px 0px to 18px 0px, repeat, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0) 100%),
+        #D9CFD4,
+        linear-gradient(to bottom, #FFFFFF, #F2EDF0);
+    -fx-background-insets: 16 0 0 0, 16 0 0 0, 38 0 38 0, 38 0 38 0, 0 0 16 0, 1 1 17 1;
+    -fx-background-radius: 50%, 50%, 0, 0, 50%, 50%;
+    -fx-effect: dropshadow(gaussian, rgba(74, 14, 33, 0.24), 24, 0, 0, 10);
 }
-.stage-label { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 1.143em; }
+.stage-label { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 1.143em; -fx-text-fill: -muted; }
 
 .zone-arc {
     -fx-fill: null;
-    -fx-stroke: linear-gradient(to right, transparent, -line 25%, -line 75%, transparent);
+    -fx-stroke: linear-gradient(to right, transparent, -line-strong 25%, -line-strong 75%, transparent);
     -fx-stroke-width: 1;
 }
 
@@ -61,7 +64,16 @@
 /* ετικέτα ζώνης: αριστερά, στο ύψος της πρώτης σειράς της (ο controller την ανεβάζει όσο και τις ακριανές θέσεις) */
 VBox.zone-cell { -fx-padding: 0 0 0 24; }
 .zone-name { -fx-font-size: 1.143em; -fx-font-family: "Segoe UI Semibold"; }
-.zone-cell > .caption { -fx-padding: 2 0 0 0; }
+VBox.zone-cell > .caption {
+    -fx-background-color: -tint-2;
+    -fx-border-color: -line;
+    -fx-background-radius: 99;
+    -fx-border-radius: 99;
+    -fx-padding: 1 8;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -muted;
+}
+VBox.zone-cell { -fx-spacing: 4; }
 .row-letter {
     -fx-min-width: 24;
     -fx-alignment: center;
@@ -71,35 +83,61 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
 .seats { -fx-spacing: 14; -fx-alignment: center-left; }
 .aisle { -fx-min-width: 136; }
 
+/* Θέση: διαθέσιμη = λευκή με περίγραμμα -control-line (3:1 στο φόντο) και e1 ·
+   hover = brand περίγραμμα και brand-tint (προεπισκόπηση της επιλογής) ·
+   επιλεγμένη = συμπαγές brand με χρωματιστή σκιά · κρατημένη = επίπεδη, γραμμοσκιασμένη, χωρίς σκιά. */
 .seat {
     -fx-min-width: 84; -fx-min-height: 56; -fx-max-width: 84; -fx-max-height: 56;
     -fx-padding: 0;
-    -fx-background-color: -ink, white;
-    -fx-background-insets: 0, 2;
-    -fx-background-radius: 12, 10;
+    -fx-background-color: -control-line, white;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 12, 10.5;
     -fx-font-size: 1.143em;
     -fx-text-fill: -ink;
-    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.16), 10, 0, 0, 4);
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.12), 8, 0, 0, 3);
 }
-.seat:hover { -fx-background-color: -ink, -tint; }
+.seat:hover {
+    -fx-background-color: -brand, -brand-tint;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 12, 10;
+    -fx-text-fill: -brand;
+    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.20), 12, 0, 0, 4);
+}
+.seat:pressed { -fx-background-color: -brand, -brand-tint-2; }
+.seat:focused {
+    -fx-background-color: -ring, -control-line, white;
+    -fx-background-insets: -4, 0, 1.5;
+    -fx-background-radius: 16, 12, 10.5;
+}
 .seat .ikonli-font-icon { -fx-icon-size: 20; }
 
 .seat:selected, .seat:selected:hover {
-    -fx-background-color: -ink;
+    -fx-background-color: -brand;
     -fx-background-insets: 0;
+    -fx-background-radius: 12;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.32), 12, 0, 0, 4);
+}
+.seat:selected:hover { -fx-background-color: -brand-hover; }
+.seat:selected:focused {
+    -fx-background-color: -ring, -brand;
+    -fx-background-insets: -4, 0;
+    -fx-background-radius: 16, 12;
 }
 .seat:selected .ikonli-font-icon { -fx-icon-color: white; }
 
-.seat.reserved {
+.seat.reserved, .seat.reserved:hover {
     -fx-content-display: graphic-only;
+    -fx-cursor: default;
     -fx-effect: null;
-    -fx-background-color: -faint,
+    -fx-background-color: -line-strong,
         linear-gradient(from 0px 0px to 5.66px 5.66px, repeat, -line-soft 0%, -line-soft 50%, -tint-2 50%, -tint-2 100%);
     -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
 }
-.seat.reserved .ikonli-font-icon { -fx-icon-color: -subtle; }
+.seat.reserved .ikonli-font-icon { -fx-icon-color: -faint; }
 
 .seat.recommended:hover, .seat.recommended {
     -fx-border-color: -gold;
@@ -129,17 +167,15 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
 .suggestion-badge .ikonli-font-icon { -fx-icon-color: white; -fx-icon-size: 10; }
 .suggestion-badge.on-seat { -fx-translate-x: 8; -fx-translate-y: -8; }
 
-/* Απόχρωση ανά πρόταση (πλαίσια + badges):
-   #1 = -gold (κλασικό χρυσό), #2 = βαθύ μπρούντζινο, #3 = φωτεινό σαφρανί χρυσό */
-.seat.recommended.rank-2 { -fx-border-color: #6B4A12; }
-.rec-group.rank-2 { -fx-stroke: #6B4A12; }
+.seat.recommended.rank-2 { -fx-border-color: -gold-deep; }
+.rec-group.rank-2 { -fx-stroke: -gold-deep; }
 .seat.recommended.rank-3 { -fx-border-color: #E3A82B; }
 .rec-group.rank-3 { -fx-stroke: #E3A82B; }
 .seat.recommended.rank-2:selected, .seat.recommended.rank-3:selected { -fx-border-color: transparent; }
-.suggestion-badge.rank-2 { -fx-background-color: #6B4A12; }
+.suggestion-badge.rank-2 { -fx-background-color: -gold-deep; }
 .suggestion-badge.rank-3 { -fx-background-color: #E3A82B; }
-.suggestion-badge.rank-3 .ikonli-font-icon { -fx-icon-color: -ink; }   /* σκούρο εικονίδιο: το λευκό χάνεται στο ανοιχτό φόντο */
-.seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4; -fx-font-size: 0.857em; -fx-effect: null; }
+.suggestion-badge.rank-3 .ikonli-font-icon { -fx-icon-color: -ink; }
+.seat.small { -fx-min-width: 28; -fx-min-height: 28; -fx-max-width: 28; -fx-max-height: 28; -fx-background-radius: 6, 4.5; -fx-font-size: 0.857em; -fx-effect: null; }
 .seat.small .ikonli-font-icon { -fx-icon-size: 13; }
 
 .legend {
@@ -151,16 +187,18 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
 }
 .legend > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
 
+/* μήνυμα επιλογής ("Η θέση E2 προστέθηκε"): αφορά επιλογή, άρα brand-tint */
 .status {
     -fx-spacing: 8;
     -fx-alignment: center-left;
     -fx-padding: 8 12;
-    -fx-background-color: white;
-    -fx-border-color: -ink;
+    -fx-background-color: -brand-tint;
+    -fx-border-color: -brand-line;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
 }
-.status .label { -fx-font-size: 0.857em; }
+.status .label { -fx-font-size: 0.857em; -fx-text-fill: -brand; -fx-font-weight: 500; }
+.status .ikonli-font-icon { -fx-icon-color: -brand; }
 .status.error { -fx-background-color: -error-bg; -fx-border-color: -error; }
 .status.error .label { -fx-text-fill: -error; }
 .status.error .ikonli-font-icon { -fx-icon-color: -error; }
@@ -175,14 +213,17 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
     -fx-border-color: -line-soft;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
-    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.12), 16, 0, 0, 4);
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.16), 24, 0, 0, 8);
 }
 .seat-info-heading { -fx-spacing: 12; -fx-alignment: center-left; -fx-min-width: 272; -fx-pref-width: 272; }
 .seat-info-chip {
-    -fx-background-color: -tint;
+    -fx-background-color: white;
+    -fx-border-color: -line-strong;
     -fx-background-radius: 99;
-    -fx-padding: 4 12;
+    -fx-border-radius: 99;
+    -fx-padding: 2 10;
     -fx-font-size: 0.857em;
+    -fx-font-weight: 500;
     -fx-text-fill: -muted;
 }
 .seat-metric {
@@ -191,7 +232,7 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
     -fx-border-color: transparent transparent transparent -line-soft;
 }
 .seat-metric > .label { -fx-graphic-text-gap: 8; }
-.seat-metric > .label .ikonli-font-icon { -fx-icon-color: -gold; -fx-icon-size: 16; }
+.seat-metric > .label .ikonli-font-icon { -fx-icon-color: -brand; -fx-icon-size: 16; }
 .seat-metric > .dots { -fx-spacing: 6; }
 .seat-metric .rating-dot {
     -fx-min-width: 12; -fx-min-height: 12; -fx-max-width: 12; -fx-max-height: 12;
@@ -201,30 +242,38 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
 .seat-metric .rating-dot.on { -fx-background-color: -ink; }
 .seat-metric .tiny { -fx-padding: 0 0 0 4; }
 
-.sidebar { -fx-border-color: transparent transparent transparent -line; }
+.sidebar { -fx-border-color: transparent transparent transparent -line-soft; }
 /* Ζώνη εισιτηρίων: ίδιο φόντο με το panel.
    Το διαχωριστικό μένει, γιατί οι κάρτες κυλούν από κάτω του. */
 .ticket-section {
     -fx-spacing: 8;
     -fx-padding: 16 24;
-    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-color: transparent transparent -line-soft transparent;
 }
 .sidebar-body { -fx-padding: 24; -fx-spacing: 16; }
 .suggestions-header { -fx-spacing: 4; }
 .suggestions-title { -fx-text-fill: -ink; -fx-graphic-text-gap: 8; }
 .suggestions-title .ikonli-font-icon { -fx-icon-color: -gold; -fx-icon-size: 16; }
 .criteria { -fx-spacing: 4; -fx-alignment: baseline-left; }
-.counter-btn { -fx-background-color: transparent; -fx-padding: 8; -fx-cursor: hand; }
-.counter-btn:hover { -fx-background-color: -tint; }
+.counter { -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: -line-strong; }
+.counter-btn { -fx-background-color: transparent; -fx-background-radius: 5; -fx-padding: 8; -fx-cursor: hand; }
+.counter-btn:hover { -fx-background-color: -brand-tint; }
+.counter-btn:pressed { -fx-background-color: -brand-tint-2; }
+.counter-btn:focused { -fx-background-color: -ring; }
 .counter-btn .ikonli-font-icon { -fx-icon-color: -ink; }
-.counter-value { -fx-min-width: 28; -fx-alignment: center; -fx-font-family: "Consolas"; }
+.counter-btn:hover .ikonli-font-icon { -fx-icon-color: -brand; }
+.counter-value { -fx-min-width: 28; -fx-alignment: center; -fx-font-family: "Segoe UI Semibold"; }
 
 .suggestion-list { -fx-spacing: 12; }
-.suggestion { -fx-padding: 16; -fx-spacing: 12; }
+.suggestion {
+    -fx-padding: 16; -fx-spacing: 12;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
+}
+.suggestion:hover { -fx-border-color: -line-strong; }
 /* tags θέσεων: πιο έντονα από απλό κείμενο, ίδιο λεξιλόγιο με chip */
 .seat-tag {
     -fx-background-color: -tint-2;
-    -fx-border-color: -line;
+    -fx-border-color: -line-strong;
     -fx-background-radius: 4;
     -fx-border-radius: 4;
     -fx-padding: 2 8;
@@ -241,5 +290,5 @@ VBox.zone-cell { -fx-padding: 0 0 0 24; }
 .summary {
     -fx-spacing: 12;
     -fx-padding: 24;
-    -fx-border-color: -line transparent transparent transparent;
+    -fx-border-color: -line-soft transparent transparent transparent;
 }

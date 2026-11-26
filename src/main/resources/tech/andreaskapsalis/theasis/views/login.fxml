@@ -16,6 +16,8 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <GridPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/login.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.LoginController">
@@ -35,17 +37,22 @@
                 <image><Image preserveRatio="true" requestedHeight="1600" requestedWidth="1600" url="@../images/login/hero.png" /></image>
             </ImageView>
         </StackPane>
-        <VBox maxHeight="-Infinity" maxWidth="560" styleClass="tagline" StackPane.alignment="BOTTOM_LEFT">
-            <StackPane.margin><Insets bottom="24" left="24" /></StackPane.margin>
-            <Label styleClass="h2" text="Βρες την παράσταση και τη θέση" wrapText="true" />
-            <Label styleClass="display, tagline-emph" text="ΠΟΥ ΣΟΥ ΤΑΙΡΙΑΖΕΙ." wrapText="true" />
+        <!-- Tagline -->
+        <VBox maxHeight="-Infinity" maxWidth="Infinity" styleClass="tagline" StackPane.alignment="BOTTOM_LEFT">
+            <Label styleClass="hero-kicker" text="Προτάσεις στα μέτρα σου">
+                <graphic><FontIcon iconLiteral="fas-magic" iconSize="12" /></graphic>
+            </Label>
+            <TextFlow maxWidth="640" styleClass="hero-headline">
+                <Text styleClass="hero-title" text="Βρες την παράσταση&#10;και τη θέση&#10;" />
+                <Text styleClass="hero-title, hero-accent" text="που σου ταιριάζει." />
+            </TextFlow>
         </VBox>
     </StackPane>
 
     <!-- Login form -->
     <StackPane>
         <padding><Insets topRightBottomLeft="40" /></padding>
-        <VBox maxHeight="-Infinity" maxWidth="400" spacing="24" styleClass="login-card">
+        <VBox maxHeight="-Infinity" maxWidth="464" spacing="24" styleClass="login-card">
             <VBox>
                 <Label styleClass="h2, brand-lg" text="Theasis">
                     <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="24" /></graphic>

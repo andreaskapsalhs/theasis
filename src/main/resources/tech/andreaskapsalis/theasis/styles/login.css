@@ -1,26 +1,68 @@
+/* (!) Τα styles αυτού του αρχείου έγιναν με τη βοήθεια του Claude Opus 5.5 (Anthropic) */
+
+/* ---------- Hero tagline ---------- */
 .tagline {
-    -fx-background-color: rgba(255, 255, 255, 0.9);
-    -fx-background-radius: 8;
-    -fx-padding: 16;
-    -fx-spacing: 4;
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(28, 6, 14, 0) 0%,
+        rgba(28, 6, 14, 0.55) 30%,
+        rgba(28, 6, 14, 0.90) 70%,
+        rgba(28, 6, 14, 0.96) 100%);
+    -fx-background-radius: 0 0 8 8;
+    -fx-padding: 160 48 44 48;
+    -fx-spacing: 20;
 }
 
-/* Display (40) σε bold αντί για semibold, για έμφαση */
-.tagline-emph {
+.hero-kicker {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-border-color: rgba(255, 255, 255, 0.24);
+    -fx-background-radius: 99;
+    -fx-border-radius: 99;
+    -fx-padding: 6 14;
+    -fx-font-size: 0.857em;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-graphic-text-gap: 8;
+}
+.hero-kicker .ikonli-font-icon { -fx-icon-color: #E8C26A; }
+
+.hero-headline {
+    -fx-line-spacing: -6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 16, 0, 0, 2);
+}
+.hero-title {
     -fx-font-family: "Segoe UI";
     -fx-font-weight: bold;
+    -fx-font-size: 3.143em;
+    -fx-fill: white;
+}
+.hero-accent { -fx-fill: #F4B7C8; }
+
+.hero .img-ph {
+    -fx-border-color: transparent;
+}
+
+.login-card {
+    -fx-padding: 32;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.10), 18, 0, 0, 6);
 }
 
 .brand-lg { -fx-graphic-text-gap: 8; }
-.brand-lg .ikonli-font-icon { -fx-icon-color: -ink; }
+.brand-lg .ikonli-font-icon { -fx-icon-color: -brand; }
 
 .demo-box {
-    -fx-border-color: -line-strong;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
     -fx-border-radius: 8;
     -fx-padding: 12;
 }
 .demo-row {
     -fx-background-color: transparent;
+    -fx-background-radius: 4;
     -fx-padding: 4 0;
     -fx-max-width: infinity;
     -fx-content-display: graphic-only;
@@ -28,4 +70,5 @@
 }
 .demo-row > HBox { -fx-pref-width: 374; }   /* 400 (login-card) − 2 × 12 padding − 2 border */
 .demo-row .label { -fx-font-size: 0.857em; }
-.demo-row:hover .label { -fx-underline: true; }
+.demo-row:hover .label, .demo-row:focused .label { -fx-underline: true; -fx-text-fill: -brand; }
+.demo-row:hover .subtle, .demo-row:focused .subtle { -fx-underline: false; }

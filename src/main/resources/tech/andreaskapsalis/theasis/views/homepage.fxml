@@ -37,13 +37,13 @@
                 <HBox>
                     <Label styleClass="field-label" text="Τιμή από έως" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="priceLabel" styleClass="field-label, mono, price-value" text="€40" />
+                    <Label fx:id="priceLabel" styleClass="field-label, num, price-value" text="€40" />
                 </HBox>
                 <Slider fx:id="priceSlider" majorTickUnit="1" max="40" min="8" snapToTicks="true" value="40" />
                 <HBox>
-                    <Label fx:id="minPriceLabel" styleClass="tiny, mono" text="€8" />
+                    <Label fx:id="minPriceLabel" styleClass="tiny, num" text="€8" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="maxPriceLabel" styleClass="tiny, mono" text="€40" />
+                    <Label fx:id="maxPriceLabel" styleClass="tiny, num" text="€40" />
                 </HBox>
             </VBox>
             <Button onAction="#onClearFilters" styleClass="link, link-lg" text="Καθαρισμός φίλτρων" />
@@ -75,7 +75,7 @@
                         <Label text="IMAGEVIEW - ΑΦΙΣΑ" />
                     </StackPane>
                     <VBox styleClass="featured-body" GridPane.columnIndex="1">
-                        <Label styleClass="chip, chip-dark" text="Κορυφαία πρόταση">
+                        <Label styleClass="chip, chip-gold" text="Κορυφαία πρόταση">
                             <graphic><FontIcon iconLiteral="fas-magic" iconSize="12" /></graphic>
                         </Label>
                         <Label fx:id="featuredTitle" styleClass="h1" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true">
@@ -92,7 +92,7 @@
                             <Label styleClass="subtle" text="από " />
                             <Label fx:id="featuredPrice" styleClass="h1" text="€9" />
                             <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="pill-dark" text="Δες λεπτομέρειες" />
+                            <Label styleClass="pill-primary" text="Δες λεπτομέρειες"><graphic><FontIcon iconLiteral="fas-arrow-right" iconSize="11" /></graphic></Label>
                         </HBox>
                     </VBox>
                <rowConstraints>

@@ -55,7 +55,7 @@
                         <VBox styleClass="details-card" GridPane.columnIndex="0">
                             <HBox alignment="CENTER_LEFT" spacing="12">
                                 <Label fx:id="titleLabel" styleClass="h1" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true" />
-                                <Label fx:id="genreChip" styleClass="chip" text="Κωμωδία" />
+                                <Label fx:id="genreChip" minWidth="-Infinity" styleClass="chip" text="Κωμωδία" />
                             </HBox>
                             <HBox alignment="CENTER_LEFT" spacing="12">
                                 <VBox.margin><Insets top="8" /></VBox.margin>

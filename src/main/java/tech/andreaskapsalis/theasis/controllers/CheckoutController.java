@@ -128,7 +128,7 @@ public class CheckoutController {
             HBox.setHgrow(spacer, Priority.ALWAYS);   // σπρώχνει την τιμή δεξιά
 
             Label priceLabel = new Label("€" + performance.getPrices().get(seat.getZone()));
-            priceLabel.getStyleClass().add("mono");
+            priceLabel.getStyleClass().add("num");
 
             HBox line = new HBox(seatLabel, zoneLabel, spacer, priceLabel);
             line.getStyleClass().addAll("summary-line", "row-divider");

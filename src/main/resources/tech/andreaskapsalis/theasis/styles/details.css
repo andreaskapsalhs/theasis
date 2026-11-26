@@ -3,46 +3,72 @@
 
 .details { -fx-padding: 32; }
 
-.poster { -fx-min-height: 360; -fx-pref-height: 360; -fx-max-height: 360; }
+.poster {
+    -fx-min-height: 360; -fx-pref-height: 360; -fx-max-height: 360;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.16), 24, 0, 0, 8);
+}
 
-/* Οι δύο κάρτες κάτω από την αφίσα */
 .details-card {
     -fx-background-color: white;
-    -fx-border-color: -line-soft;
+    -fx-border-color: -line;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
     -fx-padding: 24;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 6, 0, 0, 1);
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
 
 .details-meta { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
-.details-meta-sep { -fx-text-fill: -faint; }
+.details-meta-sep { -fx-text-fill: -line-strong; }
 
 .step-divider {
     -fx-min-height: 1; -fx-pref-height: 1; -fx-max-height: 1;
     -fx-background-color: -line-soft;
 }
 
-/* Κουμπιά παραστάσεων (επιλέξιμα tiles) */
+/* Κουμπιά παραστάσεων (επιλέξιμα tiles): ίδιο λεξιλόγιο με τις θέσεις και τα tiles πληρωμής.
+   διαθέσιμο: λευκό + e1 · hover: brand περίγραμμα · επιλεγμένο: συμπαγές brand · focus: δαχτυλίδι */
 .showing {
     -fx-max-width: infinity;
     -fx-alignment: center-left;
     -fx-content-display: graphic-only;
-    -fx-background-color: -line, white;
+    -fx-background-color: -line-strong, white;
     -fx-background-insets: 0, 1;
-    -fx-background-radius: 4, 3;
+    -fx-background-radius: 6, 5;
     -fx-padding: 12 16;   /* οριζόντιο padding: ίδιο με το "width - 32" του graphic */
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
-.showing:hover { -fx-background-color: -ink, white; }
-.showing:selected { -fx-background-color: -ink; }
+.showing:hover { -fx-background-color: -brand, -brand-tint; }
+.showing:pressed { -fx-background-color: -brand, -brand-tint-2; }
+.showing:focused {
+    -fx-background-color: -ring, -line-strong, white;
+    -fx-background-insets: -3, 0, 1;
+    -fx-background-radius: 9, 6, 5;
+}
+.showing:focused:hover { -fx-background-color: -ring, -brand, -brand-tint; }
+.showing:selected, .showing:selected:hover {
+    -fx-background-color: -brand;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.24), 10, 0, 0, 3);
+}
+.showing:selected:focused {
+    -fx-background-color: -ring, -brand;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 9, 6;
+}
 .showing-content { -fx-alignment: center-left; }
 .showing-date { -fx-font-family: "Segoe UI Semibold"; }
 .showing-time { -fx-font-size: 0.857em; -fx-text-fill: -muted; }
-.showing-free { -fx-font-size: 0.857em; -fx-text-fill: -subtle; }
+.showing-free { -fx-font-size: 0.857em; -fx-text-fill: -subtle; -fx-graphic-text-gap: 4; }
+/* λίγες θέσεις (το .low το βάζει ο controller) */
+.showing-free.low { -fx-text-fill: -warn; -fx-font-weight: bold; }
+.showing-free.low .ikonli-font-icon { -fx-icon-color: -warn; -fx-icon-size: 11; }
+.showing:selected .showing-free.low .ikonli-font-icon { -fx-icon-color: white; }
 .showing:selected .showing-date { -fx-text-fill: white; }
 .showing:selected .showing-time,
-.showing:selected .showing-free { -fx-text-fill: rgba(255, 255, 255, 0.8); }
+.showing:selected .showing-free { -fx-text-fill: rgba(255, 255, 255, 0.82); }
 
 .zone-table { -fx-border-color: -line-soft; }
 .zone-row {
@@ -51,4 +77,4 @@
     -fx-alignment: center-left;
 }
 .zone-rows { -fx-text-fill: -subtle; }
-.zone-price { -fx-font-family: "Segoe UI Semibold"; }
+.zone-price { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 1.143em; }

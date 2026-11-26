@@ -16,6 +16,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import org.kordamp.ikonli.javafx.FontIcon;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
@@ -105,6 +106,10 @@ public class DetailsController {
             int free = TOTAL_SEATS - showing.getReserved().size();
             Label freeLabel = new Label(free + "/" + TOTAL_SEATS + " διαθέσιμες");
             freeLabel.getStyleClass().add("showing-free");
+            if (free <= TOTAL_SEATS / 4) {
+                freeLabel.getStyleClass().add("low");
+                freeLabel.setGraphic(new FontIcon("fas-exclamation-circle"));
+            }
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, Priority.ALWAYS);

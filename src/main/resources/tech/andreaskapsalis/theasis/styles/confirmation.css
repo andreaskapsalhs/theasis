@@ -3,16 +3,17 @@
 .confirmation { -fx-padding: 32 32 96 32; -fx-spacing: 32; -fx-alignment: center; }
 
 /* ---------- Success ---------- */
-.success { -fx-spacing: 16; -fx-alignment: top-center; }   /* 16: το δαχτυλίδι του badge εξέχει 6, άρα ~12 οπτικό κενό */
-/* = ολοκληρωμένο βήμα του stepper σε μεγάλη κλίμακα: συμπαγές -ink, λευκό check, απαλό δαχτυλίδι */
+.success { -fx-spacing: 16; -fx-alignment: top-center; }
 .success-badge {
     -fx-min-width: 64; -fx-min-height: 64; -fx-max-width: 64; -fx-max-height: 64;
-    -fx-background-color: -ring, -ink;
-    -fx-background-insets: -6, 0;
+    -fx-background-color: -brand-tint-2, -brand;
+    -fx-background-insets: -8, 0;
     -fx-background-radius: 99;
+    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.30), 18, 0, 0, 6);
 }
 .success-badge .ikonli-font-icon { -fx-icon-color: white; -fx-icon-size: 26; }
 .success-note { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
+.success-note .ikonli-font-icon { -fx-icon-color: -brand; }
 
 /* ---------- Booking card ---------- */
 .booking-card { -fx-spacing: 0; -fx-padding: 0; }
@@ -20,6 +21,8 @@
 .booking-thumb {
     -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;
     -fx-min-height: 64; -fx-pref-height: 64; -fx-max-height: 64;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2);
 }
 .booking-info { -fx-spacing: 8; -fx-alignment: center-left; }
 .booking-meta > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
@@ -28,39 +31,48 @@
 .booking-tickets {
     -fx-padding: 24;
     -fx-spacing: 16;
-    -fx-border-color: -line-soft transparent transparent transparent;
+    -fx-background-color: -panel;
+    -fx-border-color: -line-soft transparent -line-soft transparent;
 }
 .count-chip {
-    -fx-background-color: -tint;
+    -fx-background-color: white;
+    -fx-border-color: -line-strong;
     -fx-background-radius: 99;
-    -fx-padding: 4 12;
+    -fx-border-radius: 99;
+    -fx-padding: 2 10;
     -fx-font-size: 0.857em;
+    -fx-font-weight: 500;
     -fx-text-fill: -muted;
 }
 
-/* Εισιτήριο: λευκό tile με σκιά πάνω στο -panel, όπως οι θέσεις στον χάρτη και τα tiles πληρωμής */
 .ticket {
     -fx-padding: 12 16 12 12;
     -fx-spacing: 12;
     -fx-alignment: center-left;
-    -fx-background-color: -line-soft, white;
+    -fx-background-color: -line, white;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 8, 7;
-    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.10), 10, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
 .seat-glyph {
     -fx-min-width: 56; -fx-min-height: 44; -fx-max-width: 56; -fx-max-height: 44;
     -fx-alignment: center;
-    -fx-background-color: -ink;
+    -fx-background-color: -brand;
     -fx-background-radius: 10;
     -fx-text-fill: white;
     -fx-font-size: 1.143em;
     -fx-font-weight: bold;
 }
-.ticket-body { -fx-spacing: 2; -fx-alignment: center-left; }
-.ticket-price { -fx-font-size: 1.143em; -fx-font-family: "Segoe UI Semibold"; }
+.ticket-body {
+    -fx-spacing: 2;
+    -fx-alignment: center-left;
+    -fx-padding: 2 0 2 12;
+    -fx-border-color: transparent transparent transparent -line-strong;
+    -fx-border-style: segments(4, 4);
+    -fx-border-width: 0 0 0 1;
+}
+.ticket-price { -fx-font-size: 1.143em; -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: -ink; }
 
 .booking-total {
     -fx-padding: 16 24;
-    -fx-border-color: -line-soft transparent transparent transparent;
 }

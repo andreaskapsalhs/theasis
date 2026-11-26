@@ -10,9 +10,6 @@
 .checkout-actions { -fx-spacing: 16; -fx-padding: 8 0 0 0; }
 .field { -fx-spacing: 8; }
 
-/* Επιλογή πληρωμής: tiles 72px με το λεξιλόγιο των θέσεων.
-   Λευκό + σκιά = διαθέσιμο, σκούρο περίγραμμα στο hover, συμπαγές -ink = επιλεγμένο.
-   Ο κύκλος του radio κρύβεται: την επιλογή τη δείχνει όλο το tile (μεγαλύτερος στόχος, Fitts). */
 .pay-option {
     -fx-max-width: infinity;
     -fx-min-height: 5.143em;
@@ -27,15 +24,18 @@
     -fx-background-color: -line-strong, white;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 8, 7;
-    -fx-effect: dropshadow(gaussian, rgba(43, 41, 38, 0.10), 10, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
-.pay-option .ikonli-font-icon { -fx-icon-color: -ink; -fx-icon-size: 20; }
-.pay-option:hover { -fx-background-color: -ink, -tint-2; }
+.pay-option .ikonli-font-icon { -fx-icon-color: -muted; -fx-icon-size: 20; }
+.pay-option:hover { -fx-background-color: -brand, -brand-tint; -fx-text-fill: -brand; }
+.pay-option:hover .ikonli-font-icon { -fx-icon-color: -brand; }
+.pay-option:pressed { -fx-background-color: -brand, -brand-tint-2; }
 .pay-option:selected, .pay-option:selected:hover {
-    -fx-background-color: -ink;
+    -fx-background-color: -brand;
     -fx-background-insets: 0;
     -fx-background-radius: 8;
     -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.28), 12, 0, 0, 4);
 }
 .pay-option:selected .ikonli-font-icon { -fx-icon-color: white; }
 .pay-option:focused {
@@ -43,13 +43,14 @@
     -fx-background-insets: -3, 0, 1;
     -fx-background-radius: 11, 8, 7;
 }
-.pay-option:focused:hover { -fx-background-color: -ring, -ink, -tint-2; }
+.pay-option:focused:hover { -fx-background-color: -ring, -brand, -brand-tint; }
 .pay-option:selected:focused {
-    -fx-background-color: -ring, -ink;
+    -fx-background-color: -ring, -brand;
     -fx-background-insets: -3, 0;
     -fx-background-radius: 11, 8;
 }
-.pay-option > .radio, .pay-option:selected > .radio, .pay-option:focused > .radio {
+.pay-option > .radio, .pay-option:selected > .radio, .pay-option:focused > .radio,
+.pay-option:hover > .radio, .pay-option:selected:hover > .radio {
     -fx-padding: 0;
     -fx-background-color: transparent;
     -fx-background-insets: 0;
@@ -62,19 +63,22 @@
 .terms-text > .text { -fx-fill: -ink; }
 .terms-text > .hyperlink {
     -fx-padding: 0;
-    -fx-text-fill: -ink;
+    -fx-text-fill: -brand;
     -fx-underline: true;
     -fx-border-width: 0;
 }
-.terms-text > .hyperlink:visited { -fx-text-fill: -ink; }
+.terms-text > .hyperlink:hover { -fx-text-fill: -brand-hover; }
+.terms-text > .hyperlink:visited { -fx-text-fill: -brand; }
 
 .summary-panel {
     -fx-padding: 24;
-    -fx-border-color: transparent transparent transparent -line;
+    -fx-border-color: transparent transparent transparent -line-soft;
 }
 .summary-thumb {
     -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;
     -fx-min-height: 64; -fx-pref-height: 64; -fx-max-height: 64;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2);
 }
 .summary-info { -fx-spacing: 4; }
 .summary-seats {

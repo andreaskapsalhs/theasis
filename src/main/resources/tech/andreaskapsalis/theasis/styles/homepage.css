@@ -2,9 +2,9 @@
 
 .filters {
     -fx-padding: 24;
-    -fx-border-color: transparent -line transparent transparent;
+    -fx-border-color: transparent -line-soft transparent transparent;
 }
-.price-value { -fx-text-fill: -ink; }
+.price-value { -fx-text-fill: -brand; -fx-font-weight: bold; }
 .ink { -fx-text-fill: -ink; }
 
 .discovery { -fx-padding: 32; -fx-spacing: 24; }
@@ -13,36 +13,59 @@
     -fx-min-height: 256;
     -fx-alignment: center;
     -fx-spacing: 4;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
     -fx-border-color: -line-strong;
     -fx-border-style: dashed;
     -fx-border-radius: 8;
 }
 
-.featured-card { -fx-border-color: -ink; }
 .featured-poster {
     -fx-min-height: 320;
     -fx-pref-height: 320;
     -fx-border-width: 0 1 0 0;
+    -fx-border-color: -line-soft;
     -fx-background-radius: 8 0 0 8;
 }
-.featured-body { -fx-padding: 24; }
-.featured-meta { -fx-text-fill: -muted; }
-.featured-description { -fx-text-fill: -muted; }
-.pill-dark {
-    -fx-background-color: -ink;
-    -fx-background-radius: 4;
-    -fx-padding: 8 12;
-    -fx-font-size: 0.857em;
-    -fx-text-fill: white;
+.featured-body {
+    -fx-padding: 24 28;
+    -fx-background-color: radial-gradient(center 70% 0%, radius 95%, #7A2340 0%, #561428 45%, -brand-deep 100%);
+    -fx-background-radius: 0 8 8 0;
 }
+.featured-body .label { -fx-text-fill: white; }
+.featured-body .featured-meta { -fx-text-fill: -on-dark-muted; }
+.featured-body .featured-description { -fx-text-fill: rgba(255, 255, 255, 0.86); }
+.featured-body .subtle { -fx-text-fill: rgba(255, 255, 255, 0.62); }
+.featured-body .chip-gold { -fx-text-fill: -gold-deep; -fx-border-color: transparent; }
+.pill-primary {
+    -fx-background-color: -brand;
+    -fx-background-radius: 4;
+    -fx-padding: 8 14;
+    -fx-font-size: 0.857em;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: white;
+    -fx-graphic-text-gap: 8;
+    -fx-content-display: right;
+}
+.pill-primary .ikonli-font-icon { -fx-icon-color: white; }
+.featured-body .pill-primary {
+    -fx-background-color: white;
+    -fx-text-fill: -brand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 3);
+}
+.featured-body .pill-primary .ikonli-font-icon { -fx-icon-color: -brand; }
+.featured-card:hover .featured-body .pill-primary { -fx-background-color: -brand-tint; }
 
 #showGrid { -fx-padding: 4 0 0 0; }
 .show-poster {
     -fx-min-height: 112;
     -fx-border-width: 0 0 1 0;
+    -fx-border-color: -line-soft;
     -fx-background-radius: 8 8 0 0;
 }
-.show-body { -fx-padding: 12; -fx-spacing: 4; }
-.show-stats { -fx-padding: 4 0 0 0; -fx-alignment: center-left; }
-/* χώρος για 2 γραμμές τίτλου (2 × line-height), ώστε οι κάρτες να ευθυγραμμίζονται */
+.show-body { -fx-padding: 12 14 14 14; -fx-spacing: 6; }
+.show-stats { -fx-padding: 6 0 0 0; -fx-alignment: center-left; }
+.show-stats .ink { -fx-font-size: 1em; -fx-font-family: "Segoe UI Semibold"; }
+.show-stats .caption .ikonli-font-icon { -fx-icon-color: -brand; }
 .show-body .title { -fx-min-height: 2.714em; -fx-alignment: top-left; }
+.show-card:hover .title { -fx-text-fill: -brand; }
