@@ -176,6 +176,7 @@ public class CheckoutController {
 
     @FXML
     private void onConfirm() {
+        SessionState.getSelectedShowing().reserve(SessionState.getSelectedSeatsBasket());
         SceneManager.showScene("confirmation");
     }
 }
