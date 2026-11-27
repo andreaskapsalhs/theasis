@@ -15,11 +15,8 @@ import java.util.List;
  * (!) Υπήρξε εκτεταμένη χρήση του Claude Opus 5.5.
  */
 public final class ArcGeometry {
-    /**
-     * Η ακτίνα του κύκλου. Όσο πιο μεγάλη τόσο πιο ίσιες οι σειρές, με 1800 οι ακριανές θέσεις
-     * γέρνουν περίπου 10° (όπως στο mockup).
-     */
-    public static final double RADIUS = 1800;
+    // Η ακτίνα του κύκλου, όσο μεγαλύτερη τόσο πιο ίσιες οι σειρές (με 2300 είναι όπως στο mockup)
+    public static final double RADIUS = 2300;
 
     private static final double OUTLINE_CORNER = 16;
 

@@ -8,8 +8,6 @@
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.*?>
 
-<!-- Seat selection: 6x6 map, legend, persona suggestions and summary.
-     Seat states are style classes on .seat: reserved, recommended (+ :selected). -->
 
 <BorderPane prefHeight="1080" prefWidth="1920" styleClass="at-s1" stylesheets="@../styles/common.css, @../styles/seatmap.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="tech.andreaskapsalis.theasis.controllers.SeatMapController">
     <top>
@@ -76,12 +74,16 @@
                         <Label styleClass="row-letter" text="A" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="A1" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="A2"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="A2" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="A3" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="A4" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="A5" />
                             <Region styleClass="aisle" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="A4"></ToggleButton>
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="A5"></ToggleButton>
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="A6" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="7" userData="A7" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="8" userData="A8" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="9" userData="A9" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="10" userData="A10" />
                         </HBox>
                         <Label styleClass="row-letter" text="A" />
                         <Region styleClass="zone-cell" />
@@ -91,12 +93,16 @@
                         <Label styleClass="row-letter" text="B" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="B1" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="B2"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="B2" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="B3" />
-                            <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="B4" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="B5"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="B5" />
+                            <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="B6" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="7" userData="B7" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="8" userData="B8" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="9" userData="B9" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="10" userData="B10" />
                         </HBox>
                         <Label styleClass="row-letter" text="B" />
                         <Region styleClass="zone-cell" />
@@ -107,11 +113,15 @@
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="C1" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="C2" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="C3"></ToggleButton>
-                            <Region styleClass="aisle" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="C3" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="C4" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="C5" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="C6"></ToggleButton>
+                            <Region styleClass="aisle" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="C6" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="7" userData="C7" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="8" userData="C8" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="9" userData="C9" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="10" userData="C10" />
                         </HBox>
                         <Label styleClass="row-letter" text="C" />
                         <Region styleClass="zone-cell" />
@@ -120,13 +130,17 @@
                         <Region styleClass="zone-cell" />
                         <Label styleClass="row-letter" text="D" />
                         <HBox styleClass="seats">
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="D1"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="D1" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="D2" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="D3" />
-                            <Region styleClass="aisle" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="D4"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="D4" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="D5" />
+                            <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="D6" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="7" userData="D7" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="8" userData="D8" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="9" userData="D9" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="10" userData="D10" />
                         </HBox>
                         <Label styleClass="row-letter" text="D" />
                         <Region styleClass="zone-cell" />
@@ -135,13 +149,17 @@
                         <VBox styleClass="zone-cell"><Label styleClass="zone-name" text="Ζώνη Γ" /><Label styleClass="caption, zone-price" text="€9 / θέση" userData="C" /></VBox>
                         <Label styleClass="row-letter" text="E" />
                         <HBox styleClass="seats">
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="E1"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="E1" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="E2" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="E3" />
-                            <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="E4" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="E5"></ToggleButton>
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="E6"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="E5" />
+                            <Region styleClass="aisle" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="E6" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="7" userData="E7" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="8" userData="E8" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="9" userData="E9" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="10" userData="E10" />
                         </HBox>
                         <Label styleClass="row-letter" text="E" />
                         <Region styleClass="zone-cell" />
@@ -151,12 +169,16 @@
                         <Label styleClass="row-letter" text="F" />
                         <HBox styleClass="seats">
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="1" userData="F1" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="F2"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="2" userData="F2" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="3" userData="F3" />
-                            <Region styleClass="aisle" />
-                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="F4"></ToggleButton>
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="4" userData="F4" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="5" userData="F5" />
+                            <Region styleClass="aisle" />
                             <ToggleButton onAction="#onSeatClick" styleClass="seat" text="6" userData="F6" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="7" userData="F7" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="8" userData="F8" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="9" userData="F9" />
+                            <ToggleButton onAction="#onSeatClick" styleClass="seat" text="10" userData="F10" />
                         </HBox>
                         <Label styleClass="row-letter" text="F" />
                         <Region styleClass="zone-cell" />

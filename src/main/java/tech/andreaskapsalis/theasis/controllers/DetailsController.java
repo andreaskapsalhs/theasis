@@ -53,7 +53,7 @@ public class DetailsController {
     @FXML
     private Button continueBtn;
 
-    private static final int TOTAL_SEATS = 36;
+    private static final int TOTAL_SEATS = Data.getSeats().size();
     private Performance selectedPerformance;
 
     @FXML

@@ -104,7 +104,7 @@ public class SeatMapController {
     private final IntegerProperty ticketCount = new SimpleIntegerProperty(1);
 
     // Πόσο εξέχει το πλαίσιο από τις θέσεις. Ίδιο με το -fx-border-insets: -4 του .seat.recommended.
-    // Πρέπει να είναι < μισό κενό ανάμεσα σε θέσεις (14px) και σειρές (16px), αλλιώς τα πλαίσια ακουμπάνε.
+    // Πρέπει να είναι < μισό κενό ανάμεσα σε θέσεις (12px) και σειρές (16px), αλλιώς τα πλαίσια ακουμπάνε.
     private static final double OUTLINE_PADDING = 4;
     // Όσο το -fx-translate του .suggestion-badge.on-seat: το badge εξέχει 8px από τη γωνία της θέσης
     private static final double BADGE_OFFSET = 8;
