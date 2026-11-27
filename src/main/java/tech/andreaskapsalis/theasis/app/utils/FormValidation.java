@@ -49,7 +49,9 @@ public final class FormValidation {
         field.textProperty().addListener((obs, oldText, newText) -> validate(field, error, rule, message));
 
         field.focusedProperty().addListener((obs, wasFocused, isFocused) -> {
-            if (!isFocused) validate(field, error, rule, message);
+            // Τα άδεια πεδία δεν τα τσεκάρουμε εδώ γιατί το error μετακινεί το layout και χάνεται το κλικ
+            // (πχ στους demo λογαριασμούς). Αυτά τα πιάνει το submit
+            if (!isFocused && !field.getText().isEmpty()) validate(field, error, rule, message);
         });
     }
 
