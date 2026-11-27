@@ -27,7 +27,7 @@
 
 .hero-headline {
     -fx-line-spacing: -6px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 16, 0, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(28, 6, 14, 0.40), 16, 0, 0, 2);
 }
 .hero-title {
     -fx-font-family: "Segoe UI";
@@ -39,6 +39,7 @@
 
 .hero .img-ph {
     -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2);
 }
 
 .login-card {
@@ -47,17 +48,15 @@
     -fx-background-radius: 8;
     -fx-border-color: -line;
     -fx-border-radius: 8;
-    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.10), 18, 0, 0, 6);
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 18, 0, 0, 6);
 }
 
 .brand-lg { -fx-graphic-text-gap: 8; }
 .brand-lg .ikonli-font-icon { -fx-icon-color: -brand; }
 
 .demo-box {
-    -fx-background-color: white;
+    -fx-background-color: -panel;
     -fx-background-radius: 8;
-    -fx-border-color: -line;
-    -fx-border-radius: 8;
     -fx-padding: 12;
 }
 .demo-row {
@@ -68,7 +67,7 @@
     -fx-content-display: graphic-only;
     -fx-cursor: hand;
 }
-.demo-row > HBox { -fx-pref-width: 374; }   /* 400 (login-card) − 2 × 12 padding − 2 border */
+.demo-row > HBox { -fx-pref-width: 376; }   /* 400 - 2*12 padding */
 .demo-row .label { -fx-font-size: 0.857em; }
 .demo-row:hover .label, .demo-row:focused .label { -fx-underline: true; -fx-text-fill: -brand; }
 .demo-row:hover .subtle, .demo-row:focused .subtle { -fx-underline: false; }

@@ -1,13 +1,14 @@
-/* ---------- Top: nav (back + centered stepper) and performance band ---------- */
-/* nav + performance band: μία λευκή λωρίδα κάτω από τον header, πάνω στο -canvas */
-.nav-bar { -fx-padding: 12 24; -fx-alignment: center-left; -fx-background-color: white; }
+/* (!) Τα styles αυτού του αρχείου έγιναν με τη βοήθεια του Claude Opus 5.5 (Anthropic) */
+
+/* ---------- Πάνω μπάρα με την παράσταση ---------- */
+.toolbar { -fx-border-color: transparent transparent -line-soft transparent; }
 
 .show-band {
     -fx-padding: 16 24;
     -fx-spacing: 24;
     -fx-alignment: center-left;
     -fx-background-color: white;
-    -fx-border-color: -line-soft transparent -line-soft transparent;
+    -fx-border-color: transparent transparent -line transparent;
 }
 .show-thumb {
     -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;
@@ -82,9 +83,6 @@ VBox.zone-cell { -fx-spacing: 4; }
 .seats { -fx-spacing: 12; -fx-alignment: center-left; }
 .aisle { -fx-min-width: 80; }
 
-/* Θέση: διαθέσιμη = λευκή με περίγραμμα -control-line (3:1 στο φόντο) και e1 ·
-   hover = brand περίγραμμα και brand-tint (προεπισκόπηση της επιλογής) ·
-   επιλεγμένη = συμπαγές brand με χρωματιστή σκιά · κρατημένη = επίπεδη, γραμμοσκιασμένη, χωρίς σκιά. */
 .seat {
     -fx-min-width: 68; -fx-min-height: 52; -fx-max-width: 68; -fx-max-height: 52;
     -fx-padding: 0;
@@ -94,20 +92,19 @@ VBox.zone-cell { -fx-spacing: 4; }
     -fx-font-size: 1.143em;
     -fx-text-fill: -ink;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.12), 8, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
 .seat:hover {
     -fx-background-color: -brand, -brand-tint;
     -fx-background-insets: 0, 2;
     -fx-background-radius: 12, 10;
     -fx-text-fill: -brand;
-    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.20), 12, 0, 0, 4);
 }
 .seat:pressed { -fx-background-color: -brand, -brand-tint-2; }
 .seat:focused {
     -fx-background-color: -ring, -control-line, white;
-    -fx-background-insets: -4, 0, 1.5;
-    -fx-background-radius: 16, 12, 10.5;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 15, 12, 10.5;
 }
 .seat .ikonli-font-icon { -fx-icon-size: 20; }
 
@@ -117,13 +114,13 @@ VBox.zone-cell { -fx-spacing: 4; }
     -fx-background-radius: 12;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.32), 12, 0, 0, 4);
+    -fx-effect: dropshadow(gaussian, rgba(134, 31, 61, 0.28), 12, 0, 0, 4);
 }
 .seat:selected:hover { -fx-background-color: -brand-hover; }
 .seat:selected:focused {
     -fx-background-color: -ring, -brand;
-    -fx-background-insets: -4, 0;
-    -fx-background-radius: 16, 12;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 15, 12;
 }
 .seat:selected .ikonli-font-icon { -fx-icon-color: white; }
 
@@ -241,9 +238,7 @@ VBox.zone-cell { -fx-spacing: 4; }
 .seat-metric .rating-dot.on { -fx-background-color: -ink; }
 .seat-metric .tiny { -fx-padding: 0 0 0 4; }
 
-.sidebar { -fx-border-color: transparent transparent transparent -line-soft; }
-/* Ζώνη εισιτηρίων: ίδιο φόντο με το panel.
-   Το διαχωριστικό μένει, γιατί οι κάρτες κυλούν από κάτω του. */
+.sidebar { -fx-border-color: transparent transparent transparent -line; }
 .ticket-section {
     -fx-spacing: 8;
     -fx-padding: 16 24;
@@ -254,8 +249,8 @@ VBox.zone-cell { -fx-spacing: 4; }
 .suggestions-title { -fx-text-fill: -ink; -fx-graphic-text-gap: 8; }
 .suggestions-title .ikonli-font-icon { -fx-icon-color: -gold; -fx-icon-size: 16; }
 .criteria { -fx-spacing: 4; -fx-alignment: baseline-left; }
-.counter { -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: -line-strong; }
-.counter-btn { -fx-background-color: transparent; -fx-background-radius: 5; -fx-padding: 8; -fx-cursor: hand; }
+.counter { -fx-background-radius: 4; -fx-border-radius: 4; -fx-border-color: -line-strong; }
+.counter-btn { -fx-background-color: transparent; -fx-background-radius: 3; -fx-padding: 8; -fx-cursor: hand; }
 .counter-btn:hover { -fx-background-color: -brand-tint; }
 .counter-btn:pressed { -fx-background-color: -brand-tint-2; }
 .counter-btn:focused { -fx-background-color: -ring; }
@@ -268,8 +263,6 @@ VBox.zone-cell { -fx-spacing: 4; }
     -fx-padding: 16; -fx-spacing: 12;
     -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
-.suggestion:hover { -fx-border-color: -line-strong; }
-/* tags θέσεων: πιο έντονα από απλό κείμενο, ίδιο λεξιλόγιο με chip */
 .seat-tag {
     -fx-background-color: -tint-2;
     -fx-border-color: -line-strong;

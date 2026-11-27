@@ -72,7 +72,7 @@
 
 .summary-panel {
     -fx-padding: 24;
-    -fx-border-color: transparent transparent transparent -line-soft;
+    -fx-border-color: transparent transparent transparent -line;
 }
 .summary-thumb {
     -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;

@@ -14,14 +14,15 @@
         <VBox>
             <fx:include source="header.fxml" />
 
-            <!-- Navigation: just the back link (same pattern as the details screen) -->
-            <HBox styleClass="nav-bar">
-                <Button onAction="#onBack" styleClass="link" text="Πίσω στην επιλογή παρουσίασης">
+            <HBox alignment="CENTER_LEFT" styleClass="toolbar">
+                <Button onAction="#onBack" styleClass="link" text="Πίσω στην παράσταση">
                     <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="14" /></graphic>
                 </Button>
+                <Region HBox.hgrow="ALWAYS" />
+                <fx:include source="stepper.fxml" />
             </HBox>
 
-            <!-- Performance summary: small thumbnail + details on the left, stepper on the right -->
+            <!-- Στοιχεία παράστασης -->
             <HBox styleClass="show-band">
                 <StackPane fx:id="thumbBox" styleClass="img-ph, rounded, show-thumb">
                     <ImageView fx:id="thumbImage" managed="false" preserveRatio="true" />
@@ -49,8 +50,6 @@
                         </Label>
                     </HBox>
                 </VBox>
-                <Region HBox.hgrow="ALWAYS" />
-                <fx:include source="stepper.fxml" />
             </HBox>
         </VBox>
     </top>

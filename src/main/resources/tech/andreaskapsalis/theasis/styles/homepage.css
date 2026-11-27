@@ -2,7 +2,7 @@
 
 .filters {
     -fx-padding: 24;
-    -fx-border-color: transparent -line-soft transparent transparent;
+    -fx-border-color: transparent -line transparent transparent;
 }
 .price-value { -fx-text-fill: -brand; -fx-font-weight: bold; }
 .ink { -fx-text-fill: -ink; }
@@ -34,12 +34,12 @@
     -fx-pref-height: 320;
     -fx-border-width: 0 1 0 0;
     -fx-border-color: -line-soft;
-    -fx-background-radius: 8 0 0 8;
+    -fx-background-radius: 7 0 0 7;
 }
 .featured-body {
     -fx-padding: 24 28;
     -fx-background-color: radial-gradient(center 70% 0%, radius 95%, #7A2340 0%, #561428 45%, -brand-deep 100%);
-    -fx-background-radius: 0 8 8 0;
+    -fx-background-radius: 0 7 7 0;
 }
 .featured-body .label { -fx-text-fill: white; }
 .featured-body .featured-meta { -fx-text-fill: -on-dark-muted; }
@@ -60,7 +60,7 @@
 .featured-body .pill-primary {
     -fx-background-color: white;
     -fx-text-fill: -brand;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(28, 6, 14, 0.30), 10, 0, 0, 3);
 }
 .featured-body .pill-primary .ikonli-font-icon { -fx-icon-color: -brand; }
 .featured-card:hover .featured-body .pill-primary { -fx-background-color: -brand-tint; }
@@ -70,7 +70,7 @@
     -fx-min-height: 112;
     -fx-border-width: 0 0 1 0;
     -fx-border-color: -line-soft;
-    -fx-background-radius: 8 8 0 0;
+    -fx-background-radius: 7 7 0 0;
 }
 .show-body { -fx-padding: 12 14 14 14; -fx-spacing: 6; }
 .show-stats { -fx-padding: 6 0 0 0; -fx-alignment: center-left; }

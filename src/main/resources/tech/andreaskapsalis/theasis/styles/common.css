@@ -16,7 +16,10 @@
         μέσα σε ένα στοιχείο 4–8, μέσα σε ομάδα 12–16, ανάμεσα σε ενότητες / κάρτες 24–32.
         Λωρίδες σε όλο το πλάτος (header, toolbars, panels): padding 24.
         Κεντραρισμένες σελίδες: padding 32.
-    Γωνίες: 4 για controls, 8 για κάρτες / panels / εικόνες.
+    Γωνίες: 4 για controls, tags θέσεων και thumbs (112×64) · 8 για κάρτες / panels / tiles επιλογής
+        (παράσταση, πληρωμή, εισιτήριο) / μεγάλες εικόνες · 12 μόνο για τη θέση (σχήμα καθίσματος) · 99 για pills / chips.
+        Στοιχείο μέσα σε περίγραμμα 1px: γωνία − 1 (π.χ. 8 → 7), ώστε να μην "πατά" πάνω στο περίγραμμα.
+        Focus ring: 3px έξω από το στοιχείο, γωνία + 3.
 
     Γραμματοσειρά: μόνο Segoe UI. Αριθμοί/τιμές: .num (Segoe UI Semibold), όχι monospace.
 
@@ -35,9 +38,11 @@
         Αντιθέσεις σε λευκό: -ink 15:1 · -muted 8:1 · -subtle 5.2:1 (4.9 σε -panel, το ελάχιστο για κείμενο) · -brand 9:1 ·
         -control-line 3.6:1 (όριο πεδίων / θέσεων, WCAG 1.4.11). Το -faint μόνο για disabled / διακοσμητικά.
 
-    ΠΕΡΙΓΡΑΜΜΑΤΑ (από το πιο απαλό στο πιο έντονο)
-        -line-soft  διαχωριστικά μέσα σε επιφάνεια
-        -line       περίγραμμα κάρτας / panel
+    ΠΕΡΙΓΡΑΜΜΑΤΑ (από το πιο απαλό στο πιο έντονο, πάντα 1px· τα 2px μόνο για κατάσταση: focus, πρόταση)
+        -line-soft  διαχωριστικά μέσα σε επιφάνεια (και ανάμεσα σε λωρίδες του ίδιου chrome: header / toolbar)
+                    · περίγραμμα επιφανειών που αιωρούνται (e3 / e4): την ακμή τη δίνει η σκιά
+        -line       περίγραμμα κάρτας / panel σε ηρεμία · όριο panel (sidebar, φίλτρα, σύνοψη)
+                    · κάτω ακμή του chrome, εκεί που συναντά το περιεχόμενο
         -line-strong περίγραμμα control (πεδία, chips)
         -control-line κάτω γραμμή πεδίων και περίγραμμα διαθέσιμης θέσης (Fluent: πιο σκούρα κάτω ακμή)
 
@@ -46,7 +51,13 @@
         e2  hover:     dropshadow(gaussian, rgba(42, 36, 40, 0.14), 18, 0, 0, 6)    κάρτα κάτω από τον δείκτη
         e3  popover:   dropshadow(gaussian, rgba(42, 36, 40, 0.16), 24, 0, 0, 8)    λίστα combo, λεπτομέρειες θέσης
         e4  modal:     dropshadow(gaussian, rgba(42, 36, 40, 0.24), 36, 0.04, 0, 12) popup σφάλματος
-        brand: dropshadow(gaussian, rgba(134, 31, 61, 0.28), 12, 0, 0, 4)           μόνο το βασικό CTA σε hover
+        image:         dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2)      αυτόνομες εικόνες (αφίσα, thumbs, hero)
+        btn-rest:      dropshadow(gaussian, rgba(42, 36, 40, 0.06), 4, 0, 0, 1)      δευτερεύον κουμπί σε ηρεμία
+        brand-rest:    dropshadow(gaussian, rgba(134, 31, 61, 0.18), 6, 0, 0, 2)     βασικό CTA σε ηρεμία
+        brand: dropshadow(gaussian, rgba(134, 31, 61, 0.28), 12, 0, 0, 4)           βασικό CTA σε hover · επιλεγμένο tile
+                                                                                    (θέση, παράσταση, πληρωμή)
+        Tiles επιλογής: e1 σε ηρεμία ΚΑΙ σε hover (το hover φαίνεται μόνο από το χρώμα), brand μόνο όταν επιλεγούν.
+        Σε σκούρο φόντο η σκιά παίρνει την απόχρωση του βελούδου rgba(28, 6, 14, …), όχι καθαρό μαύρο.
 */
 
 /* Μεταβλητές για χρώματα, σετάρισμα default font, font size, και bg color */
@@ -215,9 +226,10 @@
 }
 
 .toolbar {
+    -fx-min-height: 50;
     -fx-padding: 12 24;
     -fx-background-color: white;
-    -fx-border-color: transparent transparent -line-soft transparent;
+    -fx-border-color: transparent transparent -line transparent;
 }
 
 .scroll-pane, .scroll-pane > .viewport {
@@ -777,6 +789,10 @@
     -fx-alignment: center-left;
     -fx-background-color: white;
     -fx-border-color: transparent transparent -line-soft transparent;
+}
+
+.with-search .app-header {
+    -fx-border-color: transparent transparent -line transparent;
 }
 
 .brand {

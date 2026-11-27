@@ -22,18 +22,20 @@
 
 <BorderPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/details.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
     <top>
-        <fx:include source="header.fxml" />
+        <VBox>
+            <fx:include source="header.fxml" />
+            <HBox alignment="CENTER_LEFT" styleClass="toolbar">
+                <Button onAction="#onBack" styleClass="link" text="Πίσω στις παραστάσεις">
+                    <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="14" /></graphic>
+                </Button>
+            </HBox>
+        </VBox>
     </top>
 
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
             <VBox alignment="TOP_CENTER" styleClass="details">
                 <VBox maxWidth="1440">
-                    <Button onAction="#onBack" styleClass="link" text="Πίσω στις παραστάσεις">
-                        <graphic><FontIcon iconLiteral="fas-arrow-left" iconSize="14" /></graphic>
-                        <VBox.margin><Insets bottom="16" /></VBox.margin>
-                    </Button>
-
                     <!-- Poster -->
                     <StackPane fx:id="posterBox" styleClass="img-ph, rounded-lg, poster">
                         <Region styleClass="img-ph-cross" />
