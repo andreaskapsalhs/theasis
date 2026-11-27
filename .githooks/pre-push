@@ -1,0 +1,9 @@
+#!/bin/sh
+# Δεν αφήνει push αν ο κώδικας δεν είναι formatted
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! ./mvnw -q spotless:check; then
+    echo "pre-push: format check failed, run ./mvnw spotless:apply and commit again" >&2
+    exit 1
+fi

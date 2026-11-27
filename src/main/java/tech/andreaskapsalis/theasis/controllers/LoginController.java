@@ -1,8 +1,8 @@
 package tech.andreaskapsalis.theasis.controllers;
 
 import javafx.event.ActionEvent;
-import javafx.geometry.Rectangle2D;
 import javafx.fxml.FXML;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -13,7 +13,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 import tech.andreaskapsalis.theasis.app.SceneManager;
-import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.Config;
 import tech.andreaskapsalis.theasis.app.utils.FormValidation;
 import tech.andreaskapsalis.theasis.app.SessionState;
@@ -25,15 +24,29 @@ public class LoginController {
     private static final String EMAIL_ERROR_MESSAGE = "Μη έγκυρο email!";
     private static final String PASSWORD_ERROR_MESSAGE = "Ο κωδικός θέλει 8+ χαρακτήρες, πεζό, κεφαλαίο και αριθμό!";
 
-    @FXML private TextField emailField;
-    @FXML private PasswordField passwordField;
-    @FXML private Label emailError;
-    @FXML private Label passwordError;
-    @FXML private HBox formError;
-    @FXML private Label formErrorLabel;
+    @FXML
+    private TextField emailField;
 
-    @FXML private StackPane heroFrame;
-    @FXML private ImageView heroImage;
+    @FXML
+    private PasswordField passwordField;
+
+    @FXML
+    private Label emailError;
+
+    @FXML
+    private Label passwordError;
+
+    @FXML
+    private HBox formError;
+
+    @FXML
+    private Label formErrorLabel;
+
+    @FXML
+    private StackPane heroFrame;
+
+    @FXML
+    private ImageView heroImage;
 
     @FXML
     private void initialize() {
@@ -51,7 +64,8 @@ public class LoginController {
         heroFrame.setClip(clip);
 
         FormValidation.attachValidation(emailField, emailError, FormValidation::validateEmail, EMAIL_ERROR_MESSAGE);
-        FormValidation.attachValidation(passwordField, passwordError, FormValidation::validatePassword, PASSWORD_ERROR_MESSAGE);
+        FormValidation.attachValidation(
+                passwordField, passwordError, FormValidation::validatePassword, PASSWORD_ERROR_MESSAGE);
     }
 
     private void updateHeroViewport() {
@@ -64,10 +78,12 @@ public class LoginController {
         double frameRatio = w / h;
         double vw;
         double vh;
-        if (iw / ih > frameRatio) {      // image is wider than the frame: crop left/right
+        // πιο φαρδιά εικόνα τότε κόβουμε αριστερά-δεξιά
+        // πιο ψηλή εικόνα τότε κόβουμε πάνω-κάτω
+        if (iw / ih > frameRatio) {
             vh = ih;
             vw = ih * frameRatio;
-        } else {                          // image is taller than the frame: crop top/bottom
+        } else {
             vw = iw;
             vh = iw / frameRatio;
         }
@@ -79,8 +95,10 @@ public class LoginController {
         String inputMail = emailField.getText().trim();
         String inputPassword = passwordField.getText();
 
-        boolean isEmailValid = FormValidation.validate(emailField, emailError, FormValidation::validateEmail, EMAIL_ERROR_MESSAGE);
-        boolean isPasswordValid = FormValidation.validate(passwordField, passwordError, FormValidation::validatePassword, PASSWORD_ERROR_MESSAGE);
+        boolean isEmailValid =
+                FormValidation.validate(emailField, emailError, FormValidation::validateEmail, EMAIL_ERROR_MESSAGE);
+        boolean isPasswordValid = FormValidation.validate(
+                passwordField, passwordError, FormValidation::validatePassword, PASSWORD_ERROR_MESSAGE);
 
         Utils.hideNode(formError);
 

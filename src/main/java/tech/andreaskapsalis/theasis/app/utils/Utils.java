@@ -29,8 +29,6 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-import java.io.InputStream;
-
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Utils {
     private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
@@ -57,8 +55,8 @@ public final class Utils {
             box.setClip(clip);
             double iw = image.getWidth();
             double ih = image.getHeight();
-            double scale = Math.max(w / iw, h / ih);       // cover: να καλύπτει και τις δύο διαστάσεις
-            double vw = w / scale;                          // ορατό τμήμα της εικόνας (σε pixel εικόνας)
+            double scale = Math.max(w / iw, h / ih);
+            double vw = w / scale;
             double vh = h / scale;
             view.setViewport(new Rectangle2D((iw - vw) / 2, (ih - vh) / 2, vw, vh));
             view.setFitWidth(w);
@@ -117,8 +115,10 @@ public final class Utils {
 
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
-        scene.getStylesheets().add(Utils.class
-                .getResource("/tech/andreaskapsalis/theasis/styles/common.css").toExternalForm());
+        scene.getStylesheets()
+                .add(Utils.class
+                        .getResource("/tech/andreaskapsalis/theasis/styles/common.css")
+                        .toExternalForm());
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ESCAPE) stage.close();
         });
@@ -129,13 +129,11 @@ public final class Utils {
             stage.setY(owner.getY() + (owner.getHeight() - stage.getHeight()) / 2);
         });
 
-        // blur στο πίσω screen όσο είναι ανοιχτό το popup (επαναφέρεται όταν κλείσει)
-        Node backdrop = owner != null && owner.getScene() != null ? owner.getScene().getRoot() : null;
-        Effect previousEffect = backdrop != null ? backdrop.getEffect() : null;
-        if (backdrop != null) backdrop.setEffect(new GaussianBlur(25));
-        stage.setOnHidden(e -> {
-            if (backdrop != null) backdrop.setEffect(previousEffect);
-        });
+        // blur στο από πίσω screen όσο είναι ανοιχτό το popup
+        Node backdrop = owner.getScene().getRoot();
+        Effect previousEffect = backdrop.getEffect();
+        backdrop.setEffect(new GaussianBlur(25));
+        stage.setOnHidden(e -> backdrop.setEffect(previousEffect));
 
         stage.showAndWait();
     }

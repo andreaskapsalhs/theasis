@@ -1,5 +1,6 @@
 package tech.andreaskapsalis.theasis.controllers;
 
+import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -25,29 +26,37 @@ import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.Zone;
 
-import java.util.List;
-
 public class DetailsController {
     @FXML
     private StackPane posterBox;
+
     @FXML
     private ImageView posterImage;
+
     @FXML
     private Label genreChip;
+
     @FXML
     private Label titleLabel;
+
     @FXML
     private Label venueLabel;
+
     @FXML
     private Label durationLabel;
+
     @FXML
     private Label descriptionLabel;
+
     @FXML
     private ToggleGroup showingGroup;
+
     @FXML
     private GridPane showingGrid;
+
     @FXML
     private VBox zoneTable;
+
     @FXML
     private Button continueBtn;
 
@@ -58,8 +67,7 @@ public class DetailsController {
     private void initialize() {
         selectedPerformance = SessionState.getSelectedPerformance();
 
-        Image thumbnail = Utils.loadThumbnail(SessionState.getSelectedPerformance().getId());
-        if (thumbnail != null) setPosterImage(posterBox, posterImage, thumbnail);
+        setPosterImage(posterBox, posterImage, Utils.loadThumbnail(selectedPerformance.getId()));
         titleLabel.setText(selectedPerformance.getTitle());
         venueLabel.setText(selectedPerformance.getVenue());
         durationLabel.setText(selectedPerformance.getDuration());
@@ -70,7 +78,7 @@ public class DetailsController {
         fillShowingsTable(selectedPerformance);
 
         showingGroup.selectedToggleProperty().addListener((obs, oldV, newV) -> {
-            if (newV == null) {   // το ίδιο κουμπί πατήθηκε ξανά (αποεπιλογή)
+            if (newV == null) { // το ίδιο κουμπί πατήθηκε ξανά (αποεπιλογή)
                 SessionState.setSelectedShowing(null);
                 return;
             }
@@ -83,9 +91,7 @@ public class DetailsController {
             }
         });
 
-        continueBtn.disableProperty().bind(
-                showingGroup.selectedToggleProperty().isNull()
-        );
+        continueBtn.disableProperty().bind(showingGroup.selectedToggleProperty().isNull());
     }
 
     private void fillShowingsTable(Performance performance) {
@@ -123,7 +129,7 @@ public class DetailsController {
             // -32 λόγω του padding του κουμπιού (16 αριστερά και 16 δεξιά)
             button.widthProperty().addListener((obs, oldW, newW) -> content.setPrefWidth(newW.doubleValue() - 32));
 
-            showingGrid.add(button, i % 2, i / 2);   // 2 στήλες
+            showingGrid.add(button, i % 2, i / 2); // 2 στήλες
         }
     }
 
@@ -153,7 +159,7 @@ public class DetailsController {
 
     private static void setPosterImage(StackPane box, ImageView view, Image image) {
         view.setEffect(new InnerShadow(BlurType.GAUSSIAN, Color.rgb(0, 0, 0, 0.45), 24, 0, 0, 0));
-        Utils.fitCover(box, view, image, 8);               // ίδιο radius με το .rounded-lg (8)
+        Utils.fitCover(box, view, image, 8);
     }
 
     @FXML

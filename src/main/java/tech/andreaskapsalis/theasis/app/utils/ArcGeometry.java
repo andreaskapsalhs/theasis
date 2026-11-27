@@ -1,7 +1,6 @@
 package tech.andreaskapsalis.theasis.app.utils;
 
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
+import java.util.List;
 import javafx.geometry.Point2D;
 import javafx.scene.shape.ArcTo;
 import javafx.scene.shape.ClosePath;
@@ -9,8 +8,8 @@ import javafx.scene.shape.LineTo;
 import javafx.scene.shape.MoveTo;
 import javafx.scene.shape.Path;
 import javafx.scene.shape.QuadCurveTo;
-
-import java.util.List;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * Τα μαθηματικά για το seatmap.
@@ -33,7 +32,7 @@ public final class ArcGeometry {
     }
 
     public static Point2D centerFor(Point2D seatCenter, double axis) {
-        double straightY = seatCenter.getY() + lift(seatCenter.getX() - axis);   // εκεί που θα ήταν σε ίσια σειρά
+        double straightY = seatCenter.getY() + lift(seatCenter.getX() - axis);
         return new Point2D(axis, straightY - RADIUS);
     }
 
@@ -54,7 +53,7 @@ public final class ArcGeometry {
 
     public record Span(double fromAngle, double toAngle, double inner, double outer) {
         public Span grow(double padding) {
-            double angle = padding / ((inner + outer) / 2);   // τα px σε γωνία
+            double angle = padding / ((inner + outer) / 2);
             return new Span(fromAngle - angle, toAngle + angle, inner - padding, outer + padding);
         }
     }
@@ -78,7 +77,7 @@ public final class ArcGeometry {
         double from = span.fromAngle(), to = span.toAngle();
         double inner = span.inner(), outer = span.outer();
         double corner = OUTLINE_CORNER;
-        double outerCorner = corner / outer, innerCorner = corner / inner;   // η στρογγυλάδα σε γωνία
+        double outerCorner = corner / outer, innerCorner = corner / inner;
 
         Point2D start = pointAt(center, from + outerCorner, outer);
         Path path = new Path(new MoveTo(start.getX(), start.getY()));

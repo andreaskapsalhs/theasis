@@ -1,0 +1,9 @@
+# LF everywhere, regardless of core.autocrlf
+* text=auto eol=lf
+
+# Windows batch scripts need CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.jar binary

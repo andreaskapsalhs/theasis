@@ -1,10 +1,9 @@
 package tech.andreaskapsalis.theasis.data;
 
-import lombok.Getter;
-import lombok.Setter;
-
 import java.util.List;
 import java.util.Map;
+import lombok.Getter;
+import lombok.Setter;
 
 @Getter
 @Setter
@@ -21,8 +20,6 @@ public class Performance {
     private List<Showing> showings;
 
     public int getTotalTicketsPrice(List<Seat> seats) {
-        return seats.stream()
-                .mapToInt(seat -> prices.get(seat.getZone()))
-                .sum();
+        return seats.stream().mapToInt(seat -> prices.get(seat.getZone())).sum();
     }
 }

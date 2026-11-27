@@ -1,12 +1,11 @@
 package tech.andreaskapsalis.theasis.app;
 
+import java.util.*;
+import java.util.stream.Collectors;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Seat;
-
-import java.util.*;
-import java.util.stream.Collectors;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class SeatSuggester {
@@ -23,16 +22,14 @@ public class SeatSuggester {
      * @param visibilityWeight Πόσο μετράει η ορατότητα από το 0.0 έως το 1.0
      * @param comfortWeight    Πόσο μετράει η άνεση από το 0.0 έως το 1.0
      */
-    public record SuggestionRules(String name, boolean isTogetherOnly, double priceWeight, double visibilityWeight,
-                                  double comfortWeight) {
-    }
+    public record SuggestionRules(
+            String name, boolean isTogetherOnly, double priceWeight, double visibilityWeight, double comfortWeight) {}
 
     /**
      * @param name      Το όνομα του κανόνα που θέλουμε
      * @param seatsList Οι προτεινόμενες θέσεις
      */
-    public record Suggestion(String name, List<Seat> seatsList) {
-    }
+    public record Suggestion(String name, List<Seat> seatsList) {}
 
     private static final List<SuggestionRules> PREMIUM_RULES = List.of(
             new SuggestionRules("topTogether", true, 0.1, 0.5, 0.4),
@@ -46,10 +43,10 @@ public class SeatSuggester {
 
     private static final Map<String, List<SuggestionRules>> RULES_MAP = Map.of(
             "premium", PREMIUM_RULES,
-            "budget", BUDGET_RULES
-    );
+            "budget", BUDGET_RULES);
 
-    public static List<Suggestion> suggest(String persona, int ticketNum, List<Seat> seatsList, Map<String, Integer> zonePrices) {
+    public static List<Suggestion> suggest(
+            String persona, int ticketNum, List<Seat> seatsList, Map<String, Integer> zonePrices) {
         List<String> reservedSeatIds = SessionState.getSelectedShowing().getReserved();
         List<Seat> availableSeats = seatsList.stream()
                 .filter(seat -> !reservedSeatIds.contains(seat.getId()))
@@ -106,20 +103,17 @@ public class SeatSuggester {
 
     private static double groupScore(List<Seat> group, SuggestionRules rules, Map<String, Integer> zonePrices) {
         double total = 0;
-        for (Seat seat : group)
-            total += calculateScore(seat, rules, zonePrices);
+        for (Seat seat : group) total += calculateScore(seat, rules, zonePrices);
         return total;
     }
 
-    private static List<Seat> findBestAnywhere(List<Seat> availableSeats, int ticketNum, SuggestionRules rules, Map<String, Integer> zonePrices) {
+    private static List<Seat> findBestAnywhere(
+            List<Seat> availableSeats, int ticketNum, SuggestionRules rules, Map<String, Integer> zonePrices) {
         if (availableSeats.size() < ticketNum) return List.of();
 
         List<Seat> sortedByScore = new ArrayList<>(availableSeats);
-        sortedByScore.sort(
-                Comparator
-                        .comparingDouble((Seat seat) -> calculateScore(seat, rules, zonePrices))
-                        .reversed()
-        );
+        sortedByScore.sort(Comparator.comparingDouble((Seat seat) -> calculateScore(seat, rules, zonePrices))
+                .reversed());
 
         List<Seat> bestSeats = new ArrayList<>(sortedByScore.subList(0, ticketNum));
         bestSeats.sort(Comparator.comparing(Seat::getId));
@@ -153,7 +147,8 @@ public class SeatSuggester {
 
         char frontRow = front.get(0).getRow().charAt(0);
         char backRow = back.get(0).getRow().charAt(0);
-        return backRow - frontRow == 1 && front.get(0).getNumber() == back.get(0).getNumber();
+        return backRow - frontRow == 1
+                && front.get(0).getNumber() == back.get(0).getNumber();
     }
 
     public static List<Seat> sortedByRowAndNumber(List<Seat> seats) {
@@ -166,8 +161,7 @@ public class SeatSuggester {
         List<List<Seat>> groups = new ArrayList<>();
 
         Map<String, Seat> seatAt = new HashMap<>();
-        for (Seat seat : availableSeats)
-            seatAt.put(seat.getRow() + seat.getNumber(), seat);
+        for (Seat seat : availableSeats) seatAt.put(seat.getRow() + seat.getNumber(), seat);
 
         for (Seat start : availableSeats) {
             List<Seat> line = lineFrom(seatAt, start.getRow(), start.getNumber(), ticketNum);
@@ -199,7 +193,8 @@ public class SeatSuggester {
         return line;
     }
 
-    private static List<Seat> findBestTogether(List<Seat> availableSeats, int ticketNum, SuggestionRules rules, Map<String, Integer> zonePrices) {
+    private static List<Seat> findBestTogether(
+            List<Seat> availableSeats, int ticketNum, SuggestionRules rules, Map<String, Integer> zonePrices) {
         List<Seat> bestGroup = List.of();
         double bestScore = -1;
 

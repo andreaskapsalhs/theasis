@@ -1,5 +1,6 @@
 package tech.andreaskapsalis.theasis.controllers;
 
+import java.util.List;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -8,7 +9,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -17,16 +17,14 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import tech.andreaskapsalis.theasis.app.SceneManager;
-import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.FormValidation;
+import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Seat;
 import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.User;
-
-import java.util.List;
 
 public class CheckoutController {
     private static final String NAME_ERROR_MESSAGE = "Γράψε όνομα και επώνυμο.";
@@ -36,31 +34,80 @@ public class CheckoutController {
     private static final String EXPIRY_ERROR_MESSAGE = "Μορφή ΜΜ/ΕΕ.";
     private static final String CVV_ERROR_MESSAGE = "3 ψηφία.";
 
-    @FXML private TextField nameField;
-    @FXML private Label nameError;
-    @FXML private TextField emailField;
-    @FXML private Label emailError;
-    @FXML private TextField phoneField;
-    @FXML private Label phoneError;
-    @FXML private ToggleGroup paymentGroup;
-    @FXML private RadioButton cardRadio;
-    @FXML private GridPane cardFields;
-    @FXML private TextField cardField;
-    @FXML private Label cardError;
-    @FXML private TextField expField;
-    @FXML private Label expError;
-    @FXML private TextField cvvField;
-    @FXML private Label cvvError;
-    @FXML private CheckBox termsBox;
-    @FXML private Label termsError;
-    @FXML private StackPane thumbBox;
-    @FXML private ImageView thumbImage;
-    @FXML private Label summaryTitle;
-    @FXML private Label summaryDate;
-    @FXML private Label summaryVenue;
-    @FXML private VBox summarySeats;
-    @FXML private Label totalLabel;
-    @FXML private Button confirmButton;
+    @FXML
+    private TextField nameField;
+
+    @FXML
+    private Label nameError;
+
+    @FXML
+    private TextField emailField;
+
+    @FXML
+    private Label emailError;
+
+    @FXML
+    private TextField phoneField;
+
+    @FXML
+    private Label phoneError;
+
+    @FXML
+    private ToggleGroup paymentGroup;
+
+    @FXML
+    private RadioButton cardRadio;
+
+    @FXML
+    private GridPane cardFields;
+
+    @FXML
+    private TextField cardField;
+
+    @FXML
+    private Label cardError;
+
+    @FXML
+    private TextField expField;
+
+    @FXML
+    private Label expError;
+
+    @FXML
+    private TextField cvvField;
+
+    @FXML
+    private Label cvvError;
+
+    @FXML
+    private CheckBox termsBox;
+
+    @FXML
+    private Label termsError;
+
+    @FXML
+    private StackPane thumbBox;
+
+    @FXML
+    private ImageView thumbImage;
+
+    @FXML
+    private Label summaryTitle;
+
+    @FXML
+    private Label summaryDate;
+
+    @FXML
+    private Label summaryVenue;
+
+    @FXML
+    private VBox summarySeats;
+
+    @FXML
+    private Label totalLabel;
+
+    @FXML
+    private Button confirmButton;
 
     @FXML
     private void initialize() {
@@ -70,7 +117,7 @@ public class CheckoutController {
 
         nameField.setText(user.getName());
         emailField.setText(user.getEmail());
-        if(user.getPhone() != null) phoneField.setText(user.getPhone());
+        if (user.getPhone() != null) phoneField.setText(user.getPhone());
 
         summaryTitle.setText(performance.getTitle());
         summaryDate.setText(showing.getDate());
@@ -78,8 +125,7 @@ public class CheckoutController {
         renderSummarySeats();
         totalLabel.setText("€" + performance.getTotalTicketsPrice(SessionState.getSelectedSeatsBasket()));
 
-        Image thumbnail = Utils.loadThumbnail(performance.getId());
-        if (thumbnail != null) Utils.fitCover(thumbBox, thumbImage, thumbnail, 4);   // ίδιο radius με το .rounded (4)
+        Utils.fitCover(thumbBox, thumbImage, Utils.loadThumbnail(performance.getId()), 4);
 
         paymentGroup.selectedToggleProperty().addListener((obs, oldV, newV) -> {
             if (newV == null) return;
@@ -87,8 +133,10 @@ public class CheckoutController {
             String newText = ((RadioButton) newV).getText();
             String oldText = ((RadioButton) oldV).getText();
 
-            if(newText.equalsIgnoreCase("paypal") || newText.equalsIgnoreCase("πληρωμή στο ταμείο")) Utils.hideNode(cardFields);
-            else if (newText.equalsIgnoreCase("κάρτα") && !oldText.equalsIgnoreCase("κάρτα")) Utils.showNode(cardFields);
+            if (newText.equalsIgnoreCase("paypal") || newText.equalsIgnoreCase("πληρωμή στο ταμείο"))
+                Utils.hideNode(cardFields);
+            else if (newText.equalsIgnoreCase("κάρτα") && !oldText.equalsIgnoreCase("κάρτα"))
+                Utils.showNode(cardFields);
         });
 
         // η phoneField δέχεται μόνο ψηφία και έως 10
@@ -99,33 +147,41 @@ public class CheckoutController {
 
         FormValidation.attachValidation(nameField, nameError, FormValidation::validateName, NAME_ERROR_MESSAGE);
         FormValidation.attachValidation(emailField, emailError, FormValidation::validateEmail, EMAIL_ERROR_MESSAGE);
-        FormValidation.attachValidation(phoneField, phoneError, FormValidation::validatePhoneNumber, PHONE_ERROR_MESSAGE);
+        FormValidation.attachValidation(
+                phoneField, phoneError, FormValidation::validatePhoneNumber, PHONE_ERROR_MESSAGE);
         FormValidation.attachValidation(cardField, cardError, FormValidation::validateCardNumber, CARD_ERROR_MESSAGE);
         FormValidation.attachValidation(expField, expError, FormValidation::validateExpiryDate, EXPIRY_ERROR_MESSAGE);
         FormValidation.attachValidation(cvvField, cvvError, FormValidation::validateCvv, CVV_ERROR_MESSAGE);
 
         termsBox.selectedProperty().addListener((obs, wasSelected, isSelected) -> validateTerms());
 
-        confirmButton.disableProperty().bind(Bindings.createBooleanBinding(() -> !isFormValid(),
-                nameField.textProperty(), emailField.textProperty(), phoneField.textProperty(),
-                cardField.textProperty(), expField.textProperty(), cvvField.textProperty(),
-                cardRadio.selectedProperty(), termsBox.selectedProperty()));
+        confirmButton
+                .disableProperty()
+                .bind(Bindings.createBooleanBinding(
+                        () -> !isFormValid(),
+                        nameField.textProperty(),
+                        emailField.textProperty(),
+                        phoneField.textProperty(),
+                        cardField.textProperty(),
+                        expField.textProperty(),
+                        cvvField.textProperty(),
+                        cardRadio.selectedProperty(),
+                        termsBox.selectedProperty()));
     }
 
-    // μια γραμμή ανά επιλεγμένη θέση: "Θέση E2 · Ζώνη Γ ........ €9"
     private void renderSummarySeats() {
         Performance performance = SessionState.getSelectedPerformance();
         List<Seat> seats = SessionState.getSelectedSeatsBasket();
 
-        summarySeats.getChildren().clear();   // φεύγουν οι placeholder γραμμές του FXML
+        summarySeats.getChildren().clear();
         for (Seat seat : seats) {
             Label seatLabel = new Label("Θέση " + seat.getId());
 
-            Label zoneLabel = new Label(" · " + Data.getZoneName(seat.getZone()));
+            Label zoneLabel = new Label(" - " + Data.getZoneName(seat.getZone()));
             zoneLabel.getStyleClass().addAll("meta", "subtle");
 
             Region spacer = new Region();
-            HBox.setHgrow(spacer, Priority.ALWAYS);   // σπρώχνει την τιμή δεξιά
+            HBox.setHgrow(spacer, Priority.ALWAYS);
 
             Label priceLabel = new Label("€" + performance.getPrices().get(seat.getZone()));
             priceLabel.getStyleClass().add("num");
@@ -135,15 +191,15 @@ public class CheckoutController {
             summarySeats.getChildren().add(line);
         }
 
-        // η τελευταία γραμμή δεν έχει διαχωριστικό
-        if (!seats.isEmpty()) summarySeats.getChildren().get(seats.size() - 1).getStyleClass().add("last");
+        if (!seats.isEmpty())
+            summarySeats.getChildren().get(seats.size() - 1).getStyleClass().add("last");
     }
 
     private boolean isFormValid() {
         boolean isCardValid = !cardRadio.isSelected()
                 || FormValidation.validateCardNumber(cardField.getText().trim())
-                && FormValidation.validateExpiryDate(expField.getText().trim())
-                && FormValidation.validateCvv(cvvField.getText().trim());
+                        && FormValidation.validateExpiryDate(expField.getText().trim())
+                        && FormValidation.validateCvv(cvvField.getText().trim());
 
         return FormValidation.validateName(nameField.getText().trim())
                 && FormValidation.validateEmail(emailField.getText().trim())

@@ -5,8 +5,6 @@ import javafx.stage.Stage;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.User;
 
-import java.util.Objects;
-
 public class Homepage extends javafx.application.Application {
     private static final String ICON = "/tech/andreaskapsalis/theasis/images/utils/icon.png";
 

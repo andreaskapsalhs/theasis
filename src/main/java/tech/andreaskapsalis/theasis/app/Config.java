@@ -1,14 +1,13 @@
 package tech.andreaskapsalis.theasis.app;
 
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * Απλά preferences που αποθηκεύονται μόνο στο resources/data/config.properties.
@@ -17,7 +16,8 @@ import java.util.Properties;
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Config {
-    private static final Path FILE_PATH = Path.of("src/main/resources/tech/andreaskapsalis/theasis/data/config.properties");
+    private static final Path FILE_PATH =
+            Path.of("src/main/resources/tech/andreaskapsalis/theasis/data/config.properties");
     private static final Properties properties = new Properties();
 
     static {
@@ -37,13 +37,13 @@ public final class Config {
     }
 
     // TODO: ΟΤΑΝ ΚΑΝΩ IMPLEMENT TA THEMES (!)
-//    public static String getTheme() {
-//        return properties.getProperty("theme", "light");
-//    }
+    //    public static String getTheme() {
+    //        return properties.getProperty("theme", "light");
+    //    }
 
-//    public static void setTheme(String theme) {
-//        set("theme", theme);
-//    }
+    //    public static void setTheme(String theme) {
+    //        set("theme", theme);
+    //    }
 
     private static void set(String key, String value) {
         if (value == null) properties.remove(key);

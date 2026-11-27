@@ -1,16 +1,14 @@
 package tech.andreaskapsalis.theasis.app;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.URL;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.net.URL;
-import java.util.Objects;
 
 /**
  * Στατική κλάση για να αλλάζουμε scenes.
@@ -27,11 +25,7 @@ public final class SceneManager {
 
     private static Parent loadScene(String view) {
         try {
-            URL fxml = Objects.requireNonNull(
-                    SceneManager.class.getResource(BASE_DIR + "views/" + view + ".fxml"),
-                    view
-            );
-
+            URL fxml = SceneManager.class.getResource(BASE_DIR + "views/" + view + ".fxml");
             return FXMLLoader.load(fxml);
         } catch (IOException e) {
             throw new UncheckedIOException(e);

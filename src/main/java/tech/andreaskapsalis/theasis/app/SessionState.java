@@ -1,28 +1,34 @@
 package tech.andreaskapsalis.theasis.app;
 
+import java.util.List;
 import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Seat;
 import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.User;
 
-import java.util.List;
-
 /**
  * Στατική κλάση που κρατά δεδομένα (state) ανά τις διεπαφές/οθόνες
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class SessionState {
-    @Getter @Setter
+    @Getter
+    @Setter
     private static User currentUser;
-    @Getter @Setter
+
+    @Getter
+    @Setter
     private static Performance selectedPerformance;
-    @Getter @Setter
+
+    @Getter
+    @Setter
     private static Showing selectedShowing;
-    @Getter @Setter
+
+    @Getter
+    @Setter
     private static List<Seat> selectedSeatsBasket;
 
     public static void login(User user) {

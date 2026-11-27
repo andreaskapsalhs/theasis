@@ -1,20 +1,23 @@
 package tech.andreaskapsalis.theasis.controllers;
 
+import java.text.Normalizer;
+import java.util.*;
+import java.util.function.Predicate;
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.effect.BlurType;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.*;
 import org.kordamp.ikonli.javafx.FontIcon;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.SessionState;
@@ -22,46 +25,56 @@ import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 
-import java.text.Normalizer;
-import java.util.*;
-import java.util.function.Predicate;
-
 public class HomepageController {
     @FXML
     private ComboBox<String> genreBox;
+
     @FXML
     private Slider priceSlider;
+
     @FXML
     private Label priceLabel;
+
     @FXML
     private Label greetingLabel;
+
     @FXML
     private VBox emptyState;
+
     @FXML
     private FlowPane emptyCriteria;
+
     @FXML
     private GridPane featuredCard;
+
     @FXML
     private StackPane featuredPoster;
+
     @FXML
     private Label featuredTitle;
+
     @FXML
     private Label featuredMeta;
+
     @FXML
     private Label featuredDescription;
+
     @FXML
     private Label featuredPrice;
+
     @FXML
     private GridPane showGrid;
+
     @FXML
     private Label maxPriceLabel;
+
     @FXML
     private Label minPriceLabel;
 
     @FXML
     private HeaderController headerController;
 
-    private static final Map<String, Image> THUMBNAILS = new HashMap<>();   // για να μη διαβάζονται ξανά από τον δίσκο
+    private static final Map<String, Image> THUMBNAILS = new HashMap<>();
 
     // Ό,τι δείχνουν τώρα η featured κάρτα και το grid
     private List<Performance> shownList;
@@ -77,7 +90,8 @@ public class HomepageController {
         // Διώχνουμε τα default placeholders απ'το FXML
         showGrid.getChildren().clear();
 
-        String greetingName = SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
+        String greetingName =
+                SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
         greetingLabel.setText("Γειά σου, " + greetingName + "!");
 
         // Φτιάχνουμε την default featured παράσταση και το default grid + τα price labels στο price range
@@ -85,17 +99,16 @@ public class HomepageController {
 
         priceSlider.valueProperty().addListener((obs, o, n) -> {
             paintSliderFill();
-            // Στο σύρσιμο η τιμή αλλάζει σε κάθε pixel, τα φίλτρα όμως βλέπουν μόνο ακέραια ευρώ
+            // Το value αλλάζει όσο σέρνεις το slider και κάνουμε refresh μόνο όταν αλλάξει η τιμή
             if (o.intValue() == n.intValue()) return;
             priceLabel.setText("€" + n.intValue());
             refresh();
         });
-        // το .track υπάρχει μόνο αφού δημιουργηθεί το skin του slider
         priceSlider.skinProperty().addListener((obs, o, n) -> paintSliderFill());
 
         genreBox.valueProperty().addListener((obs, oldV, newV) -> refresh());
 
-        // Αναζήτηση όσο γράφει ο χρήστης, χωρίς να χρειάζεται Enter
+        // Αναζήτηση χωρίς να χρειάζεται enter
         headerController.searchTextProperty().addListener((obs, oldV, newV) -> refresh());
     }
 
@@ -147,28 +160,36 @@ public class HomepageController {
         icon.setIconSize(11);
         Label chip = new Label(text, icon);
         chip.getStyleClass().addAll("chip", "empty-chip");
-        chip.setMaxWidth(320);   // μεγάλη αναζήτηση: κόβεται με "…" αντί να απλώνει την κάρτα
+        chip.setMaxWidth(320);
         emptyCriteria.getChildren().add(chip);
     }
 
     private void refreshPriceStats() {
-        IntSummaryStatistics priceStats = performanceList.stream()
+        List<Performance> filteredList = performanceList.stream()
                 .filter(genreFilter())
                 .filter(priceFilter())
                 .filter(nameFilter())
-                .flatMap(p -> p.getPrices().values().stream())   // όλες οι ζώνες
-                .mapToInt(Integer::intValue)
-                .filter(price -> price <= (int) priceSlider.getValue())
-                .summaryStatistics();
+                .toList();
 
-        if (priceStats.getCount() == 0) {
-            minPriceLabel.setText("—");
-            maxPriceLabel.setText("—");
+        int maxPrice = (int) priceSlider.getValue();
+        int min = Integer.MAX_VALUE;
+        int max = 0;
+        for (Performance p : filteredList) {
+            for (int price : p.getPrices().values()) {
+                if (price > maxPrice) continue;
+                if (price < min) min = price;
+                if (price > max) max = price;
+            }
+        }
+
+        if (min == Integer.MAX_VALUE) {
+            minPriceLabel.setText("-");
+            maxPriceLabel.setText("-");
             return;
         }
 
-        minPriceLabel.setText("€" + priceStats.getMin());
-        maxPriceLabel.setText("€" + priceStats.getMax());
+        minPriceLabel.setText("€" + min);
+        maxPriceLabel.setText("€" + max);
     }
 
     private void refresh() {
@@ -188,11 +209,15 @@ public class HomepageController {
     private void onOpenPerformance(MouseEvent event) {
         String clickedPerformanceId = (String) ((Node) event.getSource()).getUserData();
         // Είναι στημένο δεν θα βγάλει null ποτέ (για το demo)
-        SessionState.setSelectedPerformance(Data.getPerformances().stream().filter(p -> p.getId().equalsIgnoreCase(clickedPerformanceId)).findFirst().orElse(null));
+        SessionState.setSelectedPerformance(Data.getPerformances().stream()
+                .filter(p -> p.getId().equalsIgnoreCase(clickedPerformanceId))
+                .findFirst()
+                .orElse(null));
         SceneManager.showScene("details");
     }
 
-    // Η λίστα είναι ήδη sorted κατά δημοφιλία, με το "Όλα" προτείνουμε το αγαπημένο genre του χρήστη, αλλιώς το πρώτο αποτέλεσμα
+    // Η λίστα είναι ήδη sorted κατά δημοφιλία, με το "Όλα" προτείνουμε το αγαπημένο genre του χρήστη, αλλιώς το πρώτο
+    // αποτέλεσμα
     private Performance pickFeatured(List<Performance> filtered) {
         if ("Όλα".equals(genreBox.getValue())) {
             String fav = SessionState.getCurrentUser().getFavGenres().get(0);
@@ -205,17 +230,13 @@ public class HomepageController {
     }
 
     private void showFeatured(Performance performance) {
-        IntSummaryStatistics topPrices = performance.getPrices().values().stream()
-                .mapToInt(Integer::intValue)
-                .summaryStatistics();
-
         featuredCard.setUserData(performance.getId());
         featuredTitle.setText(performance.getTitle());
-        featuredMeta.setText(performance.getGenre() + " · " + performance.getVenue() + " · " + performance.getDuration());
+        featuredMeta.setText(
+                performance.getGenre() + " | " + performance.getVenue() + " | " + performance.getDuration());
         featuredDescription.setText(performance.getDescription());
-        featuredPrice.setText("€" + topPrices.getMin());
-        Image featuredImage = loadThumbnail(performance.getId());
-        if (featuredImage != null) setPosterImage(featuredPoster, featuredImage, true, false, false, true);   // radius 8 0 0 8
+        featuredPrice.setText("€" + Collections.min(performance.getPrices().values()));
+        setPosterImage(featuredPoster, loadThumbnail(performance.getId()), true, false, false, true); // radius 8 0 0 8
     }
 
     private Predicate<Performance> genreFilter() {
@@ -225,8 +246,7 @@ public class HomepageController {
 
     private Predicate<Performance> priceFilter() {
         int maxPrice = (int) priceSlider.getValue();
-        return p -> p.getPrices().values().stream()
-                .mapToInt(Integer::intValue).min().orElse(Integer.MAX_VALUE) <= maxPrice;
+        return p -> Collections.min(p.getPrices().values()) <= maxPrice;
     }
 
     private Predicate<Performance> nameFilter() {
@@ -234,8 +254,8 @@ public class HomepageController {
         return p -> normalizeForSearch(p.getTitle()).contains(query);
     }
 
-    // Αναζήτηση χωρίς διάκριση σε τόνους, διαλυτικά και κεφαλαία. Το NFD χωρίζει το γράμμα από τον τόνο
-    // (ά -> α + ´) και το \p{M} σβήνει τους τόνους. Το τελικό ς γίνεται σ, ώστε π.χ. το "ΒΥΣ" να βρίσκει τον "Βυσσινόκηπο".
+    // Για αναζήτηση χωρίς τόνους και κεφαλαία. Το NFD χωρίζει τον τόνο απ'το γράμμα και το \p{M} τον σβήνει.
+    // Το ς το κάνει σ για να βρίσκει πχ το "ΒΥΣ" τον Βυσσινόκηπο
     private static String normalizeForSearch(String text) {
         return Normalizer.normalize(text, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
@@ -245,21 +265,22 @@ public class HomepageController {
 
     private void renderPerformanceList(List<Performance> performanceList, String featuredPerformanceTitle) {
         showGrid.getChildren().clear();
-        List<Performance> rest = performanceList.stream().filter(p -> !p.getTitle().equalsIgnoreCase(featuredPerformanceTitle)).toList();
+        List<Performance> rest = performanceList.stream()
+                .filter(p -> !p.getTitle().equalsIgnoreCase(featuredPerformanceTitle))
+                .toList();
         for (int i = 0; i < rest.size(); i++) {
             Node card = createPerformanceCard(rest.get(i));
-            showGrid.add(card, i % 5, i / 5);   // στήλη = i % 5, γραμμή = i / 5
+            showGrid.add(card, i % 5, i / 5); // στήλη = i % 5, γραμμή = i / 5
         }
     }
 
-    // Γεμίζει τη γραμμή του slider ως τη λαβή (brand), ώστε να φαίνεται το επιλεγμένο εύρος τιμής
     private void paintSliderFill() {
         Node track = priceSlider.lookup(".track");
         if (track == null) return;
 
-        double pct = (priceSlider.getValue() - priceSlider.getMin()) / (priceSlider.getMax() - priceSlider.getMin()) * 100;
-        track.setStyle(String.format(Locale.ROOT,
-                "-fx-background-color: linear-gradient(to right, -brand %.1f%%, -line %.1f%%);", pct, pct));
+        double pct =
+                (priceSlider.getValue() - priceSlider.getMin()) / (priceSlider.getMax() - priceSlider.getMin()) * 100;
+        track.setStyle("-fx-background-color: linear-gradient(to right, -brand " + pct + "%, -line " + pct + "%);");
     }
 
     private Node createPerformanceCard(Performance p) {
@@ -269,10 +290,9 @@ public class HomepageController {
         StackPane poster = new StackPane(cross, new Label("ΑΦΙΣΑ"));
         poster.getStyleClass().addAll("img-ph", "show-poster");
         VBox.setVgrow(poster, Priority.ALWAYS);
-        Image thumbnail = loadThumbnail(p.getId());
-        if (thumbnail != null) setPosterImage(poster, thumbnail, true, true, false, false);   // radius 8 8 0 0
+        setPosterImage(poster, loadThumbnail(p.getId()), true, true, false, false); // radius 8 8 0 0
 
-        // Τίτλος + είδος
+        // Τίτλος και είδος
         Label title = new Label(p.getTitle());
         title.getStyleClass().add("title");
         title.setWrapText(true);
@@ -280,11 +300,9 @@ public class HomepageController {
         Label genre = new Label(p.getGenre());
         genre.getStyleClass().add("chip");
 
-        // Εύρος τιμής: €min–max
-        IntSummaryStatistics prices = p.getPrices().values().stream()
-                .mapToInt(Integer::intValue)
-                .summaryStatistics();
-        Label price = new Label("€" + prices.getMin() + "–" + prices.getMax());
+        int minPrice = Collections.min(p.getPrices().values());
+        int maxPrice = Collections.max(p.getPrices().values());
+        Label price = new Label("€" + minPrice + "-" + maxPrice);
         price.getStyleClass().addAll("meta", "ink");
 
         // Δημοφιλία με εικονίδιο
@@ -306,16 +324,18 @@ public class HomepageController {
         // Η κάρτα
         VBox card = new VBox(poster, body);
         card.getStyleClass().addAll("card", "show-card");
-        card.setUserData(p.getId());                       // για το onOpenPerformance
-        card.setOnMouseClicked(this::onOpenPerformance);   // αντί για onMouseClicked="#..." στο fxml
+        card.setUserData(p.getId()); // για το onOpenPerformance
+        card.setOnMouseClicked(this::onOpenPerformance); // αντί για onMouseClicked="#..." στο fxml
         return card;
     }
 
     private static Image loadThumbnail(String performanceId) {
-        return THUMBNAILS.computeIfAbsent(performanceId, Utils::loadThumbnail);
+        if (!THUMBNAILS.containsKey(performanceId)) {
+            THUMBNAILS.put(performanceId, Utils.loadThumbnail(performanceId));
+        }
+        return THUMBNAILS.get(performanceId);
     }
 
-    // Στρογγυλεύει μόνο τις γωνίες που στρογγυλεύει και το CSS της κάρτας (tl, tr, br, bl)
     private static Shape roundedClip(double w, double h, double r, boolean tl, boolean tr, boolean br, boolean bl) {
         Shape shape = new Rectangle(0, 0, w, h);
         ((Rectangle) shape).setArcWidth(2 * r);
@@ -327,11 +347,10 @@ public class HomepageController {
         return shape;
     }
 
-    // Γεμίζει το poster με την εικόνα: κρατά την αναλογία και κάνει center-crop ώστε να καλύπτει όλο το χώρο
     private static void setPosterImage(StackPane box, Image image, boolean tl, boolean tr, boolean br, boolean bl) {
         ImageView view = new ImageView(image);
         view.setPreserveRatio(true);
-        view.setManaged(false);   // να μην επηρεάζει το μέγεθος του poster (αλλιώς φουσκώνει το layout)
+        view.setManaged(false); // αλλιώς μεγαλώνει το poster
 
         // Inner shadow και από τις τέσσερις πλευρές
         view.setEffect(new InnerShadow(BlurType.GAUSSIAN, Color.rgb(0, 0, 0, 0.45), 24, 0, 0, 0));
@@ -343,8 +362,8 @@ public class HomepageController {
             box.setClip(roundedClip(w, h, 8, tl, tr, br, bl));
             double iw = image.getWidth();
             double ih = image.getHeight();
-            double scale = Math.max(w / iw, h / ih);       // cover: να καλύπτει και τις δύο διαστάσεις
-            double vw = w / scale;                          // ορατό τμήμα της εικόνας (σε pixel εικόνας)
+            double scale = Math.max(w / iw, h / ih);
+            double vw = w / scale;
             double vh = h / scale;
             view.setViewport(new Rectangle2D((iw - vw) / 2, (ih - vh) / 2, vw, vh));
             view.setFitWidth(w);

@@ -12,15 +12,20 @@ import tech.andreaskapsalis.theasis.app.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.User;
 
-import java.io.InputStream;
-
 public class HeaderController {
     private static final String IMAGES_DIR = "/tech/andreaskapsalis/theasis/images/users/";
 
-    @FXML private TextField searchField;
-    @FXML private Label avatarLabel;
-    @FXML private ImageView avatarImage;
-    @FXML private Label userNameLabel;
+    @FXML
+    private TextField searchField;
+
+    @FXML
+    private Label avatarLabel;
+
+    @FXML
+    private ImageView avatarImage;
+
+    @FXML
+    private Label userNameLabel;
 
     @FXML
     private void initialize() {
@@ -41,7 +46,8 @@ public class HeaderController {
         return searchField.getText();
     }
 
-    // Μας δίνει το textProperty (δες docs: https://docs.oracle.com/javafx/2/api/javafx/scene/control/TextInputControl.TextProperty.html)
+    // Μας δίνει το textProperty (δες docs:
+    // https://docs.oracle.com/javafx/2/api/javafx/scene/control/TextInputControl.TextProperty.html)
     public StringProperty searchTextProperty() {
         return searchField.textProperty();
     }
