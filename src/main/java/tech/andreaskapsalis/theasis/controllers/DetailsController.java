@@ -47,8 +47,6 @@ public class DetailsController {
     @FXML
     private GridPane showingGrid;
     @FXML
-    private Label showingError;
-    @FXML
     private VBox zoneTable;
     @FXML
     private Button continueBtn;
@@ -165,13 +163,6 @@ public class DetailsController {
 
     @FXML
     private void onContinue() {
-        // άλλαξε το logic flow σε binded continue button (δες στο initialize)
-        //        if (showingGroup.getSelectedToggle() == null) {
-        //            Utils.showError(titleLabel.getScene().getWindow(),
-        //                    "Δεν έχει επιλεχθεί ημερομηνία και ώρα!",
-        //                    "Επίλεξε μια ημερομηνία και ώρα για να συνεχίσεις.");
-        //            return;
-        //        }
         SceneManager.showScene("seatmap");
     }
 }

@@ -1,13 +1,17 @@
 package tech.andreaskapsalis.theasis.app;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Seat;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class SeatSuggester {
     /**
-     * Κανόνες οι οποίοι πρέπει να ισχύουν για να παραχθεί μια πρόταση για ένα group/μια μεμωνομένη θέση.
+     * Κανόνες οι οποίοι πρέπει να ισχύουν για να παραχθεί μια πρόταση για ένα group/μια μεμονωμένη θέση.
      * Τα βάρη δείχνουν πόσο μετράει το κάθε κριτήριο (0 = αγνοείται) και ΠΡΕΠΕΙ να'χουν άθροισμα 1 (!).
      * <p>
      * Π.χ. για φθηνές διπλανές θέσεις:
@@ -68,13 +72,25 @@ public class SeatSuggester {
         return suggestions;
     }
 
-    // 0..1: η φθηνότερη ζώνη της παράστασης παίρνει 1, η ακριβότερη 0
+    // απο 0 εως 1, η πιο φθηνη ζωνη παιρνει 1 και η πιο ακριβη 0
     public static double priceScore(Seat seat, Map<String, Integer> zonePrices) {
         int cheapest = Collections.min(zonePrices.values());
         int mostExpensive = Collections.max(zonePrices.values());
         int price = zonePrices.get(seat.getZone());
 
         return (mostExpensive == cheapest) ? 1.0 : (double) (mostExpensive - price) / (mostExpensive - cheapest);
+    }
+
+    public static int distanceScore(Seat seat) {
+        double min = Double.MAX_VALUE;
+        double max = 0;
+        for (Seat s : Data.getSeats()) {
+            if (s.getDistance() < min) min = s.getDistance();
+            if (s.getDistance() > max) max = s.getDistance();
+        }
+
+        if (max == min) return 5;
+        return (int) Math.round(5 - 4 * (seat.getDistance() - min) / (max - min));
     }
 
     private static double calculateScore(Seat seat, SuggestionRules rules, Map<String, Integer> zonePrices) {
@@ -110,16 +126,10 @@ public class SeatSuggester {
         return bestSeats;
     }
 
-    /**
-     * Μπόνους ανά θέση για τα τετράγωνα groups π.χ. 2 μπροστά + 2 πίσω, ώστε να προτιμώνται
-     * από την ευθεία σειρά. Το score κάθε θέσης είναι 0..1, οπότε 0.1 = +10% ανά θέση.
-     */
+    // Bonus για τα τετράγωνα groups (πχ 2 μπροστά και 2 πίσω) για να τα προτιμάει απ'την ευθεία σειρά
+    // (+0.1 σε κάθε θέση)
     private static final double BLOCK_BONUS_PER_SEAT = 0.1;
 
-    /**
-     * Δίπλα-δίπλα: είτε συνεχόμενες θέσεις στην ίδια σειρά, είτε μπλοκ 2 σειρών
-     * ίδιοι αριθμοί θέσεων σε δύο διαδοχικές σειρές, π.χ. B4 B5 / C4 C5.
-     */
     public static boolean areSeatsTogether(List<Seat> seats) {
         return isStraightLine(seats) || isTwoRowBlock(seats);
     }
@@ -132,10 +142,6 @@ public class SeatSuggester {
                 && last.getNumber() - first.getNumber() == sorted.size() - 1;
     }
 
-    /**
-     * Μόνο για ζυγό πλήθος >= 4: οι μισές θέσεις μπροστά, οι μισές ακριβώς πίσω.
-     * Έτσι αποκλείονται τα "στραβά" groups, π.χ. τριάδα με 2 μπροστά και 1 πίσω.
-     */
     private static boolean isTwoRowBlock(List<Seat> seats) {
         int size = seats.size();
         if (size < 4 || size % 2 != 0) return false;
@@ -150,7 +156,7 @@ public class SeatSuggester {
         return backRow - frontRow == 1 && front.get(0).getNumber() == back.get(0).getNumber();
     }
 
-    private static List<Seat> sortedByRowAndNumber(List<Seat> seats) {
+    public static List<Seat> sortedByRowAndNumber(List<Seat> seats) {
         List<Seat> sorted = new ArrayList<>(seats);
         sorted.sort(Comparator.comparing(Seat::getRow).thenComparingInt(Seat::getNumber));
         return sorted;
@@ -163,13 +169,11 @@ public class SeatSuggester {
         for (Seat seat : availableSeats)
             seatAt.put(seat.getRow() + seat.getNumber(), seat);
 
-        // ευθείες: ticketNum συνεχόμενες θέσεις στην ίδια σειρά
         for (Seat start : availableSeats) {
             List<Seat> line = lineFrom(seatAt, start.getRow(), start.getNumber(), ticketNum);
             if (line != null) groups.add(line);
         }
 
-        // τετράγωνα: ticketNum/2 θέσεις σε μια σειρά + οι ίδιες ακριβώς πίσω της
         if (ticketNum >= 4 && ticketNum % 2 == 0) {
             for (Seat start : availableSeats) {
                 String backRow = String.valueOf((char) (start.getRow().charAt(0) + 1));
@@ -179,7 +183,7 @@ public class SeatSuggester {
 
                 List<Seat> block = new ArrayList<>(front);
                 block.addAll(back);
-                groups.add(List.copyOf(block));
+                groups.add(block);
             }
         }
         return groups;
@@ -192,7 +196,7 @@ public class SeatSuggester {
             if (seat == null) return null;
             line.add(seat);
         }
-        return List.copyOf(line);
+        return line;
     }
 
     private static List<Seat> findBestTogether(List<Seat> availableSeats, int ticketNum, SuggestionRules rules, Map<String, Integer> zonePrices) {
@@ -208,5 +212,41 @@ public class SeatSuggester {
             }
         }
         return bestGroup;
+    }
+
+    // Οι συνεχόμενες θέσεις της ίδιας σειράς μένουν μαζί πχ [E5, F2, F3] -> [[E5], [F2, F3]]
+    public static List<List<Seat>> separateGroupedSeats(List<Seat> seats) {
+        List<List<Seat>> runs = new ArrayList<>();
+        List<Seat> currentRun = new ArrayList<>();
+
+        for (Seat seat : SeatSuggester.sortedByRowAndNumber(seats)) {
+            if (!currentRun.isEmpty()) {
+                Seat previous = currentRun.get(currentRun.size() - 1);
+                boolean continuesRun =
+                        previous.getRow().equals(seat.getRow()) && seat.getNumber() == previous.getNumber() + 1;
+
+                if (!continuesRun) {
+                    runs.add(currentRun);
+                    currentRun = new ArrayList<>();
+                }
+            }
+            currentRun.add(seat);
+        }
+        if (!currentRun.isEmpty()) runs.add(currentRun);
+
+        List<List<Seat>> merged = new ArrayList<>();
+        for (List<Seat> run : runs) {
+            if (!merged.isEmpty()) {
+                List<Seat> previous = merged.get(merged.size() - 1);
+                List<Seat> combined = new ArrayList<>(previous);
+                combined.addAll(run);
+                if (previous.size() == run.size() && SeatSuggester.areSeatsTogether(combined)) {
+                    merged.set(merged.size() - 1, combined);
+                    continue;
+                }
+            }
+            merged.add(run);
+        }
+        return merged;
     }
 }

@@ -34,11 +34,9 @@
                 <VBox maxHeight="-Infinity" maxWidth="640" styleClass="checkout-form">
                     <!-- Visitor details -->
                     <VBox styleClass="section-card">
-                        <VBox styleClass="card-header">
-                            <Label styleClass="h3, card-title" text="Στοιχεία επισκέπτη">
-                                <graphic><FontIcon iconLiteral="fas-user" /></graphic>
-                            </Label>
-                        </VBox>
+                        <Label styleClass="h3, card-title" text="Στοιχεία επισκέπτη">
+                            <graphic><FontIcon iconLiteral="fas-user" /></graphic>
+                        </Label>
                         <GridPane hgap="16" vgap="16">
                             <columnConstraints>
                                 <ColumnConstraints percentWidth="50" />
@@ -74,12 +72,9 @@
 
                     <!-- Payment method -->
                     <VBox styleClass="section-card">
-                        <VBox styleClass="card-header">
-                            <Label styleClass="h3, card-title" text="Μέθοδος πληρωμής">
-                                <graphic><FontIcon iconLiteral="fas-wallet" /></graphic>
-                            </Label>
-                        </VBox>
-                        <!-- tiles σαν τις θέσεις: λευκά με σκιά, συμπαγή σκούρα όταν επιλεγούν -->
+                        <Label styleClass="h3, card-title" text="Μέθοδος πληρωμής">
+                            <graphic><FontIcon iconLiteral="fas-wallet" /></graphic>
+                        </Label>
                         <GridPane hgap="12">
                             <columnConstraints>
                                 <ColumnConstraints percentWidth="33.33" />
@@ -139,9 +134,9 @@
                                 <CheckBox fx:id="termsBox" />
                                 <TextFlow styleClass="terms-text">
                                     <Text text="Αποδέχομαι τους " />
-                                    <Hyperlink onAction="#onShowTerms" text="όρους κράτησης" />
+                                    <Hyperlink text="όρους κράτησης" />
                                     <Text text=" και την " />
-                                    <Hyperlink onAction="#onShowTerms" text="πολιτική ακυρώσεων." />
+                                    <Hyperlink text="πολιτική ακυρώσεων." />
                                 </TextFlow>
                             </HBox>
                             <Label fx:id="termsError" managed="false" styleClass="error-text" text="Πρέπει να αποδεχτείς τους όρους για να συνεχίσεις." visible="false" wrapText="true">

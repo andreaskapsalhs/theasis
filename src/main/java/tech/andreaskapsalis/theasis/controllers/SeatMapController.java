@@ -28,7 +28,6 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Path;
-import lombok.Getter;
 import org.kordamp.ikonli.javafx.FontIcon;
 import tech.andreaskapsalis.theasis.app.utils.ArcGeometry;
 import tech.andreaskapsalis.theasis.app.SceneManager;
@@ -42,7 +41,6 @@ import tech.andreaskapsalis.theasis.data.Seat;
 import tech.andreaskapsalis.theasis.data.Showing;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class SeatMapController {
     @FXML
@@ -70,10 +68,6 @@ public class SeatMapController {
     @FXML
     private Pane groupOverlay;
     @FXML
-    private HBox statusBox;
-    @FXML
-    private Label statusLabel;
-    @FXML
     private Label countLabel;
     @FXML
     private Label ticketCountError;
@@ -96,11 +90,8 @@ public class SeatMapController {
     @FXML
     private Button continueBtn;
 
-    @Getter
     private static final int MIN_TICKETS = 1;
-    @Getter
     private static final int MAX_TICKETS = 4;
-    @Getter
     private final IntegerProperty ticketCount = new SimpleIntegerProperty(1);
 
     // Πόσο εξέχει το πλαίσιο από τις θέσεις. Ίδιο με το -fx-border-insets: -4 του .seat.recommended.
@@ -116,11 +107,11 @@ public class SeatMapController {
     private static final double ZONE_LINE_HALF_WIDTH = 640;
 
     private final Map<String, ToggleButton> seatButtons = new LinkedHashMap<>();
-    private final ObservableSet<String> selectedSeatIds = FXCollections.observableSet(new HashSet<>());    // seatId -> badge πρότασης πάνω στη θέση
+    private final ObservableSet<String> selectedSeatIds = FXCollections.observableSet(new HashSet<>());
+    // seatId -> badge πρότασης πάνω στη θέση
     private final Map<String, Label> suggestedBadges = new HashMap<>();
     // τμήματα 2+ διπλανών θέσεων, για το outline overlay
     private List<SeatMark> outlineGroups = List.of();
-
 
     // Ένα σύνολο θέσεων που σημειώνεται μαζί στον χάρτη: εικονίδιο + κατάταξη (για την διαφορετική απόχρωση του κάθε suggestion)
     private record SeatMark(List<Seat> seats, String icon, int rank) {
@@ -211,12 +202,9 @@ public class SeatMapController {
     private void onIncrease() {
         if (ticketCount.get() < MAX_TICKETS) {
             ticketCount.set(ticketCount.get() + 1);
-            // σε αλλαγή αριθμού εισητηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
+            // σε αλλαγή αριθμού εισιτηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
             if (selectedSeatIds.size() < ticketCount.get()) {
-                seatButtons.forEach((k, v) -> {
-                    if (v.isSelected()) v.setSelected(false);
-                });
-                selectedSeatIds.clear();
+                clearSelection();
             }
         } else {
             showTicketCountError("Μέγιστος αριθμός εισιτηρίων: " + MAX_TICKETS + ".");
@@ -227,12 +215,9 @@ public class SeatMapController {
     private void onDecrease() {
         if (ticketCount.get() > MIN_TICKETS) {
             ticketCount.set(ticketCount.get() - 1);
-            // σε αλλαγή αριθμού εισητηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
+            // σε αλλαγή αριθμού εισιτηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
             if (selectedSeatIds.size() > ticketCount.get()) {
-                seatButtons.forEach((k, v) -> {
-                    if (v.isSelected()) v.setSelected(false);
-                });
-                selectedSeatIds.clear();
+                clearSelection();
             }
         } else {
             showTicketCountError("Επίλεξε τουλάχιστον " + MIN_TICKETS + " εισιτήριο.");
@@ -255,6 +240,11 @@ public class SeatMapController {
         return Data.getSeats().stream()
                 .filter(seat -> selectedSeatIds.contains(seat.getId()))
                 .toList();
+    }
+
+    private void clearSelection() {
+        selectedSeatIds.forEach(seatId -> seatButtons.get(seatId).setSelected(false));
+        selectedSeatIds.clear();
     }
 
     private void renderSuggestions() {
@@ -296,7 +286,7 @@ public class SeatMapController {
             Suggestion suggestion = suggestions.get(i);
             String icon = styleOf(suggestion).icon();
 
-            for (List<Seat> run : seperateGroupedSeats(suggestion.seatsList())) {
+            for (List<Seat> run : separateGroupedSeats(suggestion.seatsList())) {
                 SeatMark mark = new SeatMark(run, icon, i + 1);
                 if (run.size() > 1) runs.add(mark);
                 else singleSeatMarks.put(run.get(0).getId(), mark);
@@ -388,8 +378,7 @@ public class SeatMapController {
 
     private void onChooseSuggestion(List<Seat> seats) {
         // η πρόταση αντικαθιστά την τρέχουσα επιλογή
-        for (String seatId : selectedSeatIds) seatButtons.get(seatId).setSelected(false);
-        selectedSeatIds.clear();
+        clearSelection();
 
         for (Seat suggestedSeat : seats) {
             String seatId = suggestedSeat.getId();
@@ -413,11 +402,8 @@ public class SeatMapController {
             suggestedBadges.put(seatId, attachBadge(seat));
 
             if (reservedIds.contains(seatId)) {
-                if (!seat.getStyleClass().contains("reserved")) seat.getStyleClass().add("reserved");
+                seat.getStyleClass().add("reserved");
                 seat.setGraphic(new FontIcon("fas-times"));
-            } else {
-                seat.getStyleClass().remove("reserved");
-                seat.setGraphic(null);
             }
 
             seat.hoverProperty().addListener((obs, wasHovered, hovered) -> {
@@ -440,7 +426,7 @@ public class SeatMapController {
         if (seat == null) return;
 
         int price = SessionState.getSelectedPerformance().getPrices().get(seat.getZone());
-        String zoneText = describeZones(List.of(seat)) + " • €" + price;
+        String zoneText = Data.getZoneName(seat.getZone()) + " • €" + price;
         if (!isBookable(button)) zoneText += " • Κρατημένη";
 
         seatInfoTitle.setText("Θέση " + seatId);
@@ -483,8 +469,6 @@ public class SeatMapController {
 
     // Στοιχεία παράστασης + thumbnail στο πάνω section
     private void fillPerformanceSection(Performance performance, Showing showing) {
-        if (performance == null) return;
-
         titleLabel.setText(performance.getTitle());
         genreChip.setText(performance.getGenre());
         venueLabel.setText(performance.getVenue());
@@ -497,13 +481,8 @@ public class SeatMapController {
             priceLabel.setText("€" + performance.getPrices().get((String) priceLabel.getUserData()) + " / θέση");
         }
 
-        if (showing != null) {
-            dateLabel.setText(showing.getDate());
-            timeLabel.setText(showing.getTime());
-        } else {
-            Utils.hideNode(dateLabel);
-            Utils.hideNode(timeLabel);
-        }
+        dateLabel.setText(showing.getDate());
+        timeLabel.setText(showing.getTime());
 
         Image thumbnail = Utils.loadThumbnail(performance.getId());
         if (thumbnail != null) Utils.fitCover(thumbBox, thumbImage, thumbnail, 4);   // ίδιο radius με το .rounded (4)
@@ -608,14 +587,11 @@ public class SeatMapController {
     }
 
     // [E5, F2, F3] -> [[E5], [F2, F3]]: οι συνεχόμενες θέσεις της ίδιας σειράς μένουν μαζί
-    private static List<List<Seat>> seperateGroupedSeats(List<Seat> seats) {
-        List<Seat> sorted = new ArrayList<>(seats);
-        sorted.sort(Comparator.comparing(Seat::getRow).thenComparingInt(Seat::getNumber));
-
+    private static List<List<Seat>> separateGroupedSeats(List<Seat> seats) {
         List<List<Seat>> runs = new ArrayList<>();
         List<Seat> currentRun = new ArrayList<>();
 
-        for (Seat seat : sorted) {
+        for (Seat seat : SeatSuggester.sortedByRowAndNumber(seats)) {
             if (!currentRun.isEmpty()) {
                 Seat previous = currentRun.get(currentRun.size() - 1);
                 boolean continuesRun = previous.getRow().equals(seat.getRow())
@@ -676,14 +652,6 @@ public class SeatMapController {
         Utils.showTemporaryErrorNode(ticketCountError);
     }
 
-    private static String describeZones(List<Seat> seats) {
-        return seats.stream()
-                .map(Seat::getZone)
-                .distinct()
-                .map(Data::getZoneName)
-                .collect(Collectors.joining(" + "));
-    }
-
     private static VBox buildScore(String name, double average) {
         Label label = new Label(name);
         label.getStyleClass().add("tiny");
@@ -720,7 +688,7 @@ public class SeatMapController {
         return node.getLayoutX() + node.getLayoutBounds().getWidth() / 2;
     }
 
-    //  χρυσό badge με εικονίδιο (για το seatmap και το sidebar δεξιά)
+    // χρυσό badge με εικονίδιο (για το seatmap και το sidebar δεξιά)
     private static Label createBadge(String iconLiteral) {
         Label badge = new Label();
         badge.setGraphic(new FontIcon(iconLiteral));

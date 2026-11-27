@@ -1,7 +1,8 @@
 package tech.andreaskapsalis.theasis.data;
 
-import lombok.Getter;
+import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import lombok.Getter;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
@@ -14,7 +15,7 @@ import java.util.List;
 /**
  * Κλάση με static πεδία για να φορτώνει τα dummy data από τα YML files
  */
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Data {
     private static final String BASE_DIR = "/tech/andreaskapsalis/theasis/data/";
 

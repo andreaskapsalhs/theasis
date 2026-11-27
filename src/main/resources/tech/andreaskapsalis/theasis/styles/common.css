@@ -1,64 +1,7 @@
 /* (!) Τα styles αυτού του αρχείου έγιναν με τη βοήθεια του Claude Opus 5.5 (Anthropic) */
 
-    DESIGN SYSTEM
-    -------------
-    Τυπογραφία: όλα τα font sizes είναι σε em ως προς το .root (14px), ώστε όλη η εφαρμογή
-    να κλιμακώνεται αλλάζοντας ΜΟΝΟ το -fx-font-size του .root. Κλίμακα (Windows / Fluent):
-        caption   12px  0.857em   .caption .meta .tiny .overline .field-label .chip
-        body      14px  1em       (default) .body .title .section-label
-        body-lg   16px  1.143em   .body-lg .h3
-        subtitle  20px  1.429em   .h2
-        title     28px  2em       .h1
-        display   40px  2.857em   .display
-    Ύψη controls (κι αυτά σε em, ώστε το κείμενο να χωράει πάντα): 32px κανονικά,
-    40px για το βασικό CTA της οθόνης (.btn-lg), 24px για τα μικρά (.btn-xs).
-    Κενά: grid του 4 (4 · 8 · 12 · 16 · 24 · 32 · 48), σε px.
-        μέσα σε ένα στοιχείο 4–8, μέσα σε ομάδα 12–16, ανάμεσα σε ενότητες / κάρτες 24–32.
-        Λωρίδες σε όλο το πλάτος (header, toolbars, panels): padding 24.
-        Κεντραρισμένες σελίδες: padding 32.
-    Γωνίες: 4 για controls, tags θέσεων και thumbs (112×64) · 8 για κάρτες / panels / tiles επιλογής
-        (παράσταση, πληρωμή, εισιτήριο) / μεγάλες εικόνες · 12 μόνο για τη θέση (σχήμα καθίσματος) · 99 για pills / chips.
-        Στοιχείο μέσα σε περίγραμμα 1px: γωνία − 1 (π.χ. 8 → 7), ώστε να μην "πατά" πάνω στο περίγραμμα.
-        Focus ring: 3px έξω από το στοιχείο, γωνία + 3.
-
-    Γραμματοσειρά: μόνο Segoe UI. Αριθμοί/τιμές: .num (Segoe UI Semibold), όχι monospace.
-
-    ΧΡΩΜΑ: "Βελούδο" (Restrained στις εργασίες, Committed μόνο στο spotlight της αρχικής)
-        Επίπεδα: -canvas (φόντο εφαρμογής, ροζ-γκρι προς το brand, ΟΧΙ ζεστό κρεμ) → λευκές επιφάνειες
-        (κάρτες, sidebars, λωρίδες) → -panel για "βυθισμένες" περιοχές μέσα σε λευκή επιφάνεια.
-        Το βάθος έρχεται πρώτα από τα επίπεδα και μετά από τις σκιές.
-        -brand-deep (σκούρο βελούδο): μόνο το spotlight της κορυφαίας πρότασης.
-        Ουδέτερα γκρι με ελάχιστη απόχρωση προς το brand.
-        Ένα brand χρώμα (-brand, μπορντό βελούδου) σε ≤10% της οθόνης, ΜΟΝΟ με σημασία:
-            βασική ενέργεια (CTA), επιλογή (θέση, παράσταση, πληρωμή), ενεργό βήμα, focus, hover συνδέσμων.
-        Το -gold κρατά αποκλειστικά έναν ρόλο: "πρόταση του συστήματος" (προτάσεις θέσεων, κορυφαία πρόταση).
-        Δεδομένα (κουκκίδες βαθμολογίας, τιμές) μένουν σε -ink: το χρώμα δεν είναι διακόσμηση.
-        Σφάλμα (-error) πιο φωτεινό και πιο "κόκκινο" από το μπορντό, και πάντα μαζί με εικονίδιο + κείμενο,
-        ώστε να μη μπερδεύεται με επιλογή.
-        Αντιθέσεις σε λευκό: -ink 15:1 · -muted 8:1 · -subtle 5.2:1 (4.9 σε -panel, το ελάχιστο για κείμενο) · -brand 9:1 ·
-        -control-line 3.6:1 (όριο πεδίων / θέσεων, WCAG 1.4.11). Το -faint μόνο για disabled / διακοσμητικά.
-
-    ΠΕΡΙΓΡΑΜΜΑΤΑ (από το πιο απαλό στο πιο έντονο, πάντα 1px· τα 2px μόνο για κατάσταση: focus, πρόταση)
-        -line-soft  διαχωριστικά μέσα σε επιφάνεια (και ανάμεσα σε λωρίδες του ίδιου chrome: header / toolbar)
-                    · περίγραμμα επιφανειών που αιωρούνται (e3 / e4): την ακμή τη δίνει η σκιά
-        -line       περίγραμμα κάρτας / panel σε ηρεμία · όριο panel (sidebar, φίλτρα, σύνοψη)
-                    · κάτω ακμή του chrome, εκεί που συναντά το περιεχόμενο
-        -line-strong περίγραμμα control (πεδία, chips)
-        -control-line κάτω γραμμή πεδίων και περίγραμμα διαθέσιμης θέσης (Fluent: πιο σκούρα κάτω ακμή)
-
-    ΣΚΙΕΣ (υψόμετρο, πάντα με απόχρωση του -ink και ποτέ καθαρό μαύρο)
-        e1  ηρεμία:    dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1)     κάρτες, tiles, εισιτήρια
-        e2  hover:     dropshadow(gaussian, rgba(42, 36, 40, 0.14), 18, 0, 0, 6)    κάρτα κάτω από τον δείκτη
-        e3  popover:   dropshadow(gaussian, rgba(42, 36, 40, 0.16), 24, 0, 0, 8)    λίστα combo, λεπτομέρειες θέσης
-        e4  modal:     dropshadow(gaussian, rgba(42, 36, 40, 0.24), 36, 0.04, 0, 12) popup σφάλματος
-        image:         dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2)      αυτόνομες εικόνες (αφίσα, thumbs, hero)
-        btn-rest:      dropshadow(gaussian, rgba(42, 36, 40, 0.06), 4, 0, 0, 1)      δευτερεύον κουμπί σε ηρεμία
-        brand-rest:    dropshadow(gaussian, rgba(134, 31, 61, 0.18), 6, 0, 0, 2)     βασικό CTA σε ηρεμία
-        brand: dropshadow(gaussian, rgba(134, 31, 61, 0.28), 12, 0, 0, 4)           βασικό CTA σε hover · επιλεγμένο tile
-                                                                                    (θέση, παράσταση, πληρωμή)
-        Tiles επιλογής: e1 σε ηρεμία ΚΑΙ σε hover (το hover φαίνεται μόνο από το χρώμα), brand μόνο όταν επιλεγούν.
-        Σε σκούρο φόντο η σκιά παίρνει την απόχρωση του βελούδου rgba(28, 6, 14, …), όχι καθαρό μαύρο.
-*/
+/* Σε αυτό το CSS File βρίσκονται τα κοινά styles που ισχύουν για κάθε screen.
+   Τα font sizes είναι σε em για να αλλάζουν όλα μαζί απ'το .root (14px) */
 
 /* Μεταβλητές για χρώματα, σετάρισμα default font, font size, και bg color */
 .root {
@@ -82,7 +25,6 @@
     -brand-tint-2: #F2DEE5;
     -brand-line: #DDB3C1;
     -brand-deep: #3E0F20;
-    -on-dark: white;
     -on-dark-muted: rgba(255, 255, 255, 0.74);
     -ring: rgba(134, 31, 61, 0.20);
 
@@ -110,12 +52,6 @@
 
 .ikonli-font-icon {
     -fx-icon-color: -muted;
-}
-
-/* Display 40 */
-.display {
-    -fx-font-size: 2.857em;
-    -fx-font-family: "Segoe UI Semibold";
 }
 
 /* Title 28 */
@@ -180,14 +116,6 @@
 .section-label {
     -fx-font-size: 1em;
     -fx-font-weight: 500;
-}
-
-.medium {
-    -fx-font-weight: 500;
-}
-
-.semibold {
-    -fx-font-family: "Segoe UI Semibold";
 }
 
 .subtle {
@@ -318,32 +246,6 @@
     -fx-background-color: -ring, -brand-hover;
 }
 
-.btn-secondary {
-    -fx-background-color: white;
-    -fx-background-insets: 0;
-    -fx-border-color: -line-strong;
-    -fx-text-fill: -ink;
-    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.06), 4, 0, 0, 1);
-}
-
-.btn-secondary:hover {
-    -fx-background-color: -tint-2;
-    -fx-border-color: -control-line;
-}
-
-.btn-secondary:pressed {
-    -fx-background-color: -tint;
-    -fx-effect: null;
-}
-
-.btn-secondary:focused {
-    -fx-background-color: -ring, white;
-    -fx-background-insets: -3, 0;
-    -fx-background-radius: 7, 4;
-    -fx-border-color: -brand;
-}
-
-/* disabled: επίπεδο, χωρίς σκιά, ώστε να μη μοιάζει πατήσιμο */
 .btn:disabled {
     -fx-opacity: 1;
     -fx-background-color: #E9E3E6;
@@ -649,12 +551,6 @@
     -fx-background-radius: 8;
     -fx-border-radius: 8;
     -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
-}
-
-/* κεφαλίδα κάρτας: brand εικονίδιο + h3, από κάτω μία γραμμή που εξηγεί το γιατί.
-   (Το χρυσό εικονίδιο μένει μόνο στο "Προτάσεις για σένα".) */
-.card-header {
-    -fx-spacing: 4;
 }
 
 .card-title {

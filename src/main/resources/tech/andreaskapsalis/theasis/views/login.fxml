@@ -20,7 +20,7 @@
 <?import javafx.scene.text.TextFlow?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<GridPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/login.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.LoginController">
+<GridPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.LoginController">
     <columnConstraints>
         <ColumnConstraints percentWidth="47.6" />
         <ColumnConstraints percentWidth="52.4" />

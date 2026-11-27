@@ -1,5 +1,7 @@
 package tech.andreaskapsalis.theasis.app.utils;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import javafx.geometry.Point2D;
 import javafx.scene.shape.ArcTo;
 import javafx.scene.shape.ClosePath;
@@ -14,19 +16,14 @@ import java.util.List;
  * Τα μαθηματικά για το seatmap.
  * (!) Υπήρξε εκτεταμένη χρήση του Claude Opus 5.5.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ArcGeometry {
     // Η ακτίνα του κύκλου, όσο μεγαλύτερη τόσο πιο ίσιες οι σειρές (με 2300 είναι όπως στο mockup)
     public static final double RADIUS = 2300;
 
     private static final double OUTLINE_CORNER = 16;
 
-    private ArcGeometry() {
-    }
-
-    /**
-     * Πόσο πρέπει να ανέβει κάτι που απέχει dx από τη μέση της αίθουσας για να "κάτσει" πάνω στο τόξο.
-     * Στη μέση είναι 0 και μεγαλώνει όσο πάμε προς τις άκρες.
-     */
+    // Πόσο ανεβαίνει μια θέση που είναι dx μακριά απ'τη μέση (στη μέση είναι 0)
     public static double lift(double dx) {
         return RADIUS - Math.sqrt(RADIUS * RADIUS - dx * dx);
     }

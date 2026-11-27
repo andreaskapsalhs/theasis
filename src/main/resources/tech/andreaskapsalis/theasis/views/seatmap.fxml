@@ -193,12 +193,6 @@
                     <Label text="Κρατημένη"><graphic><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, reserved"><graphic><FontIcon iconLiteral="fas-times" /></graphic></ToggleButton></graphic></Label>
                     <Label text="Προτεινόμενη"><graphic><StackPane><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, recommended" /><Label styleClass="suggestion-badge, on-seat" StackPane.alignment="TOP_RIGHT"><graphic><FontIcon iconLiteral="fas-star" /></graphic></Label></StackPane></graphic></Label>
                 </HBox>
-
-                <HBox fx:id="statusBox" managed="false" maxWidth="-Infinity" styleClass="status" visible="false">
-                    <VBox.margin><Insets top="16" /></VBox.margin>
-                    <FontIcon iconLiteral="fas-info-circle" iconSize="12" />
-                    <Label fx:id="statusLabel" text="Η θέση E2 προστέθηκε · €9" />
-                </HBox>
             </VBox>
 
             <HBox fx:id="seatInfo" styleClass="seat-info" visible="false">
@@ -206,7 +200,7 @@
                     <Label fx:id="seatInfoTitle" styleClass="h2" text="Θέση C3" />
                     <Label fx:id="seatInfoZone" styleClass="seat-info-chip" text="Ζώνη Β | €15" />
                 </HBox>
-                <HBox fx:id="seatInfoMetrics" styleClass="seat-info-metrics" HBox.hgrow="ALWAYS" />
+                <HBox fx:id="seatInfoMetrics" HBox.hgrow="ALWAYS" />
             </HBox>
             </VBox>
             </VBox>
@@ -216,8 +210,8 @@
     <!-- Sidebar -->
     <right>
         <VBox prefWidth="400" styleClass="sidebar, panel">
-            <!-- 1. Ticket count -->
-            <VBox styleClass="sidebar-section, ticket-section">
+            <!-- Ticket count -->
+            <VBox styleClass="ticket-section">
                 <HBox alignment="CENTER_LEFT">
                     <Label styleClass="section-label" text="Αριθμός εισιτηρίων" />
                     <Region HBox.hgrow="ALWAYS" />

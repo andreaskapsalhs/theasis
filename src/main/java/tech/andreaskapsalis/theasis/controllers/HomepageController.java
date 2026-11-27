@@ -22,11 +22,9 @@ import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 
-import java.io.InputStream;
 import java.text.Normalizer;
 import java.util.*;
 import java.util.function.Predicate;
-
 
 public class HomepageController {
     @FXML
@@ -63,7 +61,6 @@ public class HomepageController {
     @FXML
     private HeaderController headerController;
 
-    private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
     private static final Map<String, Image> THUMBNAILS = new HashMap<>();   // για να μη διαβάζονται ξανά από τον δίσκο
 
     // Ό,τι δείχνουν τώρα η featured κάρτα και το grid
@@ -71,7 +68,7 @@ public class HomepageController {
     private Performance shownFeatured;
 
     // Είναι sorted κατά δημοφιλία by default
-    private List<Performance> performanceList = Data.getPerformances().stream()
+    private final List<Performance> performanceList = Data.getPerformances().stream()
             .sorted(Comparator.comparingInt(Performance::getPopularity).reversed())
             .toList();
 
@@ -96,12 +93,7 @@ public class HomepageController {
         // το .track υπάρχει μόνο αφού δημιουργηθεί το skin του slider
         priceSlider.skinProperty().addListener((obs, o, n) -> paintSliderFill());
 
-        genreBox.valueProperty().addListener((obsV, oldV, newV) -> {
-            refresh();
-        });
-
-        // Δίνουμε ως callback την refresh
-        headerController.setOnSearch(this::refresh);
+        genreBox.valueProperty().addListener((obs, oldV, newV) -> refresh());
 
         // Αναζήτηση όσο γράφει ο χρήστης, χωρίς να χρειάζεται Enter
         headerController.searchTextProperty().addListener((obs, oldV, newV) -> refresh());
@@ -178,7 +170,7 @@ public class HomepageController {
         minPriceLabel.setText("€" + priceStats.getMin());
         maxPriceLabel.setText("€" + priceStats.getMax());
     }
-    
+
     private void refresh() {
         refreshPerformances();
         refreshPriceStats();
@@ -298,8 +290,6 @@ public class HomepageController {
         // Δημοφιλία με εικονίδιο
         Label popularity = new Label(p.getPopularity() + "%");
         popularity.getStyleClass().add("caption");
-        popularity.setGraphic(new FontIcon("fas-chart-line"));
-
         FontIcon icon = new FontIcon("fas-chart-line");
         icon.setIconSize(12);
         popularity.setGraphic(icon);
@@ -322,17 +312,7 @@ public class HomepageController {
     }
 
     private static Image loadThumbnail(String performanceId) {
-        return THUMBNAILS.computeIfAbsent(performanceId, HomepageController::readThumbnail);
-    }
-
-    private static Image readThumbnail(String performanceId) {
-        try (InputStream in = HomepageController.class.getResourceAsStream(THUMBS_DIR + performanceId + ".png")) {
-            if (in == null) return null;
-            Image image = new Image(in);
-            return image.isError() ? null : image;
-        } catch (Exception e) {
-            return null;
-        }
+        return THUMBNAILS.computeIfAbsent(performanceId, Utils::loadThumbnail);
     }
 
     // Στρογγυλεύει μόνο τις γωνίες που στρογγυλεύει και το CSS της κάρτας (tl, tr, br, bl)

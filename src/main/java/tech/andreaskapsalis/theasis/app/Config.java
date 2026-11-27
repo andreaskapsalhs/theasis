@@ -1,5 +1,8 @@
 package tech.andreaskapsalis.theasis.app;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
@@ -12,6 +15,7 @@ import java.util.Properties;
  * Κάθε setter γράφει στο αρχείο.
  * (!) Μόνο για το demo προφανώς δεν είναι για prod είναι ανασφαλές.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Config {
     private static final Path FILE_PATH = Path.of("src/main/resources/tech/andreaskapsalis/theasis/data/config.properties");
     private static final Properties properties = new Properties();

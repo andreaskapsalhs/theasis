@@ -53,7 +53,7 @@
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
             <VBox styleClass="discovery">
-                <!-- Greeting + recommendation criteria -->
+                <!-- Greeting -->
                 <VBox>
                     <Label fx:id="greetingLabel" styleClass="h2" text="Καλησπέρα, Χρήστος!" />
                 </VBox>
@@ -137,7 +137,8 @@
                                 <Label styleClass="meta, ink" text="€10-24" />
                                 <Region HBox.hgrow="ALWAYS" />
                                 <Label styleClass="caption" text="88%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="12" /></graphic></Label>
-                            </HBox>                        </VBox>
+                            </HBox>
+                        </VBox>
                     </VBox>
 
                     <VBox onMouseClicked="#onOpenPerformance" styleClass="card, show-card" userData="teleftaio" GridPane.columnIndex="1" GridPane.rowIndex="0">
@@ -149,7 +150,8 @@
                                 <Label styleClass="meta, ink" text="€8-20" />
                                 <Region HBox.hgrow="ALWAYS" />
                                 <Label styleClass="caption" text="68%"><graphic><FontIcon iconLiteral="fas-chart-line" iconSize="12" /></graphic></Label>
-                            </HBox>                        </VBox>
+                            </HBox>
+                        </VBox>
                     </VBox>
                <rowConstraints>
                   <RowConstraints percentHeight="50" vgrow="ALWAYS" />

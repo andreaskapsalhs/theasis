@@ -22,9 +22,6 @@ public class HeaderController {
     @FXML private ImageView avatarImage;
     @FXML private Label userNameLabel;
 
-    // Callback για να γινει fire στο HomepageController
-    private Runnable onSearchCallback;
-
     @FXML
     private void initialize() {
         User user = SessionState.getCurrentUser();
@@ -38,15 +35,6 @@ public class HeaderController {
         avatarImage.setImage(loadLogo(user.getLogoFileName()));
         Utils.showNode(avatarImage);
         Utils.hideNode(avatarLabel);
-    }
-
-    public void setOnSearch(Runnable callback) {
-        this.onSearchCallback = callback;
-    }
-
-    @FXML
-    private void onSearch() {
-        if (onSearchCallback != null) onSearchCallback.run();
     }
 
     public String getSearchText() {
@@ -64,14 +52,8 @@ public class HeaderController {
     }
 
     @FXML
-    private void onLogo() {
-        // TODO: ΕΔΩ ΘΑ ΕΧΕΙ ΕΜΦΑΝΙΖΕΤΑΙ SUB-MENU ΓΙΑ DARK THEME, ΜΠΟΡΕΙ ΝΑ ΜΠΕΙ ΚΑΙ ΤΟ LOG-OUT (!).
-    }
-
-    @FXML
     private void onLogout() {
         Config.setLastUserEmail(null);
         SessionState.logout();
     }
-
 }

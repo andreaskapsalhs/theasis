@@ -1,16 +1,17 @@
 package tech.andreaskapsalis.theasis.app.utils;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
-import lombok.NoArgsConstructor;
 
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-@NoArgsConstructor
-public class FormValidation {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class FormValidation {
     /**
      Regex για κωδικό με τους εξής κανόνες για το demo:
      - τουλάχιστον 8 χαρακτήρες
@@ -19,10 +20,10 @@ public class FormValidation {
      - τουλάχιστον 1 αριθμός
      */
     private static final Pattern VALID_PASSWORD_REGEX = Pattern.compile("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$");
-    public static final Pattern VALID_EMAIL_ADDRESS_REGEX = Pattern.compile("^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$", Pattern.CASE_INSENSITIVE);
-    public static final Pattern VALID_PHONE_REGEX = Pattern.compile("69\\d{8}");
+    private static final Pattern VALID_EMAIL_ADDRESS_REGEX = Pattern.compile("^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern VALID_PHONE_REGEX = Pattern.compile("69\\d{8}");
 
-    public static final Pattern VALID_EXPIRY_DATE_REGEX = Pattern.compile("(0[1-9]|1[0-2])/\\d{2}");
+    private static final Pattern VALID_EXPIRY_DATE_REGEX = Pattern.compile("(0[1-9]|1[0-2])/\\d{2}");
 
     private static final String ERROR_CLASS = "field-error";
 

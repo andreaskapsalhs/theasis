@@ -10,12 +10,12 @@
 
 
 <HBox styleClass="app-header" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="tech.andreaskapsalis.theasis.controllers.HeaderController">
-    <Button onAction="#onLogo" styleClass="brand" text="Theasis">
+    <Button styleClass="brand" text="Theasis">
         <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="20" /></graphic>
     </Button>
 
     <StackPane alignment="CENTER_LEFT" maxWidth="320" prefWidth="320" styleClass="header-search, icon-field">
-        <TextField fx:id="searchField" onAction="#onSearch" promptText="Αναζήτηση παράστασης…" />
+        <TextField fx:id="searchField" promptText="Αναζήτηση παράστασης..." />
         <FontIcon iconLiteral="fas-search" iconSize="14" mouseTransparent="true" />
     </StackPane>
 

@@ -25,10 +25,13 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.stage.Window;
 import javafx.util.Duration;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.InputStream;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Utils {
     private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
     private static final Duration ERROR_DURATION = Duration.seconds(5);
@@ -160,5 +163,4 @@ public final class Utils {
         showNode(node);
         timer.playFromStart();
     }
-
 }

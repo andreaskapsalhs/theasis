@@ -87,8 +87,8 @@ public class CheckoutController {
             String newText = ((RadioButton) newV).getText();
             String oldText = ((RadioButton) oldV).getText();
 
-            if(newText.equalsIgnoreCase("paypal") || newText.equalsIgnoreCase("πληρωμή στο ταμείο")) hideCardInputs();
-            else if (newText.equalsIgnoreCase("κάρτα") && !oldText.equalsIgnoreCase("κάρτα")) showCardInputs();
+            if(newText.equalsIgnoreCase("paypal") || newText.equalsIgnoreCase("πληρωμή στο ταμείο")) Utils.hideNode(cardFields);
+            else if (newText.equalsIgnoreCase("κάρτα") && !oldText.equalsIgnoreCase("κάρτα")) Utils.showNode(cardFields);
         });
 
         // η phoneField δέχεται μόνο ψηφία και έως 10
@@ -157,21 +157,9 @@ public class CheckoutController {
         else Utils.showNode(termsError);
     }
 
-    private void showCardInputs() {
-        Utils.showNode(cardFields);
-    }
-
-    private void hideCardInputs() {
-        Utils.hideNode(cardFields);
-    }
-
     @FXML
     private void onBack() {
         SceneManager.showScene("seatmap");
-    }
-
-    @FXML
-    private void onShowTerms() {
     }
 
     @FXML

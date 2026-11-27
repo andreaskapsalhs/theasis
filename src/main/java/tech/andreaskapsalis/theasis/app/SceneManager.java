@@ -4,6 +4,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -14,12 +16,10 @@ import java.util.Objects;
  * Στατική κλάση για να αλλάζουμε scenes.
  * Τα CSS μπαίνουν κατευθείαν στο root του κάθε FXML (common.css + το δικό του) για να φαίνονται ΚΑΙ στο SceneBuilder
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class SceneManager {
     private static final String BASE_DIR = "/tech/andreaskapsalis/theasis/";
     private static Stage stage;
-
-    private SceneManager() {
-    }
 
     public static void initialize(Stage primaryStage) {
         stage = primaryStage;

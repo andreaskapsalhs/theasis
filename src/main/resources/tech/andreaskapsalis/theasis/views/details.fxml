@@ -20,7 +20,7 @@
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 
-<BorderPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/details.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
+<BorderPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/details.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
     <top>
         <VBox>
             <fx:include source="header.fxml" />
@@ -112,10 +112,6 @@
                                     </graphic>
                                 </ToggleButton>
                             </GridPane>
-                            <Label fx:id="showingError" managed="false" styleClass="error-text" text="Επίλεξε μια ημερομηνία για να συνεχίσεις." visible="false" wrapText="true">
-                                <graphic><FontIcon iconLiteral="fas-exclamation-triangle" iconSize="12" /></graphic>
-                            </Label>
-
                             <Region styleClass="step-divider">
                                 <VBox.margin><Insets bottom="24" top="24" /></VBox.margin>
                             </Region>

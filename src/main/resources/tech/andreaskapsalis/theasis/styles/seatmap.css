@@ -13,12 +13,13 @@
 .show-thumb {
     -fx-min-width: 112; -fx-pref-width: 112; -fx-max-width: 112;
     -fx-min-height: 64; -fx-pref-height: 64; -fx-max-height: 64;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2);
 }
 .show-info { -fx-spacing: 8; -fx-alignment: center-left; }
 .show-heading { -fx-spacing: 12; -fx-alignment: center-left; }
 .show-meta { -fx-spacing: 24; -fx-alignment: center-left; }
 .show-meta > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
-.show-thumb { -fx-border-color: transparent; -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2); }
 .show-meta > .show-when { -fx-text-fill: -ink; -fx-font-family: "Segoe UI Semibold"; }
 
 /* ---------- Seat map ---------- */
@@ -57,12 +58,10 @@
 }
 
 .seat-rows { -fx-padding: 24 0 0 0; }
-.seat-row { -fx-spacing: 16; -fx-padding: 8 0; -fx-alignment: center-left; }   /* 16px κενό ανάμεσα στις σειρές: χωράνε τα πλαίσια προτάσεων */
-.seat-row.zone-break { -fx-padding: 32 0 8 0; }   /* το τόξο της ζώνης περνά στη μέση του κενού των 40px (= ZONE_GAP_OFFSET) */
-/* the zone column is mirrored on the right so the seats sit on the exact center axis */
+.seat-row { -fx-spacing: 16; -fx-padding: 8 0; -fx-alignment: center-left; }
+.seat-row.zone-break { -fx-padding: 32 0 8 0; }   /* ίδιο με το ZONE_GAP_OFFSET */
 .zone-cell { -fx-min-width: 140; -fx-pref-width: 140; -fx-alignment: center-left; }
-/* ετικέτα ζώνης: αριστερά, στο ύψος της πρώτης σειράς της (ο controller την ανεβάζει όσο και τις ακριανές θέσεις) */
-VBox.zone-cell { -fx-padding: 0 0 0 24; }
+VBox.zone-cell { -fx-padding: 0 0 0 24; -fx-spacing: 4; }
 .zone-name { -fx-font-size: 1.143em; -fx-font-family: "Segoe UI Semibold"; }
 VBox.zone-cell > .caption {
     -fx-background-color: -tint-2;
@@ -73,7 +72,6 @@ VBox.zone-cell > .caption {
     -fx-font-family: "Segoe UI Semibold";
     -fx-text-fill: -muted;
 }
-VBox.zone-cell { -fx-spacing: 4; }
 .row-letter {
     -fx-min-width: 24;
     -fx-alignment: center;
@@ -183,23 +181,7 @@ VBox.zone-cell { -fx-spacing: 4; }
 }
 .legend > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
 
-/* μήνυμα επιλογής ("Η θέση E2 προστέθηκε"): αφορά επιλογή, άρα brand-tint */
-.status {
-    -fx-spacing: 8;
-    -fx-alignment: center-left;
-    -fx-padding: 8 12;
-    -fx-background-color: -brand-tint;
-    -fx-border-color: -brand-line;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
-}
-.status .label { -fx-font-size: 0.857em; -fx-text-fill: -brand; -fx-font-weight: 500; }
-.status .ikonli-font-icon { -fx-icon-color: -brand; }
-.status.error { -fx-background-color: -error-bg; -fx-border-color: -error; }
-.status.error .label { -fx-text-fill: -error; }
-.status.error .ikonli-font-icon { -fx-icon-color: -error; }
-
-/* ---------- Λεπτομέρειες θέσης (κάτω από τον χάρτη, μόνο σε hover) ---------- */
+/* ---------- Λεπτομέρειες θέσης (στο hover) ---------- */
 .map-column { -fx-spacing: 12; }
 .seat-info {
     -fx-spacing: 24;
@@ -276,8 +258,6 @@ VBox.zone-cell { -fx-spacing: 4; }
 .suggestion-footer { -fx-padding: 12 0 0 0; -fx-border-color: -line-soft transparent transparent transparent; }
 .suggestion-footer .btn-xs { -fx-min-height: 2.5em; -fx-pref-height: 2.5em; -fx-padding: 0 1.333em; }
 .score { -fx-spacing: 4; }
-.ink { -fx-text-fill: -ink; }
-.warn { -fx-text-fill: -warn; }
 
 .summary {
     -fx-spacing: 12;
