@@ -23,6 +23,7 @@ import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;
 
 import java.io.InputStream;
+import java.text.Normalizer;
 import java.util.*;
 import java.util.function.Predicate;
 
@@ -38,6 +39,8 @@ public class HomepageController {
     private Label greetingLabel;
     @FXML
     private VBox emptyState;
+    @FXML
+    private FlowPane emptyCriteria;
     @FXML
     private GridPane featuredCard;
     @FXML
@@ -61,6 +64,11 @@ public class HomepageController {
     private HeaderController headerController;
 
     private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
+    private static final Map<String, Image> THUMBNAILS = new HashMap<>();   // για να μη διαβάζονται ξανά από τον δίσκο
+
+    // Ό,τι δείχνουν τώρα η featured κάρτα και το grid
+    private List<Performance> shownList;
+    private Performance shownFeatured;
 
     // Είναι sorted κατά δημοφιλία by default
     private List<Performance> performanceList = Data.getPerformances().stream()
@@ -79,8 +87,10 @@ public class HomepageController {
         refresh();
 
         priceSlider.valueProperty().addListener((obs, o, n) -> {
-            priceLabel.setText("€" + n.intValue());
             paintSliderFill();
+            // Στο σύρσιμο η τιμή αλλάζει σε κάθε pixel, τα φίλτρα όμως βλέπουν μόνο ακέραια ευρώ
+            if (o.intValue() == n.intValue()) return;
+            priceLabel.setText("€" + n.intValue());
             refresh();
         });
         // το .track υπάρχει μόνο αφού δημιουργηθεί το skin του slider
@@ -92,6 +102,9 @@ public class HomepageController {
 
         // Δίνουμε ως callback την refresh
         headerController.setOnSearch(this::refresh);
+
+        // Αναζήτηση όσο γράφει ο χρήστης, χωρίς να χρειάζεται Enter
+        headerController.searchTextProperty().addListener((obs, oldV, newV) -> refresh());
     }
 
     private void refreshPerformances() {
@@ -102,18 +115,48 @@ public class HomepageController {
                 .toList();
 
         if (filteredList.isEmpty()) {
+            showEmptyCriteria();
             Utils.showNode(emptyState);
             Utils.hideNode(featuredCard);
             Utils.hideNode(showGrid);
         } else {
             Performance featured = pickFeatured(filteredList);
-            showFeatured(featured);
 
             Utils.hideNode(emptyState);
             Utils.showNode(featuredCard);
             Utils.showNode(showGrid);
-            renderPerformanceList(filteredList, featured.getTitle());
+
+            // Ξαναχτίζουμε τις κάρτες μόνο όταν αλλάζουν τα αποτελέσματα
+            if (!filteredList.equals(shownList) || featured != shownFeatured) {
+                showFeatured(featured);
+                renderPerformanceList(filteredList, featured.getTitle());
+                shownList = filteredList;
+                shownFeatured = featured;
+            }
         }
+    }
+
+    // Στο empty state δείχνουμε μόνο τα φίλτρα που είναι ενεργά
+    private void showEmptyCriteria() {
+        emptyCriteria.getChildren().clear();
+
+        String query = headerController.getSearchText().trim();
+        if (!query.isEmpty()) addCriteria("fas-search", "\"" + query + "\"");
+
+        String genre = genreBox.getValue();
+        if (!"Όλα".equals(genre)) addCriteria("fas-theater-masks", genre);
+
+        if (priceSlider.getValue() < priceSlider.getMax())
+            addCriteria("fas-euro-sign", "Τιμή έως €" + (int) priceSlider.getValue());
+    }
+
+    private void addCriteria(String iconLiteral, String text) {
+        FontIcon icon = new FontIcon(iconLiteral);
+        icon.setIconSize(11);
+        Label chip = new Label(text, icon);
+        chip.getStyleClass().addAll("chip", "empty-chip");
+        chip.setMaxWidth(320);   // μεγάλη αναζήτηση: κόβεται με "…" αντί να απλώνει την κάρτα
+        emptyCriteria.getChildren().add(chip);
     }
 
     private void refreshPriceStats() {
@@ -195,8 +238,17 @@ public class HomepageController {
     }
 
     private Predicate<Performance> nameFilter() {
-        String query = headerController.getSearchText().trim().toLowerCase();
-        return p -> p.getTitle().toLowerCase().contains(query);
+        String query = normalizeForSearch(headerController.getSearchText().trim());
+        return p -> normalizeForSearch(p.getTitle()).contains(query);
+    }
+
+    // Αναζήτηση χωρίς διάκριση σε τόνους, διαλυτικά και κεφαλαία. Το NFD χωρίζει το γράμμα από τον τόνο
+    // (ά -> α + ´) και το \p{M} σβήνει τους τόνους. Το τελικό ς γίνεται σ, ώστε π.χ. το "ΒΥΣ" να βρίσκει τον "Βυσσινόκηπο".
+    private static String normalizeForSearch(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT)
+                .replace('ς', 'σ');
     }
 
     private void renderPerformanceList(List<Performance> performanceList, String featuredPerformanceTitle) {
@@ -270,6 +322,10 @@ public class HomepageController {
     }
 
     private static Image loadThumbnail(String performanceId) {
+        return THUMBNAILS.computeIfAbsent(performanceId, HomepageController::readThumbnail);
+    }
+
+    private static Image readThumbnail(String performanceId) {
         try (InputStream in = HomepageController.class.getResourceAsStream(THUMBS_DIR + performanceId + ".png")) {
             if (in == null) return null;
             Image image = new Image(in);

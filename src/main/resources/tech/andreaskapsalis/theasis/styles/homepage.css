@@ -10,15 +10,24 @@
 .discovery { -fx-padding: 32; -fx-spacing: 24; }
 
 .empty-state {
-    -fx-min-height: 256;
+    -fx-padding: 32 32 128 32;
     -fx-alignment: center;
-    -fx-spacing: 4;
     -fx-background-color: white;
     -fx-background-radius: 8;
-    -fx-border-color: -line-strong;
-    -fx-border-style: dashed;
+    -fx-border-color: -line;
     -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
 }
+.empty-badge {
+    -fx-min-width: 64; -fx-min-height: 64; -fx-max-width: 64; -fx-max-height: 64;
+    -fx-background-color: -tint-2, -tint;
+    -fx-background-insets: -8, 0;
+    -fx-background-radius: 99;
+}
+.empty-badge .ikonli-font-icon { -fx-icon-size: 24; -fx-icon-color: -subtle; }
+.empty-criteria { -fx-alignment: center; -fx-hgap: 8; -fx-vgap: 8; }
+.empty-chip { -fx-padding: 4 12; -fx-graphic-text-gap: 6; }
+.empty-chip .ikonli-font-icon { -fx-icon-color: -subtle; }
 
 .featured-poster {
     -fx-min-height: 320;
