@@ -19,6 +19,7 @@ import lombok.NoArgsConstructor;
  *       και "short" (ύψος), και όλες οι αλλαγές στο layout γίνονται στο CSS (πχ {@code .narrow .sidebar { ... }}).</li>
  *   <li>Grid με όσες στήλες χωράνε (αυτό δεν γίνεται μόνο με CSS).</li>
  * </ul>
+ * (!) Γράφτηκε εκτεταμένα από το Opus 5.5
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Responsive {
@@ -41,7 +42,7 @@ public final class Responsive {
     }
 
     private static void toggleStyleClass(Parent root, String styleClass, boolean on) {
-        if (root.getStyleClass().contains(styleClass) == on) return; // ήδη σωστό, αποφεύγουμε άσκοπο restyle
+        if (root.getStyleClass().contains(styleClass) == on) return;
         if (on) root.getStyleClass().add(styleClass);
         else root.getStyleClass().remove(styleClass);
     }
@@ -73,7 +74,7 @@ public final class Responsive {
 
         grid.getRowConstraints().clear();
         for (int i = 0; i < cells.size(); i++) {
-            GridPane.setConstraints(cells.get(i), i % columns, i / columns); // στήλη, γραμμή
+            GridPane.setConstraints(cells.get(i), i % columns, i / columns);
             if (i % columns == 0) {
                 RowConstraints row = new RowConstraints();
                 row.setVgrow(Priority.ALWAYS);
