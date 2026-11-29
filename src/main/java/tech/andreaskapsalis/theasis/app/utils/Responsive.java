@@ -15,6 +15,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.VBox;
 import javafx.scene.transform.Scale;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -153,12 +154,19 @@ public final class Responsive {
     /**
      * Μικραίνει ολόκληρο το content (που έχει σταθερό μέγεθος) ώστε να χωράει πάντα σε πλάτος μέσα στο scroll pane.
      * Σε ύψος μικραίνει μέχρι το minHeightScale και από εκεί και πέρα απλά κάνει scroll.
-     * Δεν μεγαλώνει ποτέ πάνω από το κανονικό του.
+     * Δεν μεγαλώνει ποτέ πάνω από το κανονικό του, και σε χαμηλά παράθυρα (laptops) πάνω από το shortMaxScale.
      * (!) Το content πρέπει να είναι μέσα σε Group για να πιάνει χώρο ανάλογα με το scale.
      *
-     * @param container ο κόμβος μέσα στο scroll pane, για να αφαιρεθεί το padding του
+     * @param container ο VBox μέσα στο scroll pane, για να αφαιρεθεί το padding και το spacing του
+     * @param reserved  άλλα children του container (πχ ένα panel από κάτω) που πρέπει να χωράνε μαζί με το content
      */
-    public static void fitToViewport(Region content, ScrollPane scroll, Region container, double minHeightScale) {
+    public static void fitToViewport(
+            Region content,
+            ScrollPane scroll,
+            VBox container,
+            double minHeightScale,
+            double shortMaxScale,
+            Region... reserved) {
         Scale scale = new Scale(1, 1, 0, 0);
         content.getTransforms().add(scale);
 
@@ -167,16 +175,42 @@ public final class Responsive {
             Insets padding = container.getPadding();
             double availableWidth = viewport.getWidth() - padding.getLeft() - padding.getRight();
             double availableHeight = viewport.getHeight() - padding.getTop() - padding.getBottom();
+            for (Region region : reserved) {
+                availableHeight -= region.prefHeight(-1) + container.getSpacing();
+            }
             double width = content.prefWidth(-1);
             double height = content.prefHeight(-1);
             if (availableWidth <= 0 || availableHeight <= 0 || width <= 0 || height <= 0) return;
 
+            boolean shortWindow = scroll.getScene() != null && scroll.getScene().getHeight() < SHORT_HEIGHT;
+            double maxScale = shortWindow ? shortMaxScale : 1;
             double heightFit = Math.max(availableHeight / height, minHeightScale);
-            double factor = Math.min(1, Math.min(availableWidth / width, heightFit));
+            double factor = Math.min(maxScale, Math.min(availableWidth / width, heightFit));
             scale.setX(factor);
             scale.setY(factor);
         };
         scroll.viewportBoundsProperty().addListener(o -> fit.run());
         content.layoutBoundsProperty().addListener(o -> fit.run());
+        for (Region region : reserved) region.heightProperty().addListener(o -> fit.run());
+    }
+
+    /**
+     * Το target έχει το πλάτος που πιάνει τώρα το source (μαζί με το scale του), αλλά όχι λιγότερο από minWidth
+     * (ή όσο χωράει στο container) για να μη στριμώχνεται το περιεχόμενό του.
+     */
+    public static void matchWidth(Region target, Region source, Region container, double minWidth) {
+        Runnable update = () -> {
+            Insets padding = container.getPadding();
+            double available = container.getWidth() - padding.getLeft() - padding.getRight();
+            // layoutBounds (χωρίς σκιές) * scale
+            double width = source.getLayoutBounds().getWidth()
+                    * source.getLocalToParentTransform().getMxx();
+            if (available > 0) width = Math.min(available, Math.max(width, minWidth));
+            target.setPrefWidth(width);
+            target.setMaxWidth(width);
+        };
+        source.layoutBoundsProperty().addListener(o -> update.run());
+        source.localToParentTransformProperty().addListener(o -> update.run());
+        container.widthProperty().addListener(o -> update.run());
     }
 }

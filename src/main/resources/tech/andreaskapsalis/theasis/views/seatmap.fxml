@@ -59,7 +59,7 @@
     <center>
         <ScrollPane fx:id="mapScroll" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
             <VBox fx:id="seatMap" styleClass="seat-map">
-            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (δες SeatMapController.fitMap) -->
+            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (δες Responsive.fitToViewport) -->
             <Group>
             <VBox fx:id="mapColumn" maxWidth="-Infinity" styleClass="map-column">
             <VBox styleClass="map-card">
@@ -197,7 +197,10 @@
                     <Label text="Προτεινόμενη"><graphic><StackPane><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, recommended" /><Label styleClass="suggestion-badge, on-seat" StackPane.alignment="TOP_RIGHT"><graphic><FontIcon iconLiteral="fas-star" /></graphic></Label></StackPane></graphic></Label>
                 </HBox>
             </VBox>
+            </VBox>
+            </Group>
 
+            <!-- Λεπτομέρειες θέσης στο hover: έξω από τον χάρτη για να μη μικραίνει μαζί του και να μη τον μετακινεί -->
             <HBox fx:id="seatInfo" styleClass="seat-info" visible="false">
                 <HBox styleClass="seat-info-heading">
                     <Label fx:id="seatInfoTitle" styleClass="h2" text="Θέση C3" />
@@ -205,8 +208,6 @@
                 </HBox>
                 <HBox fx:id="seatInfoMetrics" HBox.hgrow="ALWAYS" />
             </HBox>
-            </VBox>
-            </Group>
             </VBox>
         </ScrollPane>
     </center>

@@ -23,7 +23,7 @@
 .show-meta > .show-when { -fx-text-fill: -ink; -fx-font-family: "Segoe UI Semibold"; }
 
 /* ---------- Seat map ---------- */
-.seat-map { -fx-padding: 16 32; -fx-alignment: center; }
+.seat-map { -fx-padding: 16 32; -fx-spacing: 12; -fx-alignment: center; }
 .map-card {
     -fx-padding: 20 48 16 48;
     -fx-alignment: top-center;
@@ -182,7 +182,6 @@ VBox.zone-cell > .caption {
 .legend > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
 
 /* ---------- Λεπτομέρειες θέσης (στο hover) ---------- */
-.map-column { -fx-spacing: 12; }
 .seat-info {
     -fx-spacing: 24;
     -fx-padding: 12 24;
@@ -269,3 +268,7 @@ VBox.zone-cell > .caption {
 .compact .seat-map { -fx-padding: 16 24; }
 .compact .show-meta { -fx-spacing: 16; }
 .narrow .sidebar { -fx-pref-width: 340; }
+.compact .seat-info { -fx-spacing: 16; -fx-padding: 10 20; }
+.compact .seat-info-heading { -fx-min-width: 190; -fx-pref-width: 190; }
+.compact .seat-metric { -fx-padding: 0 0 0 16; }
+.narrow .seat-metric > .label { -fx-content-display: text-only; }

@@ -118,7 +118,10 @@ public class SeatMapController {
     private Button continueBtn;
 
     // Κάτω από αυτό το scale ο χάρτης δεν μικραίνει άλλο για να χωρέσει σε ύψος, απλά κάνει scroll
-    private static final double MAP_MIN_HEIGHT_SCALE = 0.8;
+    private static final double MAP_MIN_HEIGHT_SCALE = 0.5;
+    // Στα laptops (χαμηλά παράθυρα) ο χάρτης μένει λίγο πιο μικρός από το κανονικό
+    private static final double MAP_SHORT_MAX_SCALE = 0.85;
+    private static final double SEAT_INFO_MIN_WIDTH = 820;
 
     private static final int MIN_TICKETS = 1;
     private static final int MAX_TICKETS = 4;
@@ -134,11 +137,17 @@ public class SeatMapController {
         fillPerformanceSection(SessionState.getSelectedPerformance(), showing);
         collectSeats(showing);
 
+        // Γεμίζουμε από την αρχή τις λεπτομέρειες θέσης (κρυφές) ώστε να μην αλλάζει το ύψος τους στο πρώτο hover
+        showSeatInfo(seatButtons.values().iterator().next());
+        seatInfo.setVisible(false);
+
         renderer = new SeatMapRenderer(seatRows, zoneBands, groupOverlay, seatButtons);
         renderer.watchLayout();
 
         // Οι θέσεις έχουν σταθερό μέγεθος, οπότε σε μικρές οθόνες μικραίνει όλος ο χάρτης για να χωράει
-        Responsive.fitToViewport(mapColumn, mapScroll, seatMap, MAP_MIN_HEIGHT_SCALE);
+        // μαζί με τις λεπτομέρειες θέσης από κάτω (που μένουν σε κανονικό μέγεθος)
+        Responsive.fitToViewport(mapColumn, mapScroll, seatMap, MAP_MIN_HEIGHT_SCALE, MAP_SHORT_MAX_SCALE, seatInfo);
+        Responsive.matchWidth(seatInfo, mapColumn, seatMap, SEAT_INFO_MIN_WIDTH);
 
         setTicketCount(1);
     }
