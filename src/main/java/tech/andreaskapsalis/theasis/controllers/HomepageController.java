@@ -33,9 +33,6 @@ public class HomepageController {
     private Slider priceSlider;
 
     @FXML
-    private Label priceLabel;
-
-    @FXML
     private Label greetingLabel;
 
     @FXML
@@ -69,9 +66,6 @@ public class HomepageController {
     private Label maxPriceLabel;
 
     @FXML
-    private Label minPriceLabel;
-
-    @FXML
     private HeaderController headerController;
 
     private static final Map<String, Image> THUMBNAILS = new HashMap<>();
@@ -94,14 +88,24 @@ public class HomepageController {
                 SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
         greetingLabel.setText("Γειά σου, " + greetingName + "!");
 
-        // Φτιάχνουμε την default featured παράσταση και το default grid + τα price labels στο price range
+        // Το πάνω όριο του slider είναι η πιο ακριβή τιμή απ'όλες τις παραστάσεις
+        int highestPrice = performanceList.stream()
+                .flatMap(p -> p.getPrices().values().stream())
+                .mapToInt(Integer::intValue)
+                .max()
+                .orElseThrow();
+        priceSlider.setMax(highestPrice);
+        priceSlider.setValue(highestPrice);
+        maxPriceLabel.setText("έως €" + highestPrice);
+
+        // Φτιάχνουμε την default featured παράσταση και το default grid
         refresh();
 
         priceSlider.valueProperty().addListener((obs, o, n) -> {
             paintSliderFill();
             // Το value αλλάζει όσο σέρνεις το slider και κάνουμε refresh μόνο όταν αλλάξει η τιμή
             if (o.intValue() == n.intValue()) return;
-            priceLabel.setText("€" + n.intValue());
+            maxPriceLabel.setText("έως €" + n.intValue());
             refresh();
         });
         priceSlider.skinProperty().addListener((obs, o, n) -> paintSliderFill());
@@ -112,7 +116,7 @@ public class HomepageController {
         headerController.searchTextProperty().addListener((obs, oldV, newV) -> refresh());
     }
 
-    private void refreshPerformances() {
+    private void refresh() {
         List<Performance> filteredList = performanceList.stream()
                 .filter(genreFilter())
                 .filter(priceFilter())
@@ -164,43 +168,10 @@ public class HomepageController {
         emptyCriteria.getChildren().add(chip);
     }
 
-    private void refreshPriceStats() {
-        List<Performance> filteredList = performanceList.stream()
-                .filter(genreFilter())
-                .filter(priceFilter())
-                .filter(nameFilter())
-                .toList();
-
-        int maxPrice = (int) priceSlider.getValue();
-        int min = Integer.MAX_VALUE;
-        int max = 0;
-        for (Performance p : filteredList) {
-            for (int price : p.getPrices().values()) {
-                if (price > maxPrice) continue;
-                if (price < min) min = price;
-                if (price > max) max = price;
-            }
-        }
-
-        if (min == Integer.MAX_VALUE) {
-            minPriceLabel.setText("-");
-            maxPriceLabel.setText("-");
-            return;
-        }
-
-        minPriceLabel.setText("€" + min);
-        maxPriceLabel.setText("€" + max);
-    }
-
-    private void refresh() {
-        refreshPerformances();
-        refreshPriceStats();
-    }
-
     @FXML
     private void onClearFilters() {
         genreBox.setValue("Όλα");
-        priceSlider.setValue(40);
+        priceSlider.setValue(priceSlider.getMax());
         headerController.searchTextProperty().setValue("");
         refresh();
     }

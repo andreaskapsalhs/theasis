@@ -34,16 +34,12 @@
                 </ComboBox>
             </VBox>
             <VBox spacing="8">
+                <Label styleClass="field-label" text="Τιμή" />
+                <Slider fx:id="priceSlider" majorTickUnit="1" max="38" min="8" snapToTicks="true" value="38" />
                 <HBox>
-                    <Label styleClass="field-label" text="Τιμή από έως" />
+                    <Label styleClass="tiny, num" text="από €8" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="priceLabel" styleClass="field-label, num, price-value" text="€40" />
-                </HBox>
-                <Slider fx:id="priceSlider" majorTickUnit="1" max="40" min="8" snapToTicks="true" value="40" />
-                <HBox>
-                    <Label fx:id="minPriceLabel" styleClass="tiny, num" text="€8" />
-                    <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="maxPriceLabel" styleClass="tiny, num" text="€40" />
+                    <Label fx:id="maxPriceLabel" styleClass="tiny, num" text="έως €38" />
                 </HBox>
             </VBox>
             <Button onAction="#onClearFilters" styleClass="link, link-lg" text="Καθαρισμός φίλτρων" />

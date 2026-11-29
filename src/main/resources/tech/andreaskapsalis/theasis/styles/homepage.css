@@ -4,7 +4,6 @@
     -fx-padding: 24;
     -fx-border-color: transparent -line transparent transparent;
 }
-.price-value { -fx-text-fill: -brand; -fx-font-weight: bold; }
 .ink { -fx-text-fill: -ink; }
 
 .discovery { -fx-padding: 32; -fx-spacing: 24; }
