@@ -4,6 +4,7 @@ import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -113,7 +114,9 @@ public final class Utils {
         root.setPadding(new Insets(24));
         root.setStyle("-fx-background-color: transparent;");
 
-        Scene scene = new Scene(root);
+        // Σε Group για να πάρει το παράθυρο το μέγεθος του popup ΜΕΤΑ το scale
+        UiScale.apply(root);
+        Scene scene = new Scene(new Group(root));
         scene.setFill(Color.TRANSPARENT);
         scene.getStylesheets()
                 .add(Utils.class
