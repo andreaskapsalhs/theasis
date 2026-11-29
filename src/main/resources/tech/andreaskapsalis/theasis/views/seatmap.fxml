@@ -33,7 +33,7 @@
                         <Label fx:id="genreChip" styleClass="chip" text="Κωμωδία" />
                     </HBox>
                     <HBox styleClass="show-meta">
-                        <Label fx:id="dateLabel" styleClass="show-when" text="Πεμ 14 Νοε">
+                        <Label fx:id="dateLabel" styleClass="show-when" text="Πέμπτη 14 Νοέμβρη">
                             <graphic><FontIcon iconLiteral="far-calendar-alt" iconSize="14" /></graphic>
                         </Label>
                         <Label fx:id="timeLabel" styleClass="show-when" text="20:00">
@@ -45,7 +45,7 @@
                         <Label fx:id="hallLabel" text="Κεντρική Σκηνή">
                             <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="14" /></graphic>
                         </Label>
-                        <Label fx:id="durationLabel" text="1 ώρα 50'">
+                        <Label fx:id="durationLabel" text="1 ώρα και 50 λεπτά">
                             <graphic><FontIcon iconLiteral="fas-hourglass-half" iconSize="14" /></graphic>
                         </Label>
                     </HBox>

@@ -65,7 +65,7 @@
                                     <graphic><FontIcon iconLiteral="fas-map-marker-alt" iconSize="14" /></graphic>
                                 </Label>
                                 <Label styleClass="details-meta-sep" text="|" />
-                                <Label fx:id="durationLabel" styleClass="details-meta" text="1 ώρα 50'">
+                                <Label fx:id="durationLabel" styleClass="details-meta" text="1 ώρα και 50 λεπτά">
                                     <graphic><FontIcon iconLiteral="far-clock" iconSize="14" /></graphic>
                                 </Label>
                             </HBox>
@@ -91,7 +91,7 @@
                                     <graphic>
                                         <HBox prefWidth="${showing0.width - 32}" styleClass="showing-content">
                                             <VBox>
-                                                <Label styleClass="showing-date" text="Πεμ 14 Νοε" />
+                                                <Label styleClass="showing-date" text="Πέμπτη 14 Νοέμβρη" />
                                                 <Label styleClass="showing-time" text="20:00" />
                                             </VBox>
                                             <Region HBox.hgrow="ALWAYS" />
@@ -103,7 +103,7 @@
                                     <graphic>
                                         <HBox prefWidth="${showing1.width - 32}" styleClass="showing-content">
                                             <VBox>
-                                                <Label styleClass="showing-date" text="Σαβ 16 Νοε" />
+                                                <Label styleClass="showing-date" text="Σάββατο 16 Νοέμβρη" />
                                                 <Label styleClass="showing-time" text="20:00" />
                                             </VBox>
                                             <Region HBox.hgrow="ALWAYS" />

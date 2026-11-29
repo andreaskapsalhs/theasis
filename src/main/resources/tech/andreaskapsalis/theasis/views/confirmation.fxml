@@ -44,7 +44,7 @@
                         <VBox minWidth="0" styleClass="booking-info" HBox.hgrow="ALWAYS">
                             <Label fx:id="titleLabel" styleClass="h2" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true" />
                             <FlowPane hgap="20" vgap="4" styleClass="booking-meta">
-                                <Label fx:id="dateLabel" styleClass="booking-when" text="Πεμ 14 Νοε">
+                                <Label fx:id="dateLabel" styleClass="booking-when" text="Πέμπτη 14 Νοέμβρη">
                                     <graphic><FontIcon iconLiteral="far-calendar-alt" iconSize="14" /></graphic>
                                 </Label>
                                 <Label fx:id="timeLabel" styleClass="booking-when" text="20:00">

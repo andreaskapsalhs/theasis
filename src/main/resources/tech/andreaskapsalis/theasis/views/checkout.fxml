@@ -165,7 +165,7 @@
                 </StackPane>
                 <VBox minWidth="0" styleClass="summary-info" HBox.hgrow="ALWAYS">
                     <Label fx:id="summaryTitle" styleClass="title" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true" />
-                    <Label fx:id="summaryDate" styleClass="meta" text="Πεμ 14 Νοε, 20:00" />
+                    <Label fx:id="summaryDate" styleClass="meta" text="Πέμπτη 14 Νοέμβρη, 20:00" />
                     <Label fx:id="summaryVenue" styleClass="meta" text="Θέατρο Αθηνά, Κεντρική Σκηνή" />
                 </VBox>
             </HBox>

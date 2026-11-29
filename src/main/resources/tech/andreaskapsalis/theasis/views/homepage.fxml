@@ -93,7 +93,7 @@
                         <Label fx:id="featuredTitle" styleClass="h1" text="Ο Κατά Φαντασίαν Ασθενής" wrapText="true">
                             <VBox.margin><Insets top="12" /></VBox.margin>
                         </Label>
-                        <Label fx:id="featuredMeta" styleClass="featured-meta" text="Κωμωδία | Θέατρο Αθηνά | 1 ώρα 50'">
+                        <Label fx:id="featuredMeta" styleClass="featured-meta" text="Κωμωδία | Θέατρο Αθηνά | 1 ώρα και 50 λεπτά">
                             <VBox.margin><Insets top="8" /></VBox.margin>
                         </Label>
                         <Label fx:id="featuredDescription" maxHeight="96" styleClass="body-lg, featured-description" text="Ο Μολιέρος σε μια ξέφρενη παράσταση για έναν υποχόνδριο που φοβάται τα πάντα εκτός από τους γιατρούς του." wrapText="true">
