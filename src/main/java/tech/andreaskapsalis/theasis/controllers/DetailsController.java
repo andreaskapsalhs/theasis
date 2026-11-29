@@ -7,7 +7,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.effect.BlurType;
-import javafx.scene.effect.InnerShadow;
+import javafx.scene.effect.ColorAdjust;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
@@ -29,6 +31,9 @@ import tech.andreaskapsalis.theasis.data.Zone;
 public class DetailsController {
     @FXML
     private StackPane posterBox;
+
+    @FXML
+    private ImageView posterBackdrop;
 
     @FXML
     private ImageView posterImage;
@@ -67,7 +72,7 @@ public class DetailsController {
     private void initialize() {
         selectedPerformance = SessionState.getSelectedPerformance();
 
-        setPosterImage(posterBox, posterImage, Utils.loadThumbnail(selectedPerformance.getId()));
+        setPosterImage(posterBox, posterBackdrop, posterImage, Utils.loadThumbnail(selectedPerformance.getId()));
         titleLabel.setText(selectedPerformance.getTitle());
         venueLabel.setText(selectedPerformance.getVenue());
         durationLabel.setText(selectedPerformance.getDuration());
@@ -157,9 +162,31 @@ public class DetailsController {
         }
     }
 
-    private static void setPosterImage(StackPane box, ImageView view, Image image) {
-        view.setEffect(new InnerShadow(BlurType.GAUSSIAN, Color.rgb(0, 0, 0, 0.45), 24, 0, 0, 0));
-        Utils.fitCover(box, view, image, 8);
+    // Η αφίσα φαίνεται ολόκληρη στο κέντρο και τα κενά δεξιά κι αριστερά τα γεμίζει η ίδια εικόνα θολή
+    private static void setPosterImage(StackPane box, ImageView backdrop, ImageView view, Image image) {
+        GaussianBlur blur = new GaussianBlur(40);
+        blur.setInput(new ColorAdjust(0, 0, -0.35, 0)); // πιο σκούρα για να ξεχωρίζει η μπροστινή
+        backdrop.setEffect(blur);
+        // Λίγο μεγαλύτερη ώστε οι ξεθωριασμένες άκρες του blur να κόβονται απ'το clip του box
+        backdrop.setScaleX(1.25);
+        backdrop.setScaleY(1.25);
+        Utils.fitCover(box, backdrop, image, 8);
+
+        view.setImage(image);
+        view.setEffect(new DropShadow(BlurType.GAUSSIAN, Color.rgb(0, 0, 0, 0.45), 24, 0, 0, 0));
+
+        Runnable fit = () -> {
+            double scale = Math.min(box.getWidth() / image.getWidth(), box.getHeight() / image.getHeight());
+            double w = image.getWidth() * scale;
+            double h = image.getHeight() * scale;
+            view.setFitWidth(w);
+            view.setFitHeight(h);
+            view.setX((box.getWidth() - w) / 2);
+            view.setY((box.getHeight() - h) / 2);
+        };
+        box.widthProperty().addListener((obs, oldV, newV) -> fit.run());
+        box.heightProperty().addListener((obs, oldV, newV) -> fit.run());
+        fit.run();
     }
 
     @FXML

@@ -40,6 +40,7 @@
                     <StackPane fx:id="posterBox" styleClass="img-ph, rounded-lg, poster">
                         <Region styleClass="img-ph-cross" />
                         <Label text="IMAGEVIEW - ΑΦΙΣΑ ΠΑΡΑΣΤΑΣΗΣ" />
+                        <ImageView fx:id="posterBackdrop" cache="true" managed="false" preserveRatio="true" />
                         <ImageView fx:id="posterImage" managed="false" preserveRatio="true" />
                     </StackPane>
 
