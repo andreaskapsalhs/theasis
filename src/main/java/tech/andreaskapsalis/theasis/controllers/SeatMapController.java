@@ -120,7 +120,7 @@ public class SeatMapController {
         fillPerformanceSection(SessionState.getSelectedPerformance(), showing);
         collectSeats(showing);
 
-        // Γεμίζουμε από την αρχή τις λεπτομέρειες θέσης (κρυφές) ώστε να μην αλλάζει το ύψος τους στο πρώτο hover
+        // ώστε να μην αλλάζει το ύψος τους στο hover
         showSeatInfo(seatButtons.values().iterator().next());
         seatInfo.setOpacity(0);
 
@@ -301,9 +301,7 @@ public class SeatMapController {
 
             seat.hoverProperty().addListener((obs, wasHovered, hovered) -> {
                 if (hovered) showSeatInfo(seat);
-                // Με opacity και όχι visible: ένα invisible node δεν μετράει στο μέγεθος του Group (μαζί με τη σκιά
-                // του),
-                // οπότε ο χάρτης θα ξεπηδούσε κάθε φορά που εμφανίζεται/κρύβεται
+                // για να μην ξεπηδάει το seatmap container κάθε φορά που εμφανίζεται/κρύβεται το seat info container
                 else seatInfo.setOpacity(0);
             });
 
