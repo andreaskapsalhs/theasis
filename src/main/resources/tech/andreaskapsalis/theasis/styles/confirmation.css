@@ -76,3 +76,6 @@
 .booking-total {
     -fx-padding: 16 24;
 }
+
+/* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
+.narrow .confirmation { -fx-padding: 24 24 64 24; -fx-spacing: 24; }

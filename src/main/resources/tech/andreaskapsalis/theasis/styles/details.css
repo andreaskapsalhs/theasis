@@ -76,3 +76,6 @@
 }
 .zone-rows { -fx-text-fill: -subtle; }
 .zone-price { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 1.143em; }
+
+/* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
+.narrow .details { -fx-padding: 16 24 24 24; }

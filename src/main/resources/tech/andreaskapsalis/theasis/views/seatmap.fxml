@@ -3,6 +3,7 @@
 <!-- (!) Το layout αυτού του αρχείου έγινε με τη βοήθεια του Claude Opus 5.5 (Anthropic) -->
 
 <?import javafx.geometry.*?>
+<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
@@ -56,9 +57,11 @@
 
     <!-- Seat map -->
     <center>
-        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
-            <VBox styleClass="seat-map">
-            <VBox maxWidth="-Infinity" styleClass="map-column">
+        <ScrollPane fx:id="mapScroll" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
+            <VBox fx:id="seatMap" styleClass="seat-map">
+            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (δες SeatMapController.fitMap) -->
+            <Group>
+            <VBox fx:id="mapColumn" maxWidth="-Infinity" styleClass="map-column">
             <VBox styleClass="map-card">
                 <!-- Σκηνή -->
                 <StackPane styleClass="stage-shape">
@@ -203,6 +206,7 @@
                 <HBox fx:id="seatInfoMetrics" HBox.hgrow="ALWAYS" />
             </HBox>
             </VBox>
+            </Group>
             </VBox>
         </ScrollPane>
     </center>

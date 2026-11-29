@@ -85,3 +85,7 @@
     -fx-border-color: -line-soft transparent -line-soft transparent;
 }
 .summary-line { -fx-padding: 8 0; -fx-alignment: center-left; }
+
+/* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
+.narrow .checkout { -fx-padding: 24 24 64 24; }
+.narrow .summary-panel { -fx-pref-width: 340; }

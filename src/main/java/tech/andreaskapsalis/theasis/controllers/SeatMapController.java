@@ -15,6 +15,7 @@ import javafx.scene.ImageCursor;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -29,6 +30,7 @@ import tech.andreaskapsalis.theasis.app.seatmap.SeatMapRenderer;
 import tech.andreaskapsalis.theasis.app.seatmap.SeatMapRenderer.SeatMark;
 import tech.andreaskapsalis.theasis.app.seatmap.SeatSuggester;
 import tech.andreaskapsalis.theasis.app.seatmap.SeatSuggester.Suggestion;
+import tech.andreaskapsalis.theasis.app.utils.Responsive;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
@@ -63,6 +65,15 @@ public class SeatMapController {
 
     @FXML
     private Label durationLabel;
+
+    @FXML
+    private ScrollPane mapScroll;
+
+    @FXML
+    private VBox seatMap;
+
+    @FXML
+    private VBox mapColumn;
 
     @FXML
     private Pane zoneBands;
@@ -106,6 +117,9 @@ public class SeatMapController {
     @FXML
     private Button continueBtn;
 
+    // Κάτω από αυτό το scale ο χάρτης δεν μικραίνει άλλο για να χωρέσει σε ύψος, απλά κάνει scroll
+    private static final double MAP_MIN_HEIGHT_SCALE = 0.8;
+
     private static final int MIN_TICKETS = 1;
     private static final int MAX_TICKETS = 4;
     private int ticketCount = 1;
@@ -122,6 +136,9 @@ public class SeatMapController {
 
         renderer = new SeatMapRenderer(seatRows, zoneBands, groupOverlay, seatButtons);
         renderer.watchLayout();
+
+        // Οι θέσεις έχουν σταθερό μέγεθος, οπότε σε μικρές οθόνες μικραίνει όλος ο χάρτης για να χωράει
+        Responsive.fitToViewport(mapColumn, mapScroll, seatMap, MAP_MIN_HEIGHT_SCALE);
 
         setTicketCount(1);
     }

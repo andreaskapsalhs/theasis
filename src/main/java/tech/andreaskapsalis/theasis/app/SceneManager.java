@@ -9,8 +9,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import tech.andreaskapsalis.theasis.app.utils.Responsive;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
-import tech.andreaskapsalis.theasis.app.utils.UiScale;
 
 /**
  * Στατική κλάση για να αλλάζουμε scenes.
@@ -20,11 +20,9 @@ import tech.andreaskapsalis.theasis.app.utils.UiScale;
 public final class SceneManager {
     private static final String BASE_DIR = "/tech/andreaskapsalis/theasis/";
     private static Stage stage;
-    private static final UiScale.ScaledRoot scaledRoot = new UiScale.ScaledRoot();
 
     public static void initialize(Stage primaryStage) {
         stage = primaryStage;
-        UiScale.scalePopups();
     }
 
     private static Parent loadScene(String view) {
@@ -40,9 +38,13 @@ public final class SceneManager {
         // Τσέκαρεις εάν είναι authenticated πάντα
         if (!view.equals("login") && !SessionState.isLoggedIn()) view = "login";
 
-        // Το FXML μπαίνει μέσα στο ScaledRoot για να κλιμακώνεται ανάλογα με το μέγεθος του παραθύρου
         Parent root = loadScene(view);
-        scaledRoot.setContent(root);
-        if (stage.getScene() == null) stage.setScene(new Scene(scaledRoot));
+        if (stage.getScene() == null) {
+            Scene scene = new Scene(root);
+            Responsive.install(scene);
+            stage.setScene(scene);
+        } else {
+            stage.getScene().setRoot(root);
+        }
     }
 }

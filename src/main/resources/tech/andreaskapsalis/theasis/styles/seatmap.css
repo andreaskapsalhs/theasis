@@ -264,3 +264,8 @@ VBox.zone-cell > .caption {
     -fx-padding: 24;
     -fx-border-color: -line-soft transparent transparent transparent;
 }
+
+/* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
+.compact .seat-map { -fx-padding: 16 24; }
+.compact .show-meta { -fx-spacing: 16; }
+.narrow .sidebar { -fx-pref-width: 340; }
