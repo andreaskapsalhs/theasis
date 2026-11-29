@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import tech.andreaskapsalis.theasis.app.utils.Responsive;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
 
 /**
@@ -38,7 +39,12 @@ public final class SceneManager {
         if (!view.equals("login") && !SessionState.isLoggedIn()) view = "login";
 
         Parent root = loadScene(view);
-        if (stage.getScene() == null) stage.setScene(new Scene(root));
-        else stage.getScene().setRoot(root);
+        if (stage.getScene() == null) {
+            Scene scene = new Scene(root);
+            Responsive.install(scene);
+            stage.setScene(scene);
+        } else {
+            stage.getScene().setRoot(root);
+        }
     }
 }

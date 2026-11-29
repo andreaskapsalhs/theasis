@@ -66,7 +66,7 @@
 
 #showGrid { -fx-padding: 4 0 0 0; }
 .show-poster {
-    -fx-min-height: 112;
+    -fx-min-height: 154;
     -fx-border-width: 0 0 1 0;
     -fx-border-color: -line-soft;
     -fx-background-radius: 7 7 0 0;
@@ -77,3 +77,9 @@
 .show-stats .caption .ikonli-font-icon { -fx-icon-color: -brand; }
 .show-body .title { -fx-min-height: 2.714em; -fx-alignment: top-left; }
 .show-card:hover .title { -fx-text-fill: -brand; }
+
+/* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
+.narrow .filters { -fx-pref-width: 200; -fx-padding: 24 20; }
+.narrow .discovery { -fx-padding: 24; }
+.compact .show-poster { -fx-min-height: 147; }
+.narrow .show-poster { -fx-min-height: 164; }

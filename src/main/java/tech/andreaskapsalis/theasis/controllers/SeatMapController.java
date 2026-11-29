@@ -120,6 +120,10 @@ public class SeatMapController {
         fillPerformanceSection(SessionState.getSelectedPerformance(), showing);
         collectSeats(showing);
 
+        // ώστε να μην αλλάζει το ύψος τους στο hover
+        showSeatInfo(seatButtons.values().iterator().next());
+        seatInfo.setOpacity(0);
+
         renderer = new SeatMapRenderer(seatRows, zoneBands, groupOverlay, seatButtons);
         renderer.watchLayout();
 
@@ -297,7 +301,8 @@ public class SeatMapController {
 
             seat.hoverProperty().addListener((obs, wasHovered, hovered) -> {
                 if (hovered) showSeatInfo(seat);
-                else seatInfo.setVisible(false);
+                // για να μην ξεπηδάει το seatmap container κάθε φορά που εμφανίζεται/κρύβεται το seat info container
+                else seatInfo.setOpacity(0);
             });
 
             // custom cursor στο hover πάνω από κρατημένες θέσεις και hand στις ελεύθερες
@@ -327,7 +332,7 @@ public class SeatMapController {
                         buildMetric("fas-chair", "Άνεση", seat.getComfort()),
                         buildMetric("fas-chalkboard-teacher", "Απόσταση από σκηνή", distanceScore(seat)),
                         buildMetric("fas-walking", "Πρόσβαση", seat.getAccess()));
-        seatInfo.setVisible(true);
+        seatInfo.setOpacity(1);
     }
 
     private void fillPerformanceSection(Performance performance, Showing showing) {

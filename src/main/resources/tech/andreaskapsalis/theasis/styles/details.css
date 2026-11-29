@@ -3,6 +3,8 @@
 
 .details { -fx-padding: 24 32 32 32; }
 
+.details-content { -fx-max-width: 1440; }
+
 .poster {
     -fx-min-height: 360; -fx-pref-height: 360; -fx-max-height: 360;
     -fx-border-color: transparent;
@@ -76,3 +78,11 @@
 }
 .zone-rows { -fx-text-fill: -subtle; }
 .zone-price { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 1.143em; }
+
+/* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
+.narrow .details, .short .details { -fx-padding: 16 24 24 24; }
+.short .details-card { -fx-padding: 20; }
+.short .poster { -fx-min-height: 207; -fx-pref-height: 207; -fx-max-height: 207; }
+.narrow .poster { -fx-min-height: 200; -fx-pref-height: 200; -fx-max-height: 200; }
+.compact .details-content { -fx-max-width: 1306; }
+.narrow .details-content { -fx-max-width: 1088; }

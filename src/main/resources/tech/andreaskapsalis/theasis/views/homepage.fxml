@@ -150,8 +150,8 @@
                         </VBox>
                     </VBox>
                <rowConstraints>
-                  <RowConstraints percentHeight="50" vgrow="ALWAYS" />
-                  <RowConstraints percentHeight="50" vgrow="ALWAYS" />
+                  <RowConstraints vgrow="ALWAYS" />
+                  <RowConstraints vgrow="ALWAYS" />
                </rowConstraints>
                 </GridPane>
             </VBox>

@@ -20,6 +20,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import org.kordamp.ikonli.javafx.FontIcon;
 import tech.andreaskapsalis.theasis.app.SceneManager;
+import tech.andreaskapsalis.theasis.app.utils.Responsive;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
@@ -70,6 +71,9 @@ public class HomepageController {
 
     private static final Map<String, Image> THUMBNAILS = new HashMap<>();
 
+    // Το grid έχει όσες στήλες χωράνε, με κάρτες τουλάχιστον 260px (το πολύ 5)
+    private static final double MIN_CARD_WIDTH = 260;
+
     // Ό,τι δείχνουν τώρα η featured κάρτα και το grid
     private List<Performance> shownList;
     private Performance shownFeatured;
@@ -83,6 +87,7 @@ public class HomepageController {
     private void initialize() {
         // Διώχνουμε τα default placeholders απ'το FXML
         showGrid.getChildren().clear();
+        Responsive.autoColumns(showGrid, MIN_CARD_WIDTH, 5);
 
         String greetingName =
                 SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
@@ -239,9 +244,9 @@ public class HomepageController {
         List<Performance> rest = performanceList.stream()
                 .filter(p -> !p.getTitle().equalsIgnoreCase(featuredPerformanceTitle))
                 .toList();
-        for (int i = 0; i < rest.size(); i++) {
-            Node card = createPerformanceCard(rest.get(i));
-            showGrid.add(card, i % 5, i / 5); // στήλη = i % 5, γραμμή = i / 5
+        // Τις θέσεις στο grid τις βάζει το Responsive.autoColumns
+        for (Performance performance : rest) {
+            showGrid.getChildren().add(createPerformanceCard(performance));
         }
     }
 

@@ -3,6 +3,7 @@
 <!-- (!) Το layout αυτού του αρχείου έγινε με τη βοήθεια του Claude Opus 5.5 (Anthropic) -->
 
 <?import javafx.geometry.*?>
+<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
@@ -58,6 +59,8 @@
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
             <VBox styleClass="seat-map">
+            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (το scale μπαίνει από το seatmap.css) -->
+            <Group>
             <VBox maxWidth="-Infinity" styleClass="map-column">
             <VBox styleClass="map-card">
                 <!-- Σκηνή -->
@@ -195,7 +198,8 @@
                 </HBox>
             </VBox>
 
-            <HBox fx:id="seatInfo" styleClass="seat-info" visible="false">
+            <!-- Λεπτομέρειες θέσης στο hover: ίδιο πλάτος με τον χάρτη και μικραίνει μαζί του -->
+            <HBox fx:id="seatInfo" mouseTransparent="true" opacity="0" styleClass="seat-info">
                 <HBox styleClass="seat-info-heading">
                     <Label fx:id="seatInfoTitle" styleClass="h2" text="Θέση C3" />
                     <Label fx:id="seatInfoZone" styleClass="seat-info-chip" text="Ζώνη Β | €15" />
@@ -203,6 +207,7 @@
                 <HBox fx:id="seatInfoMetrics" HBox.hgrow="ALWAYS" />
             </HBox>
             </VBox>
+            </Group>
             </VBox>
         </ScrollPane>
     </center>

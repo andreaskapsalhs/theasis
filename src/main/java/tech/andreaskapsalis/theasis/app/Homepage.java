@@ -16,8 +16,8 @@ public class Homepage extends javafx.application.Application {
 
         stage.setTitle("Theasis");
         stage.getIcons().add(new Image(Homepage.class.getResourceAsStream(ICON)));
-        stage.setMinWidth(1200);
-        stage.setMinHeight(760);
+        stage.setMinWidth(900);
+        stage.setMinHeight(560);
         stage.setMaximized(true);
 
         String lastUserEmail = Config.getLastUserEmail();
