@@ -199,7 +199,7 @@
             </VBox>
 
             <!-- Λεπτομέρειες θέσης στο hover: ίδιο πλάτος με τον χάρτη και μικραίνει μαζί του -->
-            <HBox fx:id="seatInfo" styleClass="seat-info" visible="false">
+            <HBox fx:id="seatInfo" mouseTransparent="true" opacity="0" styleClass="seat-info">
                 <HBox styleClass="seat-info-heading">
                     <Label fx:id="seatInfoTitle" styleClass="h2" text="Θέση C3" />
                     <Label fx:id="seatInfoZone" styleClass="seat-info-chip" text="Ζώνη Β | €15" />

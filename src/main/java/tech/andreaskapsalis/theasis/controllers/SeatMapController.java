@@ -122,7 +122,7 @@ public class SeatMapController {
 
         // Γεμίζουμε από την αρχή τις λεπτομέρειες θέσης (κρυφές) ώστε να μην αλλάζει το ύψος τους στο πρώτο hover
         showSeatInfo(seatButtons.values().iterator().next());
-        seatInfo.setVisible(false);
+        seatInfo.setOpacity(0);
 
         renderer = new SeatMapRenderer(seatRows, zoneBands, groupOverlay, seatButtons);
         renderer.watchLayout();
@@ -301,7 +301,10 @@ public class SeatMapController {
 
             seat.hoverProperty().addListener((obs, wasHovered, hovered) -> {
                 if (hovered) showSeatInfo(seat);
-                else seatInfo.setVisible(false);
+                // Με opacity και όχι visible: ένα invisible node δεν μετράει στο μέγεθος του Group (μαζί με τη σκιά
+                // του),
+                // οπότε ο χάρτης θα ξεπηδούσε κάθε φορά που εμφανίζεται/κρύβεται
+                else seatInfo.setOpacity(0);
             });
 
             // custom cursor στο hover πάνω από κρατημένες θέσεις και hand στις ελεύθερες
@@ -331,7 +334,7 @@ public class SeatMapController {
                         buildMetric("fas-chair", "Άνεση", seat.getComfort()),
                         buildMetric("fas-chalkboard-teacher", "Απόσταση από σκηνή", distanceScore(seat)),
                         buildMetric("fas-walking", "Πρόσβαση", seat.getAccess()));
-        seatInfo.setVisible(true);
+        seatInfo.setOpacity(1);
     }
 
     private void fillPerformanceSection(Performance performance, Showing showing) {
