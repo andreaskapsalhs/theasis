@@ -7,8 +7,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
-import tech.andreaskapsalis.theasis.app.Config;
-import tech.andreaskapsalis.theasis.app.SessionState;
+import tech.andreaskapsalis.theasis.app.utils.Config;
+import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.User;
 

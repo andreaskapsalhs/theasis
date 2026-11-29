@@ -12,7 +12,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import tech.andreaskapsalis.theasis.app.SceneManager;
-import tech.andreaskapsalis.theasis.app.SessionState;
+import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Performance;

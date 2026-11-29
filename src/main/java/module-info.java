@@ -25,4 +25,9 @@ module tech.andreaskapsalis.theasis {
 
     opens tech.andreaskapsalis.theasis.app.utils to
             javafx.fxml;
+
+    exports tech.andreaskapsalis.theasis.app.seatmap;
+
+    opens tech.andreaskapsalis.theasis.app.seatmap to
+            javafx.fxml;
 }

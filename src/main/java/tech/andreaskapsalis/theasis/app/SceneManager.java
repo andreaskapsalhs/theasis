@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import tech.andreaskapsalis.theasis.app.utils.SessionState;
 
 /**
  * Στατική κλάση για να αλλάζουμε scenes.

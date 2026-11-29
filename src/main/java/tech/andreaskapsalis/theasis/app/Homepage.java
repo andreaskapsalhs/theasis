@@ -2,6 +2,8 @@ package tech.andreaskapsalis.theasis.app;
 
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import tech.andreaskapsalis.theasis.app.utils.Config;
+import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.User;
 

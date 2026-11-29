@@ -1,4 +1,4 @@
-package tech.andreaskapsalis.theasis.app;
+package tech.andreaskapsalis.theasis.app.utils;
 
 import java.io.IOException;
 import java.io.Reader;

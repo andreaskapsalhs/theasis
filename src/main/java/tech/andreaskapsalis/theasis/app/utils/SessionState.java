@@ -1,10 +1,11 @@
-package tech.andreaskapsalis.theasis.app;
+package tech.andreaskapsalis.theasis.app.utils;
 
 import java.util.List;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.data.Performance;
 import tech.andreaskapsalis.theasis.data.Seat;
 import tech.andreaskapsalis.theasis.data.Showing;

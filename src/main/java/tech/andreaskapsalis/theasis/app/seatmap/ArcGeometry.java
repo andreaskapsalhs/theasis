@@ -1,4 +1,4 @@
-package tech.andreaskapsalis.theasis.app.utils;
+package tech.andreaskapsalis.theasis.app.seatmap;
 
 import java.util.List;
 import javafx.geometry.Point2D;

@@ -1,9 +1,10 @@
-package tech.andreaskapsalis.theasis.app;
+package tech.andreaskapsalis.theasis.app.seatmap;
 
 import java.util.*;
 import java.util.stream.Collectors;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.data.Data;
 import tech.andreaskapsalis.theasis.data.Seat;
 
