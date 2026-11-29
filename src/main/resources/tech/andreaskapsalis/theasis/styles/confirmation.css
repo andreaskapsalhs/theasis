@@ -79,3 +79,9 @@
 
 /* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
 .narrow .confirmation { -fx-padding: 24 24 64 24; -fx-spacing: 24; }
+.short .confirmation { -fx-padding: 24 24 48 24; -fx-spacing: 20; }
+.short .success { -fx-spacing: 10; }
+.short .success-badge { -fx-min-width: 52; -fx-min-height: 52; -fx-max-width: 52; -fx-max-height: 52; }
+.short .success-badge .ikonli-font-icon { -fx-icon-size: 22; }
+.short .booking-show, .short .booking-tickets { -fx-padding: 20; }
+.short .booking-total { -fx-padding: 12 20; }

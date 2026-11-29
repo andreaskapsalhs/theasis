@@ -1,6 +1,8 @@
 package tech.andreaskapsalis.theasis.app.utils;
 
 import java.util.List;
+import java.util.function.Consumer;
+import javafx.beans.InvalidationListener;
 import javafx.collections.ListChangeListener;
 import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
@@ -21,7 +23,9 @@ import lombok.NoArgsConstructor;
  * Ό,τι έχει να κάνει με το responsiveness της εφαρμογής.
  * <ul>
  *   <li>Breakpoints: κάτι σαν τα media queries του CSS, βάζει στο root τα classes "compact" και "narrow"
- *       ώστε να αλλάζουμε το layout από το CSS (πχ {@code .narrow .sidebar { ... }}).</li>
+ *       (πλάτος) και "short" (ύψος) ώστε να αλλάζουμε το layout από το CSS (πχ {@code .narrow .sidebar { ... }}).
+ *       Στο common.css μικραίνουν και τα γράμματα, και επειδή όλα τα font sizes είναι σε em ακολουθούν όλα.</li>
+ *   <li>Μεγέθη ως ποσοστό του παραθύρου (πχ η αφίσα στα details).</li>
  *   <li>Grid με όσες στήλες χωράνε.</li>
  *   <li>Ελάχιστο ύψος ανάλογα με το πλάτος (για να κρατάνε αναλογία πχ οι αφίσες).</li>
  *   <li>Περιεχόμενο με σταθερό μέγεθος (πχ ο χάρτης θέσεων) που μικραίνει για να χωράει.</li>
@@ -31,11 +35,13 @@ import lombok.NoArgsConstructor;
 public final class Responsive {
     public static final double COMPACT_WIDTH = 1700; // πχ 1080p με 125% scaling
     public static final double NARROW_WIDTH = 1400; // πχ 1080p με 150% scaling
+    public static final double SHORT_HEIGHT = 900; // laptops (το 1440p είναι ~1370)
 
     /* ---------- Breakpoints ---------- */
 
     public static void install(Scene scene) {
         scene.widthProperty().addListener(o -> updateBreakpoints(scene));
+        scene.heightProperty().addListener(o -> updateBreakpoints(scene));
         scene.rootProperty().addListener(o -> updateBreakpoints(scene));
         updateBreakpoints(scene);
     }
@@ -45,6 +51,7 @@ public final class Responsive {
         double width = scene.getWidth();
         toggleStyleClass(root, "compact", width < COMPACT_WIDTH);
         toggleStyleClass(root, "narrow", width < NARROW_WIDTH);
+        toggleStyleClass(root, "short", scene.getHeight() < SHORT_HEIGHT);
     }
 
     private static void toggleStyleClass(Parent root, String styleClass, boolean on) {
@@ -96,6 +103,42 @@ public final class Responsive {
                 grid.getRowConstraints().add(row);
             }
         }
+    }
+
+    /* ---------- Ποσοστά του παραθύρου ---------- */
+
+    /** Το ύψος του node είναι fraction * (ύψος παραθύρου), από min έως max. */
+    public static void heightFromWindow(Region node, double fraction, double min, double max) {
+        onSceneSize(node, scene -> {
+            double height = Math.max(min, Math.min(max, scene.getHeight() * fraction));
+            node.setMinHeight(height);
+            node.setPrefHeight(height);
+            node.setMaxHeight(height);
+        });
+    }
+
+    /** Το node δεν γίνεται πιο φαρδύ από fraction * (πλάτος παραθύρου), ούτε από max. */
+    public static void maxWidthFromWindow(Region node, double fraction, double max) {
+        onSceneSize(node, scene -> node.setMaxWidth(Math.min(max, scene.getWidth() * fraction)));
+    }
+
+    // Τρέχει το update όταν μπει το node σε scene και κάθε φορά που αλλάζει το μέγεθος του παραθύρου
+    private static void onSceneSize(Node node, Consumer<Scene> update) {
+        InvalidationListener listener = o -> {
+            if (node.getScene() != null) update.accept(node.getScene());
+        };
+        node.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (oldScene != null) {
+                oldScene.widthProperty().removeListener(listener);
+                oldScene.heightProperty().removeListener(listener);
+            }
+            if (newScene != null) {
+                newScene.widthProperty().addListener(listener);
+                newScene.heightProperty().addListener(listener);
+                update.accept(newScene);
+            }
+        });
+        if (node.getScene() != null) update.accept(node.getScene());
     }
 
     /* ---------- Αναλογίες ---------- */

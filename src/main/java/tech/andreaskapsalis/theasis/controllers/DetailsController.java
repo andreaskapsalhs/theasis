@@ -21,6 +21,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import org.kordamp.ikonli.javafx.FontIcon;
 import tech.andreaskapsalis.theasis.app.SceneManager;
+import tech.andreaskapsalis.theasis.app.utils.Responsive;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
 import tech.andreaskapsalis.theasis.data.Data;
@@ -29,6 +30,13 @@ import tech.andreaskapsalis.theasis.data.Showing;
 import tech.andreaskapsalis.theasis.data.Zone;
 
 public class DetailsController {
+    private static final double POSTER_HEIGHT_FRACTION = 0.26;
+    private static final double CONTENT_WIDTH_FRACTION = 0.85;
+    private static final double MIN_SHOWING_WIDTH = 250;
+
+    @FXML
+    private VBox content;
+
     @FXML
     private StackPane posterBox;
 
@@ -72,6 +80,10 @@ public class DetailsController {
     private void initialize() {
         selectedPerformance = SessionState.getSelectedPerformance();
 
+        // Ίδιες αναλογίες με το 1440p (αφίσα ~26% του ύψους), αλλά με όρια για να μη γίνει πολύ μικρή/στενή
+        Responsive.heightFromWindow(posterBox, POSTER_HEIGHT_FRACTION, 200, 360);
+        Responsive.maxWidthFromWindow(content, CONTENT_WIDTH_FRACTION, 1440);
+
         setPosterImage(posterBox, posterBackdrop, posterImage, Utils.loadThumbnail(selectedPerformance.getId()));
         titleLabel.setText(selectedPerformance.getTitle());
         venueLabel.setText(selectedPerformance.getVenue());
@@ -100,8 +112,9 @@ public class DetailsController {
     }
 
     private void fillShowingsTable(Performance performance) {
-        // αφαιρούμε τις placeholder γραμμές του FXML (τα columnConstraints μένουν)
+        // αφαιρούμε τις placeholder γραμμές του FXML. 2 στήλες όταν χωράνε, αλλιώς 1 (για να μην κόβεται το κείμενο)
         showingGrid.getChildren().clear();
+        Responsive.autoColumns(showingGrid, MIN_SHOWING_WIDTH, 1, 2);
 
         List<Showing> showings = performance.getShowings();
         for (int i = 0; i < showings.size(); i++) {
@@ -134,7 +147,7 @@ public class DetailsController {
             // -32 λόγω του padding του κουμπιού (16 αριστερά και 16 δεξιά)
             button.widthProperty().addListener((obs, oldW, newW) -> content.setPrefWidth(newW.doubleValue() - 32));
 
-            showingGrid.add(button, i % 2, i / 2); // 2 στήλες
+            showingGrid.getChildren().add(button); // τη θέση τη βάζει το Responsive.autoColumns
         }
     }
 

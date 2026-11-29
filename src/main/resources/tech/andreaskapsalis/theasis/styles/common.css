@@ -46,6 +46,16 @@
     -fx-background-color: -canvas;
 }
 
+/* Responsive γράμματα (τα classes τα βάζει το Responsive.java). Όλα τα font sizes είναι σε em,
+   οπότε μικραίνουν όλα μαζί σε μικρότερες οθόνες */
+.root.compact {
+    -fx-font-size: 13px;
+}
+
+.root.narrow {
+    -fx-font-size: 12px;
+}
+
 .label {
     -fx-text-fill: -ink;
 }

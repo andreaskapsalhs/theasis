@@ -3,8 +3,8 @@
 
 .details { -fx-padding: 24 32 32 32; }
 
+/* Το ύψος της αφίσας το βάζει ο DetailsController ανάλογα με το παράθυρο (Responsive.heightFromWindow) */
 .poster {
-    -fx-min-height: 360; -fx-pref-height: 360; -fx-max-height: 360;
     -fx-border-color: transparent;
     -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.14), 8, 0, 0, 2);
 }
@@ -78,4 +78,5 @@
 .zone-price { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 1.143em; }
 
 /* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
-.narrow .details { -fx-padding: 16 24 24 24; }
+.narrow .details, .short .details { -fx-padding: 16 24 24 24; }
+.short .details-card { -fx-padding: 20; }
