@@ -35,7 +35,7 @@
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
             <VBox alignment="TOP_CENTER" styleClass="details">
-                <VBox fx:id="content" maxWidth="1440">
+                <VBox styleClass="details-content">
                     <!-- Poster -->
                     <StackPane fx:id="posterBox" styleClass="img-ph, rounded-lg, poster">
                         <Region styleClass="img-ph-cross" />

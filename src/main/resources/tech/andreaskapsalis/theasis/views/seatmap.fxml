@@ -57,11 +57,11 @@
 
     <!-- Seat map -->
     <center>
-        <ScrollPane fx:id="mapScroll" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
-            <VBox fx:id="seatMap" styleClass="seat-map">
-            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (δες Responsive.fitToViewport) -->
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
+            <VBox styleClass="seat-map">
+            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (το scale μπαίνει από το seatmap.css) -->
             <Group>
-            <VBox fx:id="mapColumn" maxWidth="-Infinity" styleClass="map-column">
+            <VBox maxWidth="-Infinity" styleClass="map-column">
             <VBox styleClass="map-card">
                 <!-- Σκηνή -->
                 <StackPane styleClass="stage-shape">

@@ -71,9 +71,8 @@ public class HomepageController {
 
     private static final Map<String, Image> THUMBNAILS = new HashMap<>();
 
-    // Το grid έχει όσες στήλες χωράνε (2 έως 5) και η αφίσα δεν γίνεται πιο κοντή από το μισό του πλάτους της
+    // Το grid έχει όσες στήλες χωράνε, με κάρτες τουλάχιστον 260px (το πολύ 5)
     private static final double MIN_CARD_WIDTH = 260;
-    private static final double MIN_POSTER_RATIO = 0.5;
 
     // Ό,τι δείχνουν τώρα η featured κάρτα και το grid
     private List<Performance> shownList;
@@ -88,7 +87,7 @@ public class HomepageController {
     private void initialize() {
         // Διώχνουμε τα default placeholders απ'το FXML
         showGrid.getChildren().clear();
-        Responsive.autoColumns(showGrid, MIN_CARD_WIDTH, 2, 5);
+        Responsive.autoColumns(showGrid, MIN_CARD_WIDTH, 5);
 
         String greetingName =
                 SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
@@ -303,7 +302,6 @@ public class HomepageController {
         card.getStyleClass().addAll("card", "show-card");
         card.setUserData(p.getId()); // για το onOpenPerformance
         card.setOnMouseClicked(this::onOpenPerformance); // αντί για onMouseClicked="#..." στο fxml
-        Responsive.minHeightFromWidth(card, poster, MIN_POSTER_RATIO);
         return card;
     }
 

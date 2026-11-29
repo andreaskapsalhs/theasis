@@ -265,10 +265,20 @@ VBox.zone-cell > .caption {
 }
 
 /* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
+/* Ο χάρτης έχει σταθερά μεγέθη θέσεων, οπότε σε μικρότερες οθόνες τον μικραίνουμε ολόκληρο.
+   Είναι μέσα σε Group στο FXML ώστε να πιάνει χώρο ανάλογα με το scale. Οι λεπτομέρειες θέσης
+   από κάτω έχουν το ίδιο πλάτος με τον χάρτη (σε μικρότερες οθόνες λίγο πιο φαρδιές για να χωράνε). */
+.seat-info { -fx-max-width: 1370; }
+.compact .map-column { -fx-scale-x: 0.72; -fx-scale-y: 0.72; }
+.compact .seat-info { -fx-max-width: 1060; }
+.narrow .map-column { -fx-scale-x: 0.51; -fx-scale-y: 0.51; }
+.narrow .seat-info { -fx-max-width: 880; }
+
 .compact .seat-map { -fx-padding: 16 24; }
 .compact .show-meta { -fx-spacing: 16; }
 .narrow .sidebar { -fx-pref-width: 340; }
 .compact .seat-info { -fx-spacing: 16; -fx-padding: 10 20; }
-.compact .seat-info-heading { -fx-min-width: 190; -fx-pref-width: 190; }
+.compact .seat-info-heading { -fx-min-width: 260; -fx-pref-width: 260; }
 .compact .seat-metric { -fx-padding: 0 0 0 16; }
 .narrow .seat-metric > .label { -fx-content-display: text-only; }
+.narrow .seat-info-heading { -fx-min-width: 250; -fx-pref-width: 250; }
