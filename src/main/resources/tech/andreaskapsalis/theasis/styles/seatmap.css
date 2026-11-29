@@ -23,7 +23,7 @@
 .show-meta > .show-when { -fx-text-fill: -ink; -fx-font-family: "Segoe UI Semibold"; }
 
 /* ---------- Seat map ---------- */
-.seat-map { -fx-padding: 16 32; -fx-spacing: 12; -fx-alignment: center; }
+.seat-map { -fx-padding: 16 32; -fx-alignment: center; }
 .map-card {
     -fx-padding: 20 48 16 48;
     -fx-alignment: top-center;
@@ -182,6 +182,7 @@ VBox.zone-cell > .caption {
 .legend > .label { -fx-text-fill: -muted; -fx-graphic-text-gap: 8; }
 
 /* ---------- Λεπτομέρειες θέσης (στο hover) ---------- */
+.map-column { -fx-spacing: 12; }
 .seat-info {
     -fx-spacing: 24;
     -fx-padding: 12 24;
@@ -265,20 +266,11 @@ VBox.zone-cell > .caption {
 }
 
 /* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
-/* Ο χάρτης έχει σταθερά μεγέθη θέσεων, οπότε σε μικρότερες οθόνες τον μικραίνουμε ολόκληρο.
-   Είναι μέσα σε Group στο FXML ώστε να πιάνει χώρο ανάλογα με το scale. Οι λεπτομέρειες θέσης
-   από κάτω έχουν το ίδιο πλάτος με τον χάρτη (σε μικρότερες οθόνες λίγο πιο φαρδιές για να χωράνε). */
-.seat-info { -fx-max-width: 1370; }
+/* Ο χάρτης (μαζί με τις λεπτομέρειες θέσης) έχει σταθερά μεγέθη, οπότε σε μικρότερες οθόνες τον μικραίνουμε
+   ολόκληρο. Είναι μέσα σε Group στο FXML ώστε να πιάνει χώρο ανάλογα με το scale. */
 .compact .map-column { -fx-scale-x: 0.72; -fx-scale-y: 0.72; }
-.compact .seat-info { -fx-max-width: 1060; }
 .narrow .map-column { -fx-scale-x: 0.51; -fx-scale-y: 0.51; }
-.narrow .seat-info { -fx-max-width: 880; }
 
 .compact .seat-map { -fx-padding: 16 24; }
 .compact .show-meta { -fx-spacing: 16; }
 .narrow .sidebar { -fx-pref-width: 340; }
-.compact .seat-info { -fx-spacing: 16; -fx-padding: 10 20; }
-.compact .seat-info-heading { -fx-min-width: 260; -fx-pref-width: 260; }
-.compact .seat-metric { -fx-padding: 0 0 0 16; }
-.narrow .seat-metric > .label { -fx-content-display: text-only; }
-.narrow .seat-info-heading { -fx-min-width: 250; -fx-pref-width: 250; }

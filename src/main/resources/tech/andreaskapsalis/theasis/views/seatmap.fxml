@@ -197,10 +197,8 @@
                     <Label text="Προτεινόμενη"><graphic><StackPane><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, recommended" /><Label styleClass="suggestion-badge, on-seat" StackPane.alignment="TOP_RIGHT"><graphic><FontIcon iconLiteral="fas-star" /></graphic></Label></StackPane></graphic></Label>
                 </HBox>
             </VBox>
-            </VBox>
-            </Group>
 
-            <!-- Λεπτομέρειες θέσης στο hover: έξω από τον χάρτη για να μη μικραίνει μαζί του και να μη τον μετακινεί -->
+            <!-- Λεπτομέρειες θέσης στο hover: ίδιο πλάτος με τον χάρτη και μικραίνει μαζί του -->
             <HBox fx:id="seatInfo" styleClass="seat-info" visible="false">
                 <HBox styleClass="seat-info-heading">
                     <Label fx:id="seatInfoTitle" styleClass="h2" text="Θέση C3" />
@@ -208,6 +206,8 @@
                 </HBox>
                 <HBox fx:id="seatInfoMetrics" HBox.hgrow="ALWAYS" />
             </HBox>
+            </VBox>
+            </Group>
             </VBox>
         </ScrollPane>
     </center>
