@@ -60,6 +60,7 @@ public class HeaderController {
     @FXML
     private void onLogout() {
         Config.setLastUserEmail(null);
+        Config.setLastUserPhone(null);
         SessionState.logout();
     }
 }

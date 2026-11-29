@@ -36,6 +36,14 @@ public final class Config {
         set("lastUserEmail", email);
     }
 
+    public static String getLastUserPhone() {
+        return properties.getProperty("lastUserPhone");
+    }
+
+    public static void setLastUserPhone(String phone) {
+        set("lastUserPhone", phone);
+    }
+
     // TODO: ΟΤΑΝ ΚΑΝΩ IMPLEMENT TA THEMES (!)
     //    public static String getTheme() {
     //        return properties.getProperty("theme", "light");

@@ -17,6 +17,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import tech.andreaskapsalis.theasis.app.SceneManager;
+import tech.andreaskapsalis.theasis.app.utils.Config;
 import tech.andreaskapsalis.theasis.app.utils.FormValidation;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
@@ -117,7 +118,7 @@ public class CheckoutController {
 
         nameField.setText(user.getName());
         emailField.setText(user.getEmail());
-        if (user.getPhone() != null) phoneField.setText(user.getPhone());
+        if (Config.getLastUserPhone() != null) phoneField.setText(Config.getLastUserPhone());
 
         summaryTitle.setText(performance.getTitle());
         summaryDate.setText(showing.getDate());
@@ -221,6 +222,8 @@ public class CheckoutController {
     @FXML
     private void onConfirm() {
         SessionState.getSelectedShowing().reserve(SessionState.getSelectedSeatsBasket());
+        Config.setLastUserPhone(phoneField.getText());
+
         SceneManager.showScene("confirmation");
     }
 }
