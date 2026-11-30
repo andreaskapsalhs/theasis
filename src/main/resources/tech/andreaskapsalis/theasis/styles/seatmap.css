@@ -267,10 +267,10 @@ VBox.zone-cell > .caption {
 }
 
 /* ---------- Responsive (τα classes τα βάζει το Responsive.java) ---------- */
-/* Ο χάρτης (μαζί με τις λεπτομέρειες θέσης) έχει σταθερά μεγέθη, οπότε σε μικρότερες οθόνες τον μικραίνουμε
-   ολόκληρο. Είναι μέσα σε Group στο FXML ώστε να πιάνει χώρο ανάλογα με το scale. */
-.compact .map-column { -fx-scale-x: 0.72; -fx-scale-y: 0.72; }
-.narrow .map-column { -fx-scale-x: 0.51; -fx-scale-y: 0.51; }
+/* Ο χάρτης (μαζί με τις λεπτομέρειες θέσης) έχει σταθερά μεγέθη και τον μικραίνει ολόκληρο ο SeatMapController
+   ώστε να χωράει στον διαθέσιμο χώρο. Γι'αυτό κρατάει σταθερό font: αλλιώς το μικρότερο font του .compact/.narrow
+   θα τον μίκραινε δεύτερη φορά. (!) Χωρίς -fx-scale εδώ, γιατί το CSS θα έπαιρνε προτεραιότητα από τον κώδικα */
+.map-column { -fx-font-size: 14px; }
 
 .compact .seat-map { -fx-padding: 16 24; }
 .compact .show-meta { -fx-spacing: 16; }

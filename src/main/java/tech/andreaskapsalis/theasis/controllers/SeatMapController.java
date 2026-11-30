@@ -10,11 +10,14 @@ import java.net.URL;
 import java.util.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Bounds;
+import javafx.geometry.Insets;
 import javafx.scene.Cursor;
 import javafx.scene.ImageCursor;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -68,6 +71,15 @@ public class SeatMapController {
     private Pane zoneBands;
 
     @FXML
+    private ScrollPane mapScroll;
+
+    @FXML
+    private VBox seatMap;
+
+    @FXML
+    private VBox mapColumn;
+
+    @FXML
     private VBox seatRows;
 
     @FXML
@@ -106,12 +118,18 @@ public class SeatMapController {
     @FXML
     private Button continueBtn;
 
+    @FXML
+    private Button clearBtn;
+
+    // Κάτω από αυτό τα νούμερα των θέσεων δεν διαβάζονται (16px * 0.65 ≈ 10px), οπότε ο χάρτης κάνει scroll
+    private static final double MIN_MAP_SCALE = 0.65;
+
     private static final int MIN_TICKETS = 1;
     private static final int MAX_TICKETS = 4;
     private int ticketCount = 1;
 
     private final Map<String, ToggleButton> seatButtons = new LinkedHashMap<>();
-    private final Set<String> selectedSeatIds = new HashSet<>();
+    private final Set<String> selectedSeatIds = new LinkedHashSet<>();
     private SeatMapRenderer renderer;
 
     @FXML
@@ -127,7 +145,38 @@ public class SeatMapController {
         renderer = new SeatMapRenderer(seatRows, zoneBands, groupOverlay, seatButtons);
         renderer.watchLayout();
 
-        setTicketCount(1);
+        // Το scale δεν αλλάζει τα boundsInLocal του mapColumn, οπότε δεν υπάρχει loop με τους listeners
+        mapScroll.viewportBoundsProperty().addListener(o -> fitMapToViewport());
+        mapColumn.boundsInLocalProperty().addListener(o -> fitMapToViewport());
+
+        List<Seat> previousSeats = SessionState.getSelectedSeats();
+        if (previousSeats.isEmpty()) {
+            setTicketCount(1);
+        } else {
+            // κράτα τα selected seats και ας κάνει back ο user
+            setTicketCount(previousSeats.size());
+            chooseSuggestion(previousSeats);
+        }
+    }
+
+    /**
+     * Μικραίνει τον χάρτη (μαζί με τις λεπτομέρειες θέσης) ώστε να χωράει ολόκληρος στο ορατό μέρος,
+     * χωρίς να τον μεγαλώνει πάνω από το φυσικό του μέγεθος ή να τον μικραίνει κάτω από το MIN_MAP_SCALE.
+     */
+    private void fitMapToViewport() {
+        Bounds viewport = mapScroll.getViewportBounds();
+        // boundsInLocal και όχι layoutBounds: περιλαμβάνει και τη σκιά της κάρτας, που πιάνει χώρο στο Group
+        Bounds natural = mapColumn.getBoundsInLocal();
+        if (natural.getWidth() <= 0 || natural.getHeight() <= 0) return;
+
+        Insets padding = seatMap.getPadding();
+        double availableWidth = viewport.getWidth() - padding.getLeft() - padding.getRight();
+        double availableHeight = viewport.getHeight() - padding.getTop() - padding.getBottom();
+
+        double fit = Math.min(availableWidth / natural.getWidth(), availableHeight / natural.getHeight());
+        double scale = Math.max(MIN_MAP_SCALE, Math.min(1, fit));
+        mapColumn.setScaleX(scale);
+        mapColumn.setScaleY(scale);
     }
 
     private void setTicketCount(int count) {
@@ -140,13 +189,17 @@ public class SeatMapController {
 
     // καλείται κάθε φορά που αλλάζουν οι θέσεις ή τα εισιτήρια
     private void updateSummary() {
+        List<Seat> seats = getSelectedSeats();
+        SessionState.setSelectedSeats(seats);
+
         // το μήνυμα "δεν έχεις επιλέξει θέσεις" φαίνεται μόνο όσο η επιλογή είναι άδεια
         boolean noSeats = selectedSeatIds.isEmpty();
         chipPane.setVisible(noSeats);
         chipPane.setManaged(noSeats);
+        clearBtn.setDisable(noSeats);
 
         continueBtn.setDisable(selectedSeatIds.size() != ticketCount);
-        totalLabel.setText("€" + SessionState.getSelectedPerformance().getTotalTicketsPrice(getSelectedSeats()));
+        totalLabel.setText("€" + SessionState.getSelectedPerformance().getTotalTicketsPrice(seats));
     }
 
     @FXML
@@ -181,28 +234,30 @@ public class SeatMapController {
 
     @FXML
     private void onIncrease() {
-        if (ticketCount < MAX_TICKETS) {
-            setTicketCount(ticketCount + 1);
-            // σε αλλαγή αριθμού εισιτηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
-            if (selectedSeatIds.size() < ticketCount) {
-                clearSelection();
-            }
-        } else {
-            showTicketCountError("Μέγιστος αριθμός εισιτηρίων: " + MAX_TICKETS + ".");
-        }
+        if (ticketCount < MAX_TICKETS) setTicketCount(ticketCount + 1);
+        else showTicketCountError("Μέγιστος αριθμός εισιτηρίων: " + MAX_TICKETS + ".");
     }
 
     @FXML
     private void onDecrease() {
         if (ticketCount > MIN_TICKETS) {
             setTicketCount(ticketCount - 1);
-            // σε αλλαγή αριθμού εισιτηρίων ενώ υπάρχουν selected τα απο-επιλέγουμε
+            // αν περισσεύουν θέσεις, φεύγει μόνο η τελευταία που επιλέχθηκε (γι'αυτό και η μετατροπή του
+            // selectedSeatIds σε LinkedHashSet)
             if (selectedSeatIds.size() > ticketCount) {
-                clearSelection();
+                String lastSeatId = null;
+                for (String seatId : selectedSeatIds) lastSeatId = seatId;
+                seatButtons.get(lastSeatId).setSelected(false);
+                selectedSeatIds.remove(lastSeatId);
+                updateSummary();
             }
-        } else {
-            showTicketCountError("Επίλεξε τουλάχιστον " + MIN_TICKETS + " εισιτήριο.");
-        }
+        } else showTicketCountError("Επίλεξε τουλάχιστον " + MIN_TICKETS + " εισιτήριο.");
+    }
+
+    @FXML
+    private void onClearSelection() {
+        Utils.hideNode(ticketCountError);
+        clearSelection();
     }
 
     @FXML
@@ -212,7 +267,6 @@ public class SeatMapController {
 
     @FXML
     private void onContinue() {
-        SessionState.setSelectedSeatsBasket(getSelectedSeats());
         SceneManager.showScene("checkout");
     }
 
@@ -226,6 +280,7 @@ public class SeatMapController {
         for (String seatId : selectedSeatIds) {
             seatButtons.get(seatId).setSelected(false);
         }
+
         selectedSeatIds.clear();
         updateSummary();
     }

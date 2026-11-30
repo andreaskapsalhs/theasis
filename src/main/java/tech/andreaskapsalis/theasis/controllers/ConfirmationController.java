@@ -59,10 +59,9 @@ public class ConfirmationController {
     private void initialize() {
         Performance performance = SessionState.getSelectedPerformance();
         Showing showing = SessionState.getSelectedShowing();
-        List<Seat> seats = SessionState.getSelectedSeatsBasket();
+        List<Seat> seats = SessionState.getSelectedSeats();
 
-        emailLabel.setText(
-                "Τα εισιτήρια στάλθηκαν στο " + SessionState.getCurrentUser().getEmail() + "!");
+        emailLabel.setText("Τα εισιτήρια στάλθηκαν στο " + SessionState.getBookingEmail() + "!");
 
         titleLabel.setText(performance.getTitle());
         dateLabel.setText(showing.getDate());
@@ -75,10 +74,12 @@ public class ConfirmationController {
         ticketCountLabel.setText(seats.size() == 1 ? "1 εισιτήριο" : seats.size() + " εισιτήρια");
         totalLabel.setText("€" + performance.getTotalTicketsPrice(seats));
         renderTicketGrid();
+
+        SessionState.clearBooking();
     }
 
     private void renderTicketGrid() {
-        List<Seat> seats = SessionState.getSelectedSeatsBasket();
+        List<Seat> seats = SessionState.getSelectedSeats();
 
         ticketGrid.getChildren().clear();
         for (int i = 0; i < seats.size(); i++) {

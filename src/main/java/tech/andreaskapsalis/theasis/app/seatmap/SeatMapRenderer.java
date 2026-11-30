@@ -61,6 +61,14 @@ public class SeatMapRenderer {
 
     // ξανασχεδιάζει τον χάρτη κάθε φορά που αλλάζει το layout
     public void watchLayout() {
+        // (!) Με βοήθεια από το Opus 5.5
+        // Με pickOnBounds τα HBox πιάνουν κλικ σε όλο το bounds τους, που μετά το bendRows περιλαμβάνει και
+        // τις ανεβασμένες θέσεις τους, οπότε "έκλεβαν" τα κλικ από το κάτω μέρος των θέσεων της από πάνω σειράς
+        for (Node row : seatRows.getChildren()) {
+            row.setPickOnBounds(false);
+            row.lookup(".seats").setPickOnBounds(false);
+        }
+
         groupOverlay.layoutBoundsProperty().addListener((obs, oldVal, newVal) -> drawGroupOutlines());
         seatRows.needsLayoutProperty().addListener((obs, oldVal, needsLayout) -> {
             if (needsLayout) return;
@@ -126,7 +134,9 @@ public class SeatMapRenderer {
         avgVisibility = avgVisibility / seats.size();
         avgComfort = avgComfort / seats.size();
         HBox scores = new HBox(
-                buildScore("Τιμή", avgPrice), buildScore("Ορατότητα", avgVisibility), buildScore("Άνεση", avgComfort));
+                buildScore("Οικονομία", avgPrice),
+                buildScore("Ορατότητα", avgVisibility),
+                buildScore("Άνεση", avgComfort));
         scores.getStyleClass().add("suggestion-scores");
         for (Node score : scores.getChildren()) {
             HBox.setHgrow(score, Priority.ALWAYS);

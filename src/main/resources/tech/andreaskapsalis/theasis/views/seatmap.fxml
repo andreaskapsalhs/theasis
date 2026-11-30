@@ -57,11 +57,12 @@
 
     <!-- Seat map -->
     <center>
-        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
-            <VBox styleClass="seat-map">
-            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (το scale μπαίνει από το seatmap.css) -->
+        <ScrollPane fx:id="mapScroll" fitToHeight="true" fitToWidth="true">
+            <VBox fx:id="seatMap" styleClass="seat-map">
+            <!-- Σε Group για να πιάνει χώρο ανάλογα με το scale (το scale το υπολογίζει ο SeatMapController) -->
             <Group>
-            <VBox maxWidth="-Infinity" styleClass="map-column">
+            <VBox fx:id="mapColumn" maxWidth="-Infinity" styleClass="map-column">
+            <StackPane>
             <VBox styleClass="map-card">
                 <!-- Σκηνή -->
                 <StackPane styleClass="stage-shape">
@@ -197,6 +198,13 @@
                     <Label text="Προτεινόμενη"><graphic><StackPane><ToggleButton focusTraversable="false" mouseTransparent="true" styleClass="seat, small, recommended" /><Label styleClass="suggestion-badge, on-seat" StackPane.alignment="TOP_RIGHT"><graphic><FontIcon iconLiteral="fas-star" /></graphic></Label></StackPane></graphic></Label>
                 </HBox>
             </VBox>
+            <!-- Πάνω από την κάρτα, ώστε να μη σπρώχνει τη σκηνή -->
+            <Button fx:id="clearBtn" disable="true" onAction="#onClearSelection" styleClass="clear-btn" text="Καθαρισμός επιλογών" StackPane.alignment="TOP_RIGHT">
+                <!-- ίδιο με το padding της .map-card: ευθυγραμμίζεται με τη σκηνή (πάνω) και το legend (δεξιά) -->
+                <StackPane.margin><Insets right="48" top="20" /></StackPane.margin>
+                <graphic><FontIcon iconLiteral="fas-eraser" /></graphic>
+            </Button>
+            </StackPane>
 
             <!-- Λεπτομέρειες θέσης στο hover: ίδιο πλάτος με τον χάρτη και μικραίνει μαζί του -->
             <HBox fx:id="seatInfo" mouseTransparent="true" opacity="0" styleClass="seat-info">

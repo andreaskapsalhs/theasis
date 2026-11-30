@@ -128,10 +128,10 @@ public class CheckoutController {
         if (Config.getLastUserPhone() != null) phoneField.setText(Config.getLastUserPhone());
 
         summaryTitle.setText(performance.getTitle());
-        summaryDate.setText(showing.getDate());
+        summaryDate.setText(showing.getDate() + " " + showing.getTime());
         summaryVenue.setText(performance.getVenue());
         renderSummarySeats();
-        totalLabel.setText("€" + performance.getTotalTicketsPrice(SessionState.getSelectedSeatsBasket()));
+        totalLabel.setText("€" + performance.getTotalTicketsPrice(SessionState.getSelectedSeats()));
 
         Utils.fitCover(thumbBox, thumbImage, Utils.loadThumbnail(performance.getId()), 4);
 
@@ -189,7 +189,7 @@ public class CheckoutController {
 
     private void renderSummarySeats() {
         Performance performance = SessionState.getSelectedPerformance();
-        List<Seat> seats = SessionState.getSelectedSeatsBasket();
+        List<Seat> seats = SessionState.getSelectedSeats();
 
         summarySeats.getChildren().clear();
         for (Seat seat : seats) {
@@ -245,7 +245,8 @@ public class CheckoutController {
 
     @FXML
     private void onConfirm() {
-        SessionState.getSelectedShowing().reserve(SessionState.getSelectedSeatsBasket());
+        SessionState.getSelectedShowing().reserve(SessionState.getSelectedSeats());
+        SessionState.setBookingEmail(emailField.getText());
         Config.setLastUserPhone(phoneField.getText());
 
         SceneManager.showScene("confirmation");
