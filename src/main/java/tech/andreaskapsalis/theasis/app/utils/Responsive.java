@@ -53,15 +53,24 @@ public final class Responsive {
      * βγαίνουν μόνες τους.
      */
     public static void autoColumns(GridPane grid, double minCellWidth, int maxColumns) {
+        autoColumns(grid, minCellWidth, maxColumns, 1);
+    }
+
+    /**
+     * Όπως το {@link #autoColumns(GridPane, double, int)}, αλλά το grid έχει πάντα τουλάχιστον minRows γραμμές
+     * (οι επιπλέον μένουν άδειες). Έτσι αν πχ μετά από filter μείνει μόνο μία γραμμή, οι κάρτες κρατάνε το ύψος
+     * που θα είχαν με minRows γραμμές αντί να τεντώνονται σε όλο το ύψος.
+     */
+    public static void autoColumns(GridPane grid, double minCellWidth, int maxColumns, int minRows) {
         Runnable layout = () -> {
             int fit = (int) ((grid.getWidth() + grid.getHgap()) / (minCellWidth + grid.getHgap()));
-            layoutGrid(grid, Math.max(1, Math.min(maxColumns, fit)));
+            layoutGrid(grid, Math.max(1, Math.min(maxColumns, fit)), minRows);
         };
         grid.widthProperty().addListener(o -> layout.run());
         grid.getChildren().addListener((ListChangeListener<Node>) c -> layout.run());
     }
 
-    private static void layoutGrid(GridPane grid, int columns) {
+    private static void layoutGrid(GridPane grid, int columns, int minRows) {
         List<Node> cells = grid.getChildren();
         if (grid.getColumnConstraints().size() != columns) {
             grid.getColumnConstraints().clear();
@@ -75,7 +84,18 @@ public final class Responsive {
         grid.getRowConstraints().clear();
         for (int i = 0; i < cells.size(); i++) {
             GridPane.setConstraints(cells.get(i), i % columns, i / columns);
-            if (i % columns == 0) {
+        }
+
+        int rows = (cells.size() + columns - 1) / columns;
+        if (rows < minRows) {
+            // Λίγες γραμμές: κάθε γραμμή (και οι άδειες) παίρνει το ίδιο ποσοστό του ύψους
+            for (int r = 0; r < minRows; r++) {
+                RowConstraints row = new RowConstraints();
+                row.setPercentHeight(100.0 / minRows);
+                grid.getRowConstraints().add(row);
+            }
+        } else {
+            for (int r = 0; r < rows; r++) {
                 RowConstraints row = new RowConstraints();
                 row.setVgrow(Priority.ALWAYS);
                 grid.getRowConstraints().add(row);

@@ -71,8 +71,10 @@ public class HomepageController {
 
     private static final Map<String, Image> THUMBNAILS = new HashMap<>();
 
-    // Το grid έχει όσες στήλες χωράνε, με κάρτες τουλάχιστον 260px (το πολύ 5)
+    // Το grid έχει όσες στήλες χωράνε, με κάρτες τουλάχιστον 260px (το πολύ 5), και τουλάχιστον 2 γραμμές ύψος
+    // ώστε με μία γραμμή αποτελεσμάτων να μην τεντώνονται οι κάρτες
     private static final double MIN_CARD_WIDTH = 260;
+    private static final int MIN_ROWS = 2;
 
     // Ό,τι δείχνουν τώρα η featured κάρτα και το grid
     private List<Performance> shownList;
@@ -87,7 +89,7 @@ public class HomepageController {
     private void initialize() {
         // Διώχνουμε τα default placeholders απ'το FXML
         showGrid.getChildren().clear();
-        Responsive.autoColumns(showGrid, MIN_CARD_WIDTH, 5);
+        Responsive.autoColumns(showGrid, MIN_CARD_WIDTH, 5, MIN_ROWS);
 
         String greetingName =
                 SessionState.getCurrentUser().getName().split(" ")[0].replace("ς", "");
