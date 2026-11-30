@@ -18,7 +18,7 @@ ___
 > [!IMPORTANT] 
 > Πρόκειται για demo και είναι επικεντρωμένη μόνο στο frontend, που είναι το θέμα του μαθήματος. Δεν υπάρχει backend και σύνδεση με database, όλα τα δεδομένα είναι dummy data και τα περισσότερα πλην των τίτλων, thumbnails και περιγραφών των παραστάσεων είναι φτιαγμένα μέσω LLMs.
 
-https://github.com/user-attachments/assets/f50bd11f-ea92-4607-a79e-4bb6c73fb00d
+<img src="docs/demo.gif" alt="Demo της εφαρμογής" width="700">
 
 ## 🎭 Το βασικό user journey:
 > [!TIP]
