@@ -220,7 +220,7 @@
                 <HBox alignment="CENTER_LEFT">
                     <Label styleClass="section-label" text="Αριθμός εισιτηρίων" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <HBox alignment="CENTER" styleClass="box, counter">
+                    <HBox alignment="CENTER" styleClass="surface, counter">
                         <Button onAction="#onDecrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-minus" iconSize="12" /></graphic></Button>
                         <Label fx:id="countLabel" styleClass="counter-value" text="2" />
                         <Button onAction="#onIncrease" styleClass="counter-btn"><graphic><FontIcon iconLiteral="fas-plus" iconSize="12" /></graphic></Button>

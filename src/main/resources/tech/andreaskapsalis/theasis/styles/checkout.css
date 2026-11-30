@@ -21,7 +21,7 @@
     -fx-label-padding: 0;
     -fx-text-fill: -ink;
     -fx-font-weight: 500;
-    -fx-background-color: -line-strong, white;
+    -fx-background-color: -control-line, white;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 8, 7;
     -fx-effect: dropshadow(gaussian, rgba(42, 36, 40, 0.08), 6, 0, 0, 1);
@@ -39,7 +39,7 @@
 }
 .pay-option:selected .ikonli-font-icon { -fx-icon-color: white; }
 .pay-option:focused {
-    -fx-background-color: -ring, -line-strong, white;
+    -fx-background-color: -ring, -control-line, white;
     -fx-background-insets: -3, 0, 1;
     -fx-background-radius: 11, 8, 7;
 }

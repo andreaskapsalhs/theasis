@@ -150,7 +150,7 @@ public class SeatMapRenderer {
         footer.getStyleClass().add("suggestion-footer");
 
         VBox card = new VBox(titleRow, seatTags, scores, footer);
-        card.getStyleClass().addAll("box", "suggestion");
+        card.getStyleClass().addAll("surface", "suggestion");
         return card;
     }
 

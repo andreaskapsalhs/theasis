@@ -32,7 +32,7 @@
     -fx-max-width: infinity;
     -fx-alignment: center-left;
     -fx-content-display: graphic-only;
-    -fx-background-color: -line-strong, white;
+    -fx-background-color: -control-line, white;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 8, 7;
     -fx-padding: 12 16;
@@ -42,7 +42,7 @@
 .showing:hover { -fx-background-color: -brand, -brand-tint; }
 .showing:pressed { -fx-background-color: -brand, -brand-tint-2; }
 .showing:focused {
-    -fx-background-color: -ring, -line-strong, white;
+    -fx-background-color: -ring, -control-line, white;
     -fx-background-insets: -3, 0, 1;
     -fx-background-radius: 11, 8, 7;
 }

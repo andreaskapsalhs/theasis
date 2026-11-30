@@ -131,7 +131,8 @@ VBox.zone-cell > .caption {
     -fx-background-insets: 0, 1;
     -fx-background-radius: 12, 11;
 }
-.seat.reserved .ikonli-font-icon { -fx-icon-color: -faint; }
+/* -subtle και όχι -control-line: πάνω στη σκουρότερη ρίγα το -control-line βγαίνει 2,96:1 */
+.seat.reserved .ikonli-font-icon { -fx-icon-color: -subtle; }
 
 .seat.recommended:hover, .seat.recommended {
     -fx-border-color: -gold;
@@ -214,7 +215,7 @@ VBox.zone-cell > .caption {
 .seat-metric > .dots { -fx-spacing: 6; }
 .seat-metric .rating-dot {
     -fx-min-width: 12; -fx-min-height: 12; -fx-max-width: 12; -fx-max-height: 12;
-    -fx-background-color: -faint, white;
+    -fx-background-color: -control-line, white;
     -fx-background-radius: 6;
 }
 .seat-metric .rating-dot.on { -fx-background-color: -ink; }

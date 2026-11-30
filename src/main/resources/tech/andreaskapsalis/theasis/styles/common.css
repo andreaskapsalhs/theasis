@@ -28,7 +28,7 @@
     -on-dark-muted: rgba(255, 255, 255, 0.74);
     -ring: rgba(134, 31, 61, 0.20);
 
-    -gold: #B8913F;
+    -gold: #A07D2C; /* 3,84:1 σε λευκό (Δ3:16: 3:1 για στοιχεία εκτός κειμένου) */
     -gold-deep: #6B4A12;
     -gold-tint: #FBF5E9;
     -gold-line: #E6D3A8;
@@ -256,6 +256,49 @@
     -fx-background-color: -ring, -brand-hover;
 }
 
+.btn-secondary {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: -control-line;
+    -fx-text-fill: -ink;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -tint;
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: -line-soft;
+}
+
+.btn-secondary:focused {
+    -fx-background-color: -ring, white;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 7, 4;
+}
+
+/* Καταστροφική ενέργεια σε popup επιβεβαίωσης (μαζί με .btn-secondary) */
+.btn-danger {
+    -fx-border-color: -error;
+    -fx-text-fill: -error;
+}
+
+.btn-danger:hover {
+    -fx-background-color: -error-bg;
+}
+
+.btn-danger:pressed {
+    -fx-background-color: #F8E1DD;
+}
+
+.btn-danger:focused {
+    -fx-background-color: -error-ring, white;
+}
+
+.btn-danger:focused:hover {
+    -fx-background-color: -error-ring, -error-bg;
+}
+
 .btn:disabled {
     -fx-opacity: 1;
     -fx-background-color: #E9E3E6;
@@ -298,6 +341,38 @@
     -fx-background-radius: 7, 4;
 }
 
+/* Δευτερεύουσα ενέργεια καθαρισμού (φίλτρα, επιλογές θέσεων) */
+.clear-btn {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -control-line;
+    -fx-border-radius: 4;
+    -fx-min-height: 32;
+    -fx-padding: 0 12;
+    -fx-font-size: 0.857em;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -muted;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+.clear-btn .ikonli-font-icon { -fx-icon-size: 12; }
+.clear-btn:hover {
+    -fx-background-color: -brand-tint;
+    -fx-border-color: -brand-line;
+    -fx-text-fill: -brand;
+}
+.clear-btn:pressed { -fx-background-color: -brand-tint-2; -fx-border-color: -brand; }
+.clear-btn:disabled { -fx-opacity: 1; -fx-border-color: -line-soft; -fx-text-fill: -faint; }
+.clear-btn:disabled .ikonli-font-icon { -fx-icon-color: -faint; }
+.clear-btn:focused {
+    -fx-background-color: -ring, white;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 7, 4;
+}
+.clear-btn:focused:hover { -fx-background-color: -ring, -brand-tint; }
+.clear-btn:hover .ikonli-font-icon { -fx-icon-color: -brand; }
+
 .link {
     -fx-background-color: transparent;
     -fx-padding: 0;
@@ -317,16 +392,6 @@
 
 .link:pressed {
     -fx-text-fill: -brand-press;
-}
-
-.link-lg {
-    -fx-font-size: 1em;
-    -fx-font-weight: 500;
-    -fx-padding: 8 0;
-}
-
-.link-lg:hover {
-    -fx-underline: true;
 }
 
 /* ---------- Πεδία ---------- */
@@ -473,6 +538,11 @@
     -fx-background-insets: 0, 1;
 }
 
+/* τετράγωνο με μικρή καμπύλη, ώστε να μη μοιάζει με το στρογγυλό radio */
+.check-box .box {
+    -fx-background-radius: 3, 2;
+}
+
 .radio-button:hover .radio, .check-box:hover .box {
     -fx-background-color: -ink, -tint-2;
 }
@@ -572,7 +642,9 @@
     -fx-icon-size: 16;
 }
 
-.box {
+/* (!) Όχι ".box": έτσι λέγεται και το τετράγωνο μέσα στο CheckBox του JavaFX, που έπαιρνε κι αυτό
+   radius 8 και έμοιαζε με radio button */
+.surface {
     -fx-background-color: white;
     -fx-border-color: -line;
     -fx-background-radius: 8;
@@ -778,7 +850,7 @@
     -fx-min-height: 24;
     -fx-max-width: 24;
     -fx-max-height: 24;
-    -fx-background-color: -line-strong, white;
+    -fx-background-color: -control-line, white;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 12;
 }

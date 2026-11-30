@@ -2,25 +2,13 @@
 
 <!-- (!) Το layout αυτού του αρχείου έγινε με τη βοήθεια του Claude Opus 5.5 (Anthropic) -->
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.*?>
 
-
-<BorderPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/details.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
+<BorderPane prefHeight="1080" prefWidth="1920" stylesheets="@../styles/common.css, @../styles/details.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.DetailsController">
     <top>
         <VBox>
             <fx:include source="header.fxml" />
@@ -118,8 +106,8 @@
                             </Region>
 
                             <!-- Zones -->
-                            <Label styleClass="h2" text="2. Επιλογή ζώνης και τιμής" />
-                            <VBox fx:id="zoneTable" styleClass="box, zone-table">
+                            <Label styleClass="h2" text="Επισκόπηση τιμών" />
+                            <VBox fx:id="zoneTable" styleClass="surface, zone-table">
                                 <VBox.margin><Insets top="12" /></VBox.margin>
                                 <HBox styleClass="zone-row, row-divider">
                                     <Label styleClass="zone-name" text="Ζώνη Α" />

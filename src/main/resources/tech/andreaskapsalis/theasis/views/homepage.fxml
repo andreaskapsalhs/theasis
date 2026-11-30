@@ -42,7 +42,9 @@
                     <Label fx:id="maxPriceLabel" styleClass="tiny, num" text="έως €38" />
                 </HBox>
             </VBox>
-            <Button onAction="#onClearFilters" styleClass="link, link-lg" text="Καθαρισμός φίλτρων" />
+            <Button maxWidth="Infinity" onAction="#onClearFilters" styleClass="clear-btn" text="Καθαρισμός φίλτρων">
+                <graphic><FontIcon iconLiteral="fas-eraser" /></graphic>
+            </Button>
         </VBox>
     </left>
 
