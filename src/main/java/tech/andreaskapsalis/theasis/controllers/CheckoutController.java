@@ -3,8 +3,10 @@ package tech.andreaskapsalis.theasis.controllers;
 import java.util.List;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
@@ -16,6 +18,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.TextFlow;
 import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.utils.Config;
 import tech.andreaskapsalis.theasis.app.utils.FormValidation;
@@ -32,7 +35,8 @@ public class CheckoutController {
     private static final String EMAIL_ERROR_MESSAGE = "Μη-έγκυρη διεύθυνση email.";
     private static final String PHONE_ERROR_MESSAGE = "Μη-έγκυρος αριθμός τηλεφώνου.";
     private static final String CARD_ERROR_MESSAGE = "Η κάρτα έχει 16 ψηφία.";
-    private static final String EXPIRY_ERROR_MESSAGE = "Μορφή ΜΜ/ΕΕ.";
+    private static final String EXPIRY_FORMAT_ERROR_MESSAGE = "Μορφή ΜΜ/ΕΕ.";
+    private static final String EXPIRED_CARD_ERROR_MESSAGE = "Η κάρτα έχει λήξει.";
     private static final String CVV_ERROR_MESSAGE = "3 ψηφία.";
 
     @FXML
@@ -85,6 +89,9 @@ public class CheckoutController {
 
     @FXML
     private Label termsError;
+
+    @FXML
+    private TextFlow termsText;
 
     @FXML
     private StackPane thumbBox;
@@ -143,7 +150,7 @@ public class CheckoutController {
         // η phoneField δέχεται μόνο ψηφία και έως 10
         FormValidation.restrictInput(phoneField, "\\d{0,10}");
         FormValidation.restrictInput(cardField, "\\d{0,16}");
-        FormValidation.restrictInput(expField, "\\d{0,2}|\\d{2}/\\d{0,2}");
+        FormValidation.formatExpiryInput(expField);
         FormValidation.restrictInput(cvvField, "\\d{0,3}");
 
         FormValidation.attachValidation(nameField, nameError, FormValidation::validateName, NAME_ERROR_MESSAGE);
@@ -151,10 +158,20 @@ public class CheckoutController {
         FormValidation.attachValidation(
                 phoneField, phoneError, FormValidation::validatePhoneNumber, PHONE_ERROR_MESSAGE);
         FormValidation.attachValidation(cardField, cardError, FormValidation::validateCardNumber, CARD_ERROR_MESSAGE);
-        FormValidation.attachValidation(expField, expError, FormValidation::validateExpiryDate, EXPIRY_ERROR_MESSAGE);
+        FormValidation.attachValidation(
+                expField,
+                expError,
+                FormValidation::validateExpiryDate,
+                value -> FormValidation.validateExpiryFormat(value)
+                        ? EXPIRED_CARD_ERROR_MESSAGE
+                        : EXPIRY_FORMAT_ERROR_MESSAGE);
         FormValidation.attachValidation(cvvField, cvvError, FormValidation::validateCvv, CVV_ERROR_MESSAGE);
 
         termsBox.selectedProperty().addListener((obs, wasSelected, isSelected) -> validateTerms());
+        // κλικ στο κείμενο αλλάζει το checkbox (όπως ένα label), εκτός αν πατήθηκε κάποιο από τα links
+        termsText.setOnMouseClicked(e -> {
+            if (!isInsideHyperlink((Node) e.getTarget())) termsBox.setSelected(!termsBox.isSelected());
+        });
 
         confirmButton
                 .disableProperty()
@@ -207,6 +224,13 @@ public class CheckoutController {
                 && FormValidation.validatePhoneNumber(phoneField.getText().trim())
                 && isCardValid
                 && termsBox.isSelected();
+    }
+
+    private boolean isInsideHyperlink(Node node) {
+        for (Node n = node; n != null && n != termsText; n = n.getParent()) {
+            if (n instanceof Hyperlink) return true;
+        }
+        return false;
     }
 
     private void validateTerms() {

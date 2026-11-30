@@ -60,7 +60,7 @@
     -fx-background-color: transparent;
 }
 
-.terms-text > .text { -fx-fill: -ink; }
+.terms-text > .text { -fx-fill: -ink; -fx-cursor: hand; }
 .terms-text > .hyperlink {
     -fx-padding: 0;
     -fx-text-fill: -brand;

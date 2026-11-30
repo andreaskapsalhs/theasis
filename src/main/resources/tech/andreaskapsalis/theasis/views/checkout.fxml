@@ -132,7 +132,7 @@
                         <VBox>
                             <HBox alignment="CENTER_LEFT" spacing="12">
                                 <CheckBox fx:id="termsBox" />
-                                <TextFlow styleClass="terms-text">
+                                <TextFlow fx:id="termsText" styleClass="terms-text">
                                     <Text text="Αποδέχομαι τους " />
                                     <Hyperlink text="όρους κράτησης" />
                                     <Text text=" και την " />
