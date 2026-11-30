@@ -7,6 +7,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import javafx.stage.Window;
+import tech.andreaskapsalis.theasis.app.SceneManager;
 import tech.andreaskapsalis.theasis.app.utils.Config;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
 import tech.andreaskapsalis.theasis.app.utils.Utils;
@@ -57,8 +59,22 @@ public class HeaderController {
         return new Image(url, 64, 64, true, true);
     }
 
+    // NOTE: οι θέσεις μένουν στο SessionState, οπότε η επιστροφή στην αρχική δεν χάνει τίποτα
+    @FXML
+    private void onLogoClick() {
+        if ("homepage".equals(SceneManager.getCurrentView())) return;
+        SceneManager.showScene("homepage");
+    }
+
     @FXML
     private void onLogout() {
+        String message = SessionState.hasSelectedSeats()
+                ? "Οι θέσεις που έχεις επιλέξει θα χαθούν. Είσαι σίγουρος;"
+                : "Είσαι σίγουρος ότι θέλεις να αποσυνδεθείς;";
+        Window owner = searchField.getScene().getWindow();
+        boolean confirmed = Utils.showConfirm(owner, "Αποσύνδεση", message, "Αποσύνδεση", "Γύρισε πίσω");
+        if (!confirmed) return;
+
         Config.setLastUserEmail(null);
         Config.setLastUserPhone(null);
         SessionState.logout();

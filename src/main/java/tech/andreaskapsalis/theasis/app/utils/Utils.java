@@ -1,5 +1,6 @@
 package tech.andreaskapsalis.theasis.app.utils;
 
+import java.util.concurrent.atomic.AtomicBoolean;
 import javafx.animation.PauseTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -34,6 +35,7 @@ public final class Utils {
     private static final String THUMBS_DIR = "/tech/andreaskapsalis/theasis/images/thumbnails/";
     private static final Duration ERROR_DURATION = Duration.seconds(5);
     private static final String HIDE_TIMER_KEY = "hideTimer";
+    private static final double POPUP_TEXT_MAX_WIDTH = 440;
 
     // Είναι στημένο να μην είναι null οπότε δεν χρειαζόμαστε null safety για το demo
     public static Image loadThumbnail(String performanceId) {
@@ -73,6 +75,24 @@ public final class Utils {
      * Κλείνει με το κουμπί enter ή escape.
      */
     public static void showError(Window owner, String title, String message) {
+        showPopup(owner, title, message, "Εντάξει", null);
+    }
+
+    /**
+     * Popup επιβεβαίωσης με δύο κουμπιά. Επιστρέφει true μόνο αν πατηθεί το κουμπί επιβεβαίωσης.
+     * (!) Το focus ξεκινάει στο κουμπί ακύρωσης, οπότε το enter, το space και το escape ακυρώνουν τη πράξη
+     */
+    public static boolean showConfirm(
+            Window owner, String title, String message, String confirmText, String cancelText) {
+        return showPopup(owner, title, message, confirmText, cancelText);
+    }
+
+    // Αν το cancelText είναι null βγαίνει μόνο το κουμπί επιβεβαίωσης (error popup)
+    private static boolean showPopup(
+            Window owner, String title, String message, String confirmText, String cancelText) {
+        // γιατί τα lambdas θέλουν effectively final boolean
+        AtomicBoolean confirmed = new AtomicBoolean(false);
+
         Stage stage = new Stage(StageStyle.TRANSPARENT);
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(owner);
@@ -90,21 +110,45 @@ public final class Utils {
         titleLabel.setMinWidth(Region.USE_PREF_SIZE);
         Label messageLabel = new Label(message);
         messageLabel.getStyleClass().addAll("body", "popup-message");
+        // Τα μικρά μηνύματα μένουν σε μία γραμμή, τα μεγάλα αναδιπλώνονται αντί να ανοίγουν πολύ το popup
         messageLabel.setWrapText(true);
-        messageLabel.setPrefWidth(0);
-        messageLabel.setMaxWidth(Double.MAX_VALUE);
+        messageLabel.setMaxWidth(POPUP_TEXT_MAX_WIDTH);
         VBox text = new VBox(8, titleLabel, messageLabel);
         HBox.setHgrow(text, Priority.ALWAYS);
 
         HBox top = new HBox(16, badge, text);
         top.setAlignment(Pos.TOP_LEFT);
 
-        Button ok = new Button("Εντάξει");
+        Button ok = new Button(confirmText);
         ok.getStyleClass().addAll("btn", "btn-primary", "popup-button");
-        ok.setDefaultButton(true);
-        ok.setOnAction(e -> stage.close());
-        HBox actions = new HBox(ok);
+        ok.setOnAction(e -> {
+            confirmed.set(true);
+            stage.close();
+        });
+        HBox actions = new HBox(12, ok);
         actions.setAlignment(Pos.CENTER_RIGHT);
+
+        // Το κουμπί που παίρνει το focus όταν ανοίγει το popup.
+        // Το focused κουμπί πατιέται με και με enter/space
+        // πριν φτάσει το enter στο default button, οπότε πρέπει να είναι η ασφαλής επιλογή
+        Button initialFocus = ok;
+
+        if (cancelText == null) {
+            ok.setDefaultButton(true);
+        } else {
+            // η έμφαση (primary) πάει στην ασφαλή επιλογή
+            // ενώ η καταστροφική (π.χ. το logout) είναι outline κόκκινο ώστε να ξεχωρίζει χωρίς να τραβάει το μάτι
+            // πρώτη
+            ok.getStyleClass().setAll("button", "btn", "btn-secondary", "btn-danger", "popup-button");
+
+            Button cancel = new Button(cancelText);
+            cancel.getStyleClass().addAll("btn", "btn-primary", "popup-button");
+            cancel.setDefaultButton(true);
+            cancel.setOnAction(e -> stage.close());
+            actions.getChildren().add(cancel);
+            initialFocus = cancel;
+        }
+        Button focusOnShow = initialFocus;
 
         VBox card = new VBox(24, top, actions);
         card.getStyleClass().add("popup-card");
@@ -127,6 +171,7 @@ public final class Utils {
         stage.setOnShown(e -> {
             stage.setX(owner.getX() + (owner.getWidth() - stage.getWidth()) / 2);
             stage.setY(owner.getY() + (owner.getHeight() - stage.getHeight()) / 2);
+            focusOnShow.requestFocus();
         });
 
         // blur στο από πίσω screen όσο είναι ανοιχτό το popup
@@ -136,6 +181,7 @@ public final class Utils {
         stage.setOnHidden(e -> backdrop.setEffect(previousEffect));
 
         stage.showAndWait();
+        return confirmed.get();
     }
 
     public static void showNode(Node node) {

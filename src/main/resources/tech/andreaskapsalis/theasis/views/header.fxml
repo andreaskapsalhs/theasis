@@ -8,9 +8,8 @@
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.*?>
 
-
-<HBox styleClass="app-header" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="tech.andreaskapsalis.theasis.controllers.HeaderController">
-    <Button styleClass="brand" text="Theasis">
+<HBox styleClass="app-header" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.HeaderController">
+    <Button onAction="#onLogoClick" styleClass="brand" text="Theasis">
         <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="20" /></graphic>
     </Button>
 

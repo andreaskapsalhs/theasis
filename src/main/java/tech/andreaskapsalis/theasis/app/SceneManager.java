@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import tech.andreaskapsalis.theasis.app.utils.Responsive;
 import tech.andreaskapsalis.theasis.app.utils.SessionState;
@@ -20,6 +21,9 @@ import tech.andreaskapsalis.theasis.app.utils.SessionState;
 public final class SceneManager {
     private static final String BASE_DIR = "/tech/andreaskapsalis/theasis/";
     private static Stage stage;
+
+    @Getter
+    private static String currentView;
 
     public static void initialize(Stage primaryStage) {
         stage = primaryStage;
@@ -39,6 +43,7 @@ public final class SceneManager {
         if (!view.equals("login") && !SessionState.isLoggedIn()) view = "login";
 
         Parent root = loadScene(view);
+        currentView = view;
         if (stage.getScene() == null) {
             Scene scene = new Scene(root);
             Responsive.install(scene);
