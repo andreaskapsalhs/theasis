@@ -213,7 +213,11 @@ public class SeatMapController {
         }
 
         if (seat.isSelected()) {
-            if (selectedSeatIds.size() >= ticketCount) {
+            // όταν έχουμε 1 ticket να αποεπιλέγει το παλιό και να το αντικαθιστά με το νέο
+            if (selectedSeatIds.size() == 1 && ticketCount == 1) {
+                clearSelection();
+                selectedSeatIds.add(seatId);
+            } else if (selectedSeatIds.size() >= ticketCount) {
                 seat.setSelected(false);
                 Utils.showError(
                         seat.getScene().getWindow(),

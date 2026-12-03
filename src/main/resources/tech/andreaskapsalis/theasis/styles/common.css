@@ -180,25 +180,52 @@
     -fx-background-color: transparent;
 }
 
+/* Η γωνία όταν φαίνονται και οι δύο μπάρες (αλλιώς μένει ένα γκρι τετράγωνο) */
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Scrollbar: λεπτό pill thumb χωρίς βελάκια, ίδιο σε όλες τις οθόνες ---------- */
 .scroll-bar {
     -fx-background-color: transparent;
-    -fx-padding: 2;
+    -fx-background-radius: 99;
+    -fx-padding: 3;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 12;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 12;
+}
+
+/* Ελαφρύ track μόνο στο hover, για να φαίνεται πού μπορείς να το "πιάσεις" */
+.scroll-bar:hover {
+    -fx-background-color: rgba(42, 36, 40, 0.05);
+}
+
+.scroll-bar > .track, .scroll-bar > .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
 }
 
 .scroll-bar > .thumb {
-    -fx-background-color: -line;
-    -fx-background-radius: 4;
+    -fx-background-color: -line-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 99;
 }
 
 .scroll-bar > .thumb:hover {
-    -fx-background-color: -line-strong;
+    -fx-background-color: -faint;
 }
 
 .scroll-bar > .thumb:pressed {
-    -fx-background-color: -control-line;
+    -fx-background-color: -subtle;
 }
 
 .scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
     -fx-padding: 0;
 }
 
