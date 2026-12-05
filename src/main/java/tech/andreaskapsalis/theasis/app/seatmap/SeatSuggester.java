@@ -194,12 +194,34 @@ public class SeatSuggester {
         return line;
     }
 
+    // Ο διάδρομος είναι ανάμεσα στην θέση 5 και την 6 (βλ. seats.yml)
+    private static final int LAST_SEAT_BEFORE_AISLE = 5;
+
+    private static boolean isSplitByAisle(List<Seat> group) {
+        return group.stream().anyMatch(seat -> seat.getNumber() <= LAST_SEAT_BEFORE_AISLE)
+                && group.stream().anyMatch(seat -> seat.getNumber() > LAST_SEAT_BEFORE_AISLE);
+    }
+
+    private static int groupPrice(List<Seat> group, Map<String, Integer> zonePrices) {
+        return group.stream().mapToInt(seat -> zonePrices.get(seat.getZone())).sum();
+    }
+
     private static List<Seat> findBestTogether(
             List<Seat> availableSeats, int ticketNum, SuggestionRules rules, Map<String, Integer> zonePrices) {
         List<Seat> bestGroup = List.of();
         double bestScore = -1;
 
-        for (List<Seat> group : getTogetherGroups(availableSeats, ticketNum)) {
+        List<List<Seat>> groups = getTogetherGroups(availableSeats, ticketNum);
+        // Οι τιμές στις οποίες υπάρχει group που δεν το χωρίζει ο διάδρομος
+        Set<Integer> unsplitPrices = groups.stream()
+                .filter(group -> !isSplitByAisle(group))
+                .map(group -> groupPrice(group, zonePrices))
+                .collect(Collectors.toSet());
+
+        for (List<Seat> group : groups) {
+            // Στην ίδια τιμή, το group που το χωρίζει ο διάδρομος απορρίπτεται ανεξάρτητα από το score
+            if (isSplitByAisle(group) && unsplitPrices.contains(groupPrice(group, zonePrices))) continue;
+
             double score = groupScore(group, rules, zonePrices);
             if (isTwoRowBlock(group)) score += BLOCK_BONUS_PER_SEAT * group.size();
             if (score > bestScore) {
