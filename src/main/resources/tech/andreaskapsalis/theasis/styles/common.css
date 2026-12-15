@@ -810,8 +810,13 @@
     -fx-cursor: hand;
 }
 
-.brand .ikonli-font-icon {
-    -fx-icon-color: -brand;
+/* Το σήμα του logo (logo.fxml), σε header και login */
+.logo-mark {
+    -fx-fill: -brand;
+}
+
+.logo-seat {
+    -fx-fill: #C9982F;
 }
 
 .brand:hover {

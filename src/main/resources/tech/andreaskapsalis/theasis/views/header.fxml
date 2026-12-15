@@ -10,7 +10,7 @@
 
 <HBox styleClass="app-header" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tech.andreaskapsalis.theasis.controllers.HeaderController">
     <Button onAction="#onLogoClick" styleClass="brand" text="Theasis">
-        <graphic><FontIcon iconLiteral="fas-theater-masks" iconSize="20" /></graphic>
+        <graphic><fx:include source="logo.fxml" /></graphic>
     </Button>
 
     <StackPane alignment="CENTER_LEFT" maxWidth="320" prefWidth="320" styleClass="header-search, icon-field">

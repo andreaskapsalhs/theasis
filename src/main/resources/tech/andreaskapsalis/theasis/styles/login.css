@@ -52,7 +52,6 @@
 }
 
 .brand-lg { -fx-graphic-text-gap: 8; }
-.brand-lg .ikonli-font-icon { -fx-icon-color: -brand; }
 
 .demo-box {
     -fx-background-color: -panel;

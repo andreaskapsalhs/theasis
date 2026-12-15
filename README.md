@@ -1,5 +1,8 @@
 <h1 align="center">
-  <img src="docs/logo.svg" alt="Theasis" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo.svg" alt="Theasis" width="360">
+  </picture>
 </h1>
 
 <p align="center">Η εργασία μου για το μάθημα: <br> <a href="https://www.iee.ihu.gr/course/1505/">Αλληλεπίδραση Ανθρώπου-Μηχανής (1505)</a><br> για το χειμερινό εξάμηνο 2026-2027.</p>
@@ -18,7 +21,7 @@ ___
 > [!IMPORTANT] 
 > Πρόκειται για demo και είναι επικεντρωμένη μόνο στο frontend, που είναι το θέμα του μαθήματος. Δεν υπάρχει backend και σύνδεση με database, όλα τα δεδομένα είναι dummy data και τα περισσότερα πλην των τίτλων, thumbnails και περιγραφών των παραστάσεων είναι φτιαγμένα μέσω LLMs.
 
-<img src="docs/demo.gif" alt="Demo της εφαρμογής" width="700">
+<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="Demo της εφαρμογής" width="700"></a>
 
 ## 🎭 Το βασικό user journey:
 > [!TIP]
